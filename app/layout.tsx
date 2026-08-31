@@ -3,7 +3,7 @@ import Script from "next/script";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
 import Footer from "@/components/Footer";
-import { Outfit, Cormorant_Garamond } from "next/font/google";
+import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import QuoteModalProvider from "@/components/QuoteModalContext";
 import ClientLayoutElements from "@/components/ClientLayoutElements";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
@@ -13,17 +13,17 @@ import StructuredData from "@/components/StructuredData";
 import { getOrganizationSchema } from "@/lib/schema";
 
 
-const outfit = Outfit({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-plus-jakarta",
   weight: ["300", "400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
+const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-cormorant",
-  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-playfair",
+  weight: ["400", "500", "600", "700", "800", "900"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -97,7 +97,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${cormorant.variable} scroll-smooth`}
+      className={`${plusJakartaSans.variable} ${playfairDisplay.variable} scroll-smooth`}
     >
       <body className="antialiased min-h-screen flex flex-col">
         <ToastProvider>

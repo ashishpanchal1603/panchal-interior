@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-outfit), system-ui, -apple-system, sans-serif;
-  --font-outfit: var(--font-outfit), system-ui, -apple-system, sans-serif;
-  --font-cormorant: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-outfit: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-cormorant: var(--font-playfair), Georgia, serif;
   
   --color-primary: var(--theme-primary);
   --color-primary-hover: var(--theme-primary-hover);
