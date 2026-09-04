@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   getCustomers,
   saveCustomers,
+  syncCustomerToEstimates,
   isAuthorized,
   Customer,
 } from "@/lib/admin";
@@ -94,6 +95,9 @@ export async function PUT(request: Request) {
 
     customers[index] = updatedCustomer;
     await saveCustomers(customers);
+
+    // Cascading sync to all estimates associated with this customer profile
+    await syncCustomerToEstimates(updatedCustomer);
 
     return NextResponse.json({ success: true, customer: updatedCustomer });
   } catch (error) {

@@ -306,5 +306,78 @@
     "estimateNumber": "PI-2026-006",
     "createdAt": "2026-06-30T15:13:05.912Z",
     "updatedAt": "2026-06-30T15:31:35.043Z"
+  },
+  {
+    "customerId": "CUST-1788496864859",
+    "customerName": "Dhirenbhai  Bhatt",
+    "customerPhone": "8160279446",
+    "siteAddress": "Atharva Business Hub",
+    "date": "2026-09-04",
+    "estimateType": "material",
+    "status": "saved",
+    "items": [
+      {
+        "itemName": "Partition (પાર્ટિશન)",
+        "unit": "sq.ft",
+        "quantity": 154,
+        "rate": 1200,
+        "amount": 184800,
+        "length": 11,
+        "width": 14,
+        "multiplier": 1
+      },
+      {
+        "itemName": "Computer Table (કોમ્પ્યુટર ટેબલ)",
+        "unit": "sq.ft",
+        "quantity": 38.5,
+        "rate": 1400,
+        "amount": 53900,
+        "length": 11,
+        "width": 3.5,
+        "multiplier": 1
+      },
+      {
+        "itemName": "Color",
+        "unit": "sq.ft",
+        "quantity": 1,
+        "rate": 11000,
+        "amount": 11000,
+        "multiplier": 1
+      },
+      {
+        "itemName": "lighting",
+        "unit": "sq.ft",
+        "quantity": 1,
+        "rate": 100000,
+        "amount": 100000,
+        "multiplier": 1
+      },
+      {
+        "itemName": "Interior Design",
+        "unit": "sq.ft",
+        "quantity": 1,
+        "rate": 11000,
+        "amount": 11000,
+        "multiplier": 1
+      }
+    ],
+    "subtotal": 360700,
+    "discount": 0,
+    "gst": 0,
+    "grandTotal": 360700,
+    "language": "en",
+    "termsAndConditions": [
+      "50% Advance payment required to initiate design and procurement.",
+      "40% Payment due upon delivery of raw materials at site.",
+      "10% Final payment due immediately upon project completion prior to handover.",
+      "This estimate is valid for a period of 30 days from the date of issue.",
+      "Any modifications or extra work requested will be charged additionally.",
+      "All disputes are subject to Ahmedabad jurisdiction only."
+    ],
+    "notes": "",
+    "id": "PI-2026-007",
+    "estimateNumber": "PI-2026-007",
+    "createdAt": "2026-09-04T04:41:04.933Z",
+    "updatedAt": "2026-09-04T04:54:31.104Z"
   }
 ]

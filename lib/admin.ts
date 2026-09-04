@@ -115,6 +115,39 @@ export const saveCustomers = (customers: Customer[]) => writeJsonFile<Customer[]
 export const getEstimates = () => readJsonFile<Estimate[]>("estimates.json", []);
 export const saveEstimates = (estimates: Estimate[]) => writeJsonFile<Estimate[]>("estimates.json", estimates);
 
+export async function syncCustomerToEstimates(customer: Customer): Promise<void> {
+  const estimates = await getEstimates();
+  let changed = false;
+  const updatedEstimates = estimates.map((est) => {
+    if (est.customerId === customer.id) {
+      changed = true;
+      return {
+        ...est,
+        customerName: customer.name,
+        customerPhone: customer.phone,
+        siteAddress: customer.address || est.siteAddress,
+        updatedAt: new Date().toISOString(),
+      };
+    }
+    return est;
+  });
+  if (changed) {
+    await saveEstimates(updatedEstimates);
+  }
+}
+
+export const getEstimateById = async (id: string): Promise<Estimate | null> => {
+  const estimates = await getEstimates();
+  const normalizedId = id.trim().toLowerCase();
+  return (
+    estimates.find(
+      (e) =>
+        e.id.toLowerCase() === normalizedId ||
+        e.estimateNumber.toLowerCase() === normalizedId
+    ) || null
+  );
+};
+
 export const getPrices = () => readJsonFile<PriceItem[]>("prices.json", []);
 export const savePrices = (prices: PriceItem[]) => writeJsonFile<PriceItem[]>("prices.json", prices);
 

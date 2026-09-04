@@ -61,7 +61,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
 
         // 2. Fetch customers
         const customersRes = await fetchWithAuth("/api/admin/customers");
-        const customersData = await customersRes.json();
+        const customersData: Customer[] = await customersRes.json();
         setCustomersList(customersData);
 
         // 3. Fetch settings
@@ -73,10 +73,17 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
 
         // If editing/duplicating, prefill
         if (initialData) {
-          setSelectedCustomerId(initialData.customerId);
-          setCustomerName(initialData.customerName);
-          setCustomerPhone(initialData.customerPhone);
-          setSiteAddress(initialData.siteAddress);
+          setSelectedCustomerId(initialData.customerId || "");
+          const matchedCust = customersData.find((c) => c.id === initialData.customerId);
+          if (matchedCust) {
+            setCustomerName(matchedCust.name);
+            setCustomerPhone(matchedCust.phone);
+            setSiteAddress(matchedCust.address || initialData.siteAddress || "");
+          } else {
+            setCustomerName(initialData.customerName || "");
+            setCustomerPhone(initialData.customerPhone || "");
+            setSiteAddress(initialData.siteAddress || "");
+          }
           setDate(initialData.date);
           setEstimateType(initialData.estimateType);
           setLanguage(initialData.language);
@@ -393,9 +400,8 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                   type="text"
                   required
                   value={customerName}
-                  disabled={!isNewCustomer && selectedCustomerId !== ""}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary disabled:opacity-60 text-stone-800 dark:text-stone-100"
+                  className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100"
                   placeholder="e.g. Ashish Panchal"
                 />
               </div>
@@ -409,9 +415,8 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                   type="tel"
                   required
                   value={customerPhone}
-                  disabled={!isNewCustomer && selectedCustomerId !== ""}
                   onChange={(e) => setCustomerPhone(e.target.value)}
-                  className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary disabled:opacity-60 text-stone-800 dark:text-stone-100"
+                  className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100"
                   placeholder="10-digit number"
                 />
               </div>
@@ -423,10 +428,9 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                 </label>
                 <textarea
                   value={siteAddress}
-                  disabled={!isNewCustomer && selectedCustomerId !== ""}
                   onChange={(e) => setSiteAddress(e.target.value)}
                   rows={2}
-                  className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary disabled:opacity-60 text-stone-800 dark:text-stone-100"
+                  className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100"
                   placeholder="Ahmedabad project installation address..."
                 />
               </div>

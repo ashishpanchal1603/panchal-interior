@@ -38,5 +38,14 @@
     "id": "CUST-1782832385804",
     "createdAt": "2026-06-30T15:13:05.804Z",
     "updatedAt": "2026-06-30T15:13:05.804Z"
+  },
+  {
+    "name": "Dhirenbhai  Bhatt",
+    "phone": "8160279446",
+    "address": "Atharva Business Hub",
+    "id": "CUST-1788496864859",
+    "createdAt": "2026-09-04T04:41:04.859Z",
+    "updatedAt": "2026-09-04T04:54:31.102Z",
+    "email": ""
   }
 ]

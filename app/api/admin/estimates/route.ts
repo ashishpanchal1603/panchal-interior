@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import {
   getEstimates,
   saveEstimates,
+  getCustomers,
+  saveCustomers,
   isAuthorized,
   getAndIncrementNextEstimateNumber,
   Estimate,
@@ -16,10 +18,29 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");
-    const estimates = await getEstimates();
+    const [estimates, customers] = await Promise.all([
+      getEstimates(),
+      getCustomers(),
+    ]);
+
+    const customerMap = new Map(customers.map((c) => [c.id, c]));
+
+    // Sync latest customer profile details with estimate view
+    const syncedEstimates = estimates.map((est) => {
+      if (est.customerId && customerMap.has(est.customerId)) {
+        const cust = customerMap.get(est.customerId)!;
+        return {
+          ...est,
+          customerName: cust.name || est.customerName,
+          customerPhone: cust.phone || est.customerPhone,
+          siteAddress: cust.address || est.siteAddress,
+        };
+      }
+      return est;
+    });
 
     if (id) {
-      const estimate = estimates.find((e) => e.id === id);
+      const estimate = syncedEstimates.find((e) => e.id === id || e.estimateNumber === id);
       if (!estimate) {
         return NextResponse.json({ error: "Estimate not found" }, { status: 404 });
       }
@@ -27,7 +48,7 @@ export async function GET(request: Request) {
     }
 
     // Sort estimates by date descending (newest first)
-    const sortedEstimates = estimates.sort(
+    const sortedEstimates = syncedEstimates.sort(
       (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
 
@@ -52,6 +73,22 @@ export async function POST(request: Request) {
     // Auto-generate estimate number
     const estimateNumber = await getAndIncrementNextEstimateNumber();
     const id = estimateNumber; // Using estimateNumber as ID for uniqueness and easy route params
+
+    // Sync customer profile if existing customer was edited
+    if (estimateData.customerId && estimateData.customerName) {
+      const customers = await getCustomers();
+      const custIndex = customers.findIndex((c) => c.id === estimateData.customerId);
+      if (custIndex !== -1) {
+        customers[custIndex] = {
+          ...customers[custIndex],
+          name: estimateData.customerName,
+          phone: estimateData.customerPhone || customers[custIndex].phone,
+          address: estimateData.siteAddress || customers[custIndex].address,
+          updatedAt: new Date().toISOString(),
+        };
+        await saveCustomers(customers);
+      }
+    }
 
     const newEstimate: Estimate = {
       ...estimateData,
@@ -91,6 +128,22 @@ export async function PUT(request: Request) {
 
     if (index === -1) {
       return NextResponse.json({ error: "Estimate not found." }, { status: 404 });
+    }
+
+    // Sync customer master profile if edited in this estimate
+    if (updatedData.customerId && updatedData.customerName) {
+      const customers = await getCustomers();
+      const custIndex = customers.findIndex((c) => c.id === updatedData.customerId);
+      if (custIndex !== -1) {
+        customers[custIndex] = {
+          ...customers[custIndex],
+          name: updatedData.customerName,
+          phone: updatedData.customerPhone || customers[custIndex].phone,
+          address: updatedData.siteAddress || customers[custIndex].address,
+          updatedAt: new Date().toISOString(),
+        };
+        await saveCustomers(customers);
+      }
     }
 
     // Keep original estimate number and createdAt, update other fields
