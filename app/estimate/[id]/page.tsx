@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { Suspense } from "react";
 import { getEstimateById, getSettings } from "@/lib/admin";
 import EstimatePublicView from "@/components/EstimatePublicView";
+import { Loader2 } from "lucide-react";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -30,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function EstimatePage({ params }: PageProps) {
+async function EstimateContent({ params }: PageProps) {
   const { id } = await params;
   const decodedId = decodeURIComponent(id);
   const [estimate, settings] = await Promise.all([
@@ -47,5 +49,22 @@ export default async function EstimatePage({ params }: PageProps) {
       estimate={estimate}
       companyDetails={settings.companyDetails}
     />
+  );
+}
+
+export default function EstimatePage({ params }: PageProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-stone-100 flex items-center justify-center">
+          <div className="flex flex-col items-center gap-3 text-stone-500">
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            <span className="text-sm font-semibold">Loading estimate proposal...</span>
+          </div>
+        </div>
+      }
+    >
+      <EstimateContent params={params} />
+    </Suspense>
   );
 }
