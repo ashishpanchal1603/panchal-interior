@@ -23,6 +23,7 @@ const interestOptions = [
   { value: "Luxurious Glass Profile Sliding Wardrobe", label: "Glass Profile Sliding Wardrobe" },
   { value: "Premium Teak Wood Hydraulic Storage Bed", label: "Teak Wood Hydraulic Bed" },
   { value: "German High-Gloss Acrylic Kitchen", label: "German Acrylic Modular Kitchen" },
+  { value: "__other__", label: "✏️ Other / Type Custom Requirement" },
 ];
 
 const propertyTypeOptions = [
@@ -59,6 +60,7 @@ export default function QuoteModal() {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [interest, setInterest] = useState("");
+  const [customInterest, setCustomInterest] = useState("");
   const [location, setLocation] = useState("");
   const [propertyType, setPropertyType] = useState("");
   const [budgetRange, setBudgetRange] = useState("");
@@ -91,6 +93,7 @@ export default function QuoteModal() {
         setPhone("");
         setEmail("");
         setInterest("");
+        setCustomInterest("");
         setLocation("");
         setPropertyType("");
         setBudgetRange("");
@@ -129,6 +132,12 @@ export default function QuoteModal() {
 
     setLoading(true);
 
+    // Resolve final requirement value
+    const finalInterest =
+      interest === "__other__"
+        ? customInterest.trim() || "Custom / Other"
+        : interest;
+
     // Build a nicely formatted WhatsApp message
     const lines = [
       `🏠 *New Quote Request — Panchal Interior*`,
@@ -137,7 +146,7 @@ export default function QuoteModal() {
       `📞 *Phone:* ${phone}`,
       email ? `✉️ *Email:* ${email}` : null,
       location ? `📍 *Location:* ${location}` : null,
-      interest ? `🛠️ *Requirement:* ${interest}` : `🛠️ *Requirement:* General Inquiry`,
+      finalInterest ? `🛠️ *Requirement:* ${finalInterest}` : `🛠️ *Requirement:* General Inquiry`,
       propertyType ? `🏢 *Property Type:* ${propertyType}` : null,
       budgetRange ? `💰 *Budget Range:* ${budgetRange}` : null,
       timeline ? `⏰ *Timeline:* ${timeline}` : null,
@@ -155,7 +164,7 @@ export default function QuoteModal() {
     // Track conversion
     trackConversion({
       eventName: "quote_form_submit",
-      serviceSelected: interest || "General Inquiry",
+      serviceSelected: finalInterest || "General Inquiry",
       buttonSource: "quote_modal_form",
       propertyType: propertyType,
       budgetRange: budgetRange,
@@ -309,10 +318,27 @@ export default function QuoteModal() {
                       </label>
                       <CustomSelect
                         value={interest}
-                        onChange={setInterest}
-                        options={interestOptions}
+                        onChange={(val) => {
+                          setInterest(val);
+                          if (val !== "__other__") setCustomInterest("");
+                        }}
+                        options={[
+                          ...interestOptions,
+                          { value: "__other__", label: "✏️ Other / Type Custom Requirement" },
+                        ]}
                         placeholder="General Inquiry"
                       />
+                      {/* Show text input when "Other" is selected */}
+                      {interest === "__other__" && (
+                        <input
+                          type="text"
+                          autoFocus
+                          value={customInterest}
+                          onChange={(e) => setCustomInterest(e.target.value)}
+                          placeholder="Describe your requirement..."
+                          className="mt-2 w-full rounded-lg border border-primary px-4 py-2.5 text-stone-800 placeholder-stone-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition text-sm"
+                        />
+                      )}
                     </div>
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">
