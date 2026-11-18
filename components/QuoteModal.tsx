@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useQuoteModal } from "./QuoteModalContext";
-import { X, Send, CheckCircle2, Loader2 } from "lucide-react";
+import { X, CheckCircle2, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import CustomSelect from "./CustomSelect";
 import { trackConversion } from "@/lib/gtag";
@@ -115,9 +115,10 @@ export default function QuoteModal() {
 
     // Phone number validation (exactly 10 digits with optional +91 / 0)
     const cleanedPhone = phone.replace(/\D/g, "");
-    const isPhoneValid = cleanedPhone.length === 10 || 
-                         (cleanedPhone.length === 12 && cleanedPhone.startsWith("91")) ||
-                         (cleanedPhone.length === 11 && cleanedPhone.startsWith("0"));
+    const isPhoneValid =
+      cleanedPhone.length === 10 ||
+      (cleanedPhone.length === 12 && cleanedPhone.startsWith("91")) ||
+      (cleanedPhone.length === 11 && cleanedPhone.startsWith("0"));
 
     if (!isPhoneValid) {
       setPhoneError("Please enter a valid 10-digit mobile number.");
@@ -128,57 +129,50 @@ export default function QuoteModal() {
 
     setLoading(true);
 
-    const formattedMessage = [
-      interest ? `Requirement: ${interest}` : "",
-      location ? `Location: ${location}` : "",
-      propertyType ? `Property Type: ${propertyType}` : "",
-      budgetRange ? `Budget Range: ${budgetRange}` : "",
-      timeline ? `Timeline: ${timeline}` : "",
-      message ? `Message: ${message}` : ""
-    ].filter(Boolean).join("\n");
+    // Build a nicely formatted WhatsApp message
+    const lines = [
+      `🏠 *New Quote Request — Panchal Interior*`,
+      ``,
+      `👤 *Name:* ${name}`,
+      `📞 *Phone:* ${phone}`,
+      email ? `✉️ *Email:* ${email}` : null,
+      location ? `📍 *Location:* ${location}` : null,
+      interest ? `🛠️ *Requirement:* ${interest}` : `🛠️ *Requirement:* General Inquiry`,
+      propertyType ? `🏢 *Property Type:* ${propertyType}` : null,
+      budgetRange ? `💰 *Budget Range:* ${budgetRange}` : null,
+      timeline ? `⏰ *Timeline:* ${timeline}` : null,
+      message ? `📝 *Message:* ${message}` : null,
+      ``,
+      `_Sent via panchalinterior.com_`,
+    ]
+      .filter((line) => line !== null)
+      .join("\n");
 
-    try {
-      const response = await fetch("/api/inquire", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          leadName: name,
-          leadPhone: phone,
-          leadEmail: email,
-          leadMessage: formattedMessage,
-          calcType: null,
-          details: null,
-        }),
-      });
+    const whatsappNumber = "919664956491";
+    const encodedMessage = encodeURIComponent(lines);
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
 
-      const data = await response.json();
+    // Track conversion
+    trackConversion({
+      eventName: "quote_form_submit",
+      serviceSelected: interest || "General Inquiry",
+      buttonSource: "quote_modal_form",
+      propertyType: propertyType,
+      budgetRange: budgetRange,
+      timeline: timeline,
+      location: location,
+    });
 
-      if (response.ok && data.success) {
-        setSuccess(true);
-        trackConversion({
-          eventName: "quote_form_submit",
-          serviceSelected: interest || "General Inquiry",
-          buttonSource: "quote_modal_form",
-          propertyType: propertyType,
-          budgetRange: budgetRange,
-          timeline: timeline,
-          location: location,
-        });
-        // Auto close after 3 seconds
-        setTimeout(() => {
-          closeQuoteModal();
-        }, 3000);
-      } else {
-        showToast(data.error || "Failed to submit request. Please try again.", "error");
-      }
-    } catch (error) {
-      console.error("Quote submit error:", error);
-      showToast("Failed to send request due to connection error.", "error");
-    } finally {
-      setLoading(false);
-    }
+    // Show success state then open WhatsApp
+    setSuccess(true);
+    setLoading(false);
+
+    setTimeout(() => {
+      window.open(whatsappUrl, "_blank");
+      setTimeout(() => {
+        closeQuoteModal();
+      }, 2000);
+    }, 1000);
   };
 
   return (
@@ -227,10 +221,10 @@ export default function QuoteModal() {
                     <CheckCircle2 className="h-12 w-12" />
                   </div>
                   <h4 className="text-2xl font-bold text-stone-900 mb-2">
-                    Inquiry Submitted!
+                    Quote Sent on WhatsApp! 🎉
                   </h4>
                   <p className="text-stone-600 max-w-sm">
-                    Thank you, <span className="font-semibold">{name}</span>. Our interior design experts will contact you at <span className="font-semibold">{phone}</span> within 24 hours.
+                    Thank you, <span className="font-semibold">{name}</span>! Your quote details are being opened in WhatsApp. Our team will respond shortly.
                   </p>
                   <button
                     onClick={closeQuoteModal}
@@ -374,17 +368,20 @@ export default function QuoteModal() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary hover:bg-primary-hover text-white font-medium py-3 px-6 shadow-md transition disabled:opacity-75 cursor-pointer text-sm font-bold"
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 shadow-md transition disabled:opacity-75 cursor-pointer text-sm"
                   >
                     {loading ? (
                       <>
                         <Loader2 className="h-5 w-5 animate-spin" />
-                        Processing Request...
+                        Opening WhatsApp...
                       </>
                     ) : (
                       <>
-                        <Send className="h-4 w-4" />
-                        Get My Free Quote
+                        {/* WhatsApp SVG icon */}
+                        <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                        </svg>
+                        Send via WhatsApp
                       </>
                     )}
                   </button>
