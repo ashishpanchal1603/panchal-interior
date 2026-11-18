@@ -180,10 +180,10 @@ export default function InteriorEstimator() {
           <span className="text-primary font-bold text-xs uppercase tracking-widest bg-primary-light px-3 py-1 rounded-full border border-primary/20">
             Design Budget Planner
           </span>
-          <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900 mt-4 leading-tight">
+          <h2 className="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-extrabold text-stone-900 mt-4 leading-tight">
             Estimate Your Interior Cost
           </h2>
-          <p className="text-stone-500 text-sm sm:text-base mt-4">
+          <p className="text-stone-500 text-base sm:text-lg mt-4">
             Get an instant estimate for your modular kitchen, custom wardrobe, or full home interiors matching your specifications.
           </p>
         </div>
@@ -247,10 +247,10 @@ export default function InteriorEstimator() {
                   className="space-y-10 p-6 sm:p-10"
                 >
                   <div className="text-center">
-                    <h3 className="font-outfit text-2xl font-bold text-stone-900">
+                    <h3 className="font-outfit text-2xl sm:text-3xl font-bold text-stone-900">
                       What would you like to design?
                     </h3>
-                    <p className="text-stone-500 text-sm mt-2">
+                    <p className="text-stone-500 text-base mt-2">
                       Choose one option below to start your budget estimation.
                     </p>
                   </div>
@@ -262,21 +262,21 @@ export default function InteriorEstimator() {
                       onClick={() => { setCalcType("full"); setStep(1); }}
                       onMouseEnter={() => setHoveredItem("full")}
                       onMouseLeave={() => setHoveredItem(null)}
-                      className="group p-8 text-left border border-stone-200/80 hover:border-primary rounded-2xl bg-white hover:bg-stone-50/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer h-72"
+                      className="group p-7 sm:p-8 text-left border border-stone-200/80 hover:border-primary rounded-2xl bg-white hover:bg-stone-50/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer min-h-[260px] sm:min-h-[280px]"
                     >
                       <div className="h-14 w-14 rounded-xl bg-primary-light flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition duration-300">
                         <Home className="h-7 w-7" />
                       </div>
                       <div>
-                        <h4 className="font-outfit text-lg font-bold text-stone-900 group-hover:text-primary transition">
+                        <h4 className="font-outfit text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-primary transition">
                           Full Home Interiors
                         </h4>
-                        <p className="text-stone-500 text-xs mt-2 leading-relaxed">
-                          Get an approximate costing for your complete apartment or villa woodworks, ceiling, paints & modular fittings.
+                        <p className="text-stone-500 text-sm sm:text-base mt-2 leading-relaxed">
+                          Get an approximate costing for your complete apartment or villa woodworks, ceiling, paints &amp; modular fittings.
                         </p>
                       </div>
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-primary group-hover:translate-x-1 transition-transform">
-                        Calculate <ChevronRight className="h-3 w-3" />
+                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-primary group-hover:translate-x-1 transition-transform">
+                        Calculate <ChevronRight className="h-4 w-4" />
                       </span>
                     </button>
 
@@ -286,21 +286,21 @@ export default function InteriorEstimator() {
                       onClick={() => { setCalcType("kitchen"); setStep(1); }}
                       onMouseEnter={() => setHoveredItem("kitchen")}
                       onMouseLeave={() => setHoveredItem(null)}
-                      className="group p-8 text-left border border-stone-200/80 hover:border-primary rounded-2xl bg-white hover:bg-stone-50/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer h-72"
+                      className="group p-7 sm:p-8 text-left border border-stone-200/80 hover:border-primary rounded-2xl bg-white hover:bg-stone-50/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer min-h-[260px] sm:min-h-[280px]"
                     >
                       <div className="h-14 w-14 rounded-xl bg-primary-light flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition duration-300">
                         <CookingPot className="h-7 w-7" />
                       </div>
                       <div>
-                        <h4 className="font-outfit text-lg font-bold text-stone-900 group-hover:text-primary transition">
+                        <h4 className="font-outfit text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-primary transition">
                           Modular Kitchen
                         </h4>
-                        <p className="text-stone-500 text-xs mt-2 leading-relaxed">
+                        <p className="text-stone-500 text-sm sm:text-base mt-2 leading-relaxed">
                           Calculate structural modular kitchen pricing based on Layout types (L, U, Straight, Parallel), running foot length and finishes.
                         </p>
                       </div>
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-primary group-hover:translate-x-1 transition-transform">
-                        Calculate <ChevronRight className="h-3 w-3" />
+                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-primary group-hover:translate-x-1 transition-transform">
+                        Calculate <ChevronRight className="h-4 w-4" />
                       </span>
                     </button>
 
@@ -310,21 +310,21 @@ export default function InteriorEstimator() {
                       onClick={() => { setCalcType("wardrobe"); setStep(1); }}
                       onMouseEnter={() => setHoveredItem("wardrobe")}
                       onMouseLeave={() => setHoveredItem(null)}
-                      className="group p-8 text-left border border-stone-200/80 hover:border-primary rounded-2xl bg-white hover:bg-stone-50/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer h-72"
+                      className="group p-7 sm:p-8 text-left border border-stone-200/80 hover:border-primary rounded-2xl bg-white hover:bg-stone-50/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer min-h-[260px] sm:min-h-[280px]"
                     >
                       <div className="h-14 w-14 rounded-xl bg-primary-light flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition duration-300">
                         <DoorClosed className="h-7 w-7" />
                       </div>
                       <div>
-                        <h4 className="font-outfit text-lg font-bold text-stone-900 group-hover:text-primary transition">
+                        <h4 className="font-outfit text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-primary transition">
                           Custom Wardrobes
                         </h4>
-                        <p className="text-stone-500 text-xs mt-2 leading-relaxed">
+                        <p className="text-stone-500 text-sm sm:text-base mt-2 leading-relaxed">
                           Plan wardrobe budgeting by specifying sliding or swing styles, width, height, and laminated, acrylic, or glass doors.
                         </p>
                       </div>
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-primary group-hover:translate-x-1 transition-transform">
-                        Calculate <ChevronRight className="h-3 w-3" />
+                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-primary group-hover:translate-x-1 transition-transform">
+                        Calculate <ChevronRight className="h-4 w-4" />
                       </span>
                     </button>
                   </div>

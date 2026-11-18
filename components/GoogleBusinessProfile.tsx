@@ -51,7 +51,7 @@ export default function GoogleBusinessProfile() {
 
   return (
     <section className="py-16 md:py-20 bg-stone-50 border-t border-stone-200/40">
-      <div className="max-w-7xl mx-auto px-5">
+      <div className="max-w-screen-2xl mx-auto px-5 xl:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
           {/* Left Column - Google rating summary */}
@@ -60,10 +60,10 @@ export default function GoogleBusinessProfile() {
               <span className="inline-flex items-center gap-2 text-xs font-bold text-primary uppercase tracking-widest bg-primary-light px-3.5 py-1.5 rounded-md border border-primary/10">
                 <FaGoogle className="h-3.5 w-3.5 text-primary" /> Google Business Profile
               </span>
-              <h2 className="font-cormorant text-3xl sm:text-4xl font-extrabold text-stone-900 mt-4 leading-tight">
-                Connect With Our Showroom & Workshop
+              <h2 className="font-cormorant text-4xl sm:text-5xl font-extrabold text-stone-900 mt-4 leading-tight">
+                Connect With Our Showroom &amp; Workshop
               </h2>
-              <p className="text-stone-500 text-sm sm:text-base leading-relaxed mt-4">
+              <p className="text-stone-500 text-base sm:text-lg leading-relaxed mt-4">
                 We believe in complete transparency. Check our live location, read verified customer reviews, or connect with our designers immediately via phone or WhatsApp.
               </p>
 
@@ -72,20 +72,20 @@ export default function GoogleBusinessProfile() {
                 <div className="bg-white border border-stone-200 rounded-xl p-4 flex items-center gap-4 shadow-sm">
                   <div className="text-center">
                     <span className="block text-3xl font-black text-stone-900 leading-none">5.0</span>
-                    <span className="text-[10px] text-stone-400 font-bold uppercase tracking-wider mt-1 block">Rating</span>
+                    <span className="text-xs text-stone-400 font-bold uppercase tracking-wider mt-1 block">Rating</span>
                   </div>
                   <div className="border-l border-stone-200 h-10" />
                   <div>
                     <div className="flex text-amber-500 gap-0.5">
                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="h-4.5 w-4.5 fill-current" />
+                        <Star key={i} className="h-5 w-5 fill-current" />
                       ))}
                     </div>
-                    <span className="text-xs text-stone-600 font-semibold mt-1.5 block">100% verified local reviews</span>
+                    <span className="text-sm text-stone-600 font-semibold mt-1.5 block">100% verified local reviews</span>
                   </div>
                 </div>
 
-                <div className="text-xs text-stone-400 font-medium max-w-xs leading-relaxed">
+                <div className="text-sm text-stone-500 font-medium max-w-xs leading-relaxed">
                   Located near Gota Bridge, Ahmedabad. Open Monday to Saturday, 9:00 AM to 8:00 PM. Visitors are welcome to inspect raw timber and modular materials.
                 </div>
               </div>
@@ -102,22 +102,24 @@ export default function GoogleBusinessProfile() {
                 className={`bg-white border border-stone-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group ${act.color}`}
               >
                 <div className="space-y-4">
-                  {/* Themed Icon Container inheriting dynamic colors on hover */}
-                  <div className={`flex h-11 w-11 items-center justify-center rounded-xl border transition-all duration-350 shadow-inner ${act.iconColor}`}>
+                  {/* Themed Icon Container */}
+                  <div className={`flex h-12 w-12 items-center justify-center rounded-xl border transition-all duration-350 shadow-inner ${act.iconColor}`}>
                     {act.icon}
                   </div>
                   <div>
-                    <h3 className={`font-outfit text-stone-900 font-bold text-base leading-snug transition-colors duration-300 ${act.textHover}`}>{act.title}</h3>
-                    <p className="text-stone-500 text-xs mt-2 leading-relaxed">{act.desc}</p>
+                    <h3 className={`font-outfit text-stone-900 font-bold text-lg leading-snug transition-colors duration-300 ${act.textHover}`}>
+                      {act.title}
+                    </h3>
+                    <p className="text-stone-500 text-sm mt-2 leading-relaxed">{act.desc}</p>
                   </div>
                 </div>
 
-                <div className="pt-6">
+                <div className="pt-5">
                   <a
                     href={act.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 text-xs font-bold text-stone-950 transition duration-300 ${act.textHover}`}
+                    className={`inline-flex items-center gap-1.5 text-sm font-bold text-stone-900 transition duration-300 ${act.textHover}`}
                   >
                     {act.cta}
                     <ArrowUpRight className="h-4 w-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

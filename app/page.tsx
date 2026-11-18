@@ -28,7 +28,6 @@ import {
 import BookConsultationButton from "@/components/BookConsultationButton";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import EstimatorWrapper from "@/components/EstimatorWrapper";
-import BeforeAfterSection from "@/components/BeforeAfterSection";
 import TrustBadges from "@/components/TrustBadges";
 import HowWeWork from "@/components/HowWeWork";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -338,9 +337,6 @@ export default function HomePage() {
 
       {/* How We Work Process Timeline Section */}
       <HowWeWork />
-
-      {/* 2.4 Before & After Transformations Section */}
-      <BeforeAfterSection />
 
       {/* 2.5 Cost Estimator Section */}
       <EstimatorWrapper />
