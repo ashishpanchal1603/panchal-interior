@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/Hero";
-import EndToEndSolutions from "@/components/EndToEndSolutions";
 import {
   servicesData,
   categoriesData,
@@ -336,9 +335,6 @@ export default function HomePage() {
           </AnimateOnScroll>
         </div>
       </section>
-
-      {/* 2.3 End-to-End Solutions Section */}
-      <EndToEndSolutions />
 
       {/* How We Work Process Timeline Section */}
       <HowWeWork />
