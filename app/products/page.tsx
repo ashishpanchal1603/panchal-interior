@@ -7,14 +7,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Premium Custom Furniture Catalog",
   description:
-    "Browse our custom crafted furniture pieces, including solid teak wood beds, royal velvet sofas, sliding wardrobes, and TV units, manufactured locally in Ahmedabad.",
+    "Browse our custom crafted furniture pieces, including solid teak wood beds, royal velvet sofas, sliding wardrobes, and TV units, with on-site consultation and installation across Ahmedabad and Gandhinagar.",
   alternates: {
     canonical: "/products",
   },
   openGraph: {
     title: "Premium Custom Furniture Catalog | Panchal Interior",
     description:
-      "Browse our custom crafted furniture pieces, including solid teak wood beds, royal velvet sofas, sliding wardrobes, and TV units, manufactured locally in Ahmedabad.",
+      "Browse our custom crafted furniture pieces, including solid teak wood beds, royal velvet sofas, sliding wardrobes, and TV units, with on-site consultation and installation across Ahmedabad and Gandhinagar.",
     url: "https://panchal-interior.vercel.app/products",
     siteName: "Panchal Interior",
     locale: "en_IN",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Premium Custom Furniture Catalog | Panchal Interior",
     description:
-      "Browse our custom crafted furniture pieces, including solid teak wood beds, royal velvet sofas, sliding wardrobes, and TV units, manufactured locally in Ahmedabad.",
+      "Browse our custom crafted furniture pieces, including solid teak wood beds, royal velvet sofas, sliding wardrobes, and TV units, with on-site consultation and installation across Ahmedabad and Gandhinagar.",
     images: ["https://panchal-interior.vercel.app/og-image.jpg"],
   },
 };
@@ -45,7 +45,7 @@ export default function ProductsPage() {
         <div className="absolute inset-0">
           <Image
             src="/images/hero.png"
-            alt="Panchal Interior custom furniture catalog Gota showroom"
+            alt="Panchal Interior customized furniture catalog"
             fill
             priority
             sizes="100vw"

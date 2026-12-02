@@ -77,7 +77,7 @@ export function getProjectDetails(project: Project): EnrichedProject {
     if (project.category === "Kitchen") {
       faqs = [
         { question: "Is the modular kitchen waterproof?", answer: "Yes, we exclusively use BWP (Boiling Water Proof) Marine Grade Plywood for all kitchen carcasses, protecting them against water leakage and rot." },
-        { question: "How long did this kitchen setup take?", answer: `This project was completed within ${duration} including layout finalization, workshop cutting, and on-site assembly.` }
+        { question: "How long did this kitchen setup take?", answer: `This project was completed within ${duration} including layout finalization, material preparation, and on-site installation.` }
       ];
     } else if (project.category === "Commercial") {
       faqs = [
@@ -86,7 +86,7 @@ export function getProjectDetails(project: Project): EnrichedProject {
       ];
     } else {
       faqs = [
-        { question: "Did you manufacture the sofa set in this project?", answer: "Yes, the sofa sets in our projects are custom-fabricated directly in our Gota workshop using 40-density HR Sleepwell foam and custom premium fabrics." },
+        { question: "Was the sofa set customized for this project?", answer: "Yes, the sofa was customized for the space and the selected upholstery." },
         { question: "Can we modify the wardrobe internal drawer configurations?", answer: "Absolutely. All our wardrobes are 100% custom-built, allowing you to select hanging rod lengths, lock drawers, and locker counts." }
       ];
     }

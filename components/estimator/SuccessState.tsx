@@ -43,7 +43,7 @@ export default function SuccessState({
         <p className="text-stone-500 text-sm mt-3 leading-relaxed">
           Thank you, <span className="font-bold text-stone-850">{leadName}</span>. Your custom configuration has been logged successfully. 
           Our design engineer will analyze your requirements and reach out to you within 24 hours at{" "}
-          <span className="font-bold text-stone-850">{leadPhone}</span> to share your detailed budget estimate and arrange a free on-site measurement verification.
+          <span className="font-bold text-stone-850">{leadPhone}</span> to share your detailed budget estimate and arrange a site visit to verify measurements.
         </p>
       </div>
 

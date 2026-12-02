@@ -195,7 +195,7 @@ export default function SettingsPage() {
 
               <div className="sm:col-span-2">
                 <label className="block text-[10px] font-bold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-2">
-                  Studio Office Address
+                  Business Base or Service Area
                 </label>
                 <textarea
                   required

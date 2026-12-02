@@ -107,7 +107,7 @@ export default function LeadForm({
         <div className="relative z-10 pt-8 border-t border-stone-850 flex items-center gap-2 mt-6">
           <TrendingUp className="h-4 w-4 text-primary shrink-0" />
           <span className="text-[10px] text-stone-400">
-            Prices match direct-factory rates in Gota workshop, Ahmedabad.
+            Your quotation depends on dimensions, materials, and the scope of work.
           </span>
         </div>
       </div>
@@ -118,7 +118,7 @@ export default function LeadForm({
           <div className="mb-2">
             <h4 className="text-xl font-bold text-stone-900">Request Detailed Quote</h4>
             <p className="text-xs text-stone-500 mt-1">
-              Submit your details to get a free site measurement session and fully customized 3D CAD sketch design.
+              Submit your details to discuss site measurements, layout, and a personalized quotation.
             </p>
           </div>
 

@@ -10,19 +10,19 @@ export default function LeadMagnet() {
 
   const offers = [
     {
-      title: "Free Site Visit",
+      title: "Site Visit",
       desc: "Detailed digital measurements at your home or office space.",
     },
     {
-      title: "Free Design Consultation",
+      title: "Personalized Consultation",
       desc: "1-on-1 session with our senior architectural design experts.",
     },
     {
-      title: "Free 3D Design Guidance",
+      title: "Layout and Material Selection",
       desc: "Get layout options and material selection walkthroughs.",
     },
     {
-      title: "Free Estimate & Costing",
+      title: "Transparent Quotations",
       desc: "Transparent itemized quotation with zero hidden charges.",
     },
   ];
@@ -40,13 +40,13 @@ export default function LeadMagnet() {
           <div className="lg:max-w-2xl space-y-6 text-left">
             <AnimateOnScroll variant="fadeInUp">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary uppercase tracking-widest bg-primary/15 border border-primary/20 px-3 py-1.5 rounded-md">
-                <Gift className="h-4 w-4" /> Limited Time Package Offer
+                <Gift className="h-4 w-4" /> Project Planning
               </span>
               <h2 className="font-cormorant text-3xl sm:text-4xl font-extrabold text-white mt-4 leading-tight">
-                Claim Your Free Design & Estimate Bundle
+                Plan Your Furniture and Interior Work
               </h2>
               <p className="text-stone-400 text-sm sm:text-base leading-relaxed">
-                Planning your home interior? Skip the expensive consultancies. Get direct factory-level design guidance, site measurements, and detailed cost outlines entirely free.
+                Planning your home interior? Discuss your requirements, schedule measurements at your property, and get a quotation tailored to your project.
               </p>
             </AnimateOnScroll>
 
@@ -80,19 +80,19 @@ export default function LeadMagnet() {
             >
               <div className="space-y-2">
                 <span className="inline-block text-[10px] font-black text-emerald-500 uppercase tracking-wider bg-emerald-500/10 px-2.5 py-1 rounded">
-                  🟢 100% Free - No Commitment
+                  On-site Service
                 </span>
                 <p className="text-xs text-stone-400 max-w-[240px] mx-auto leading-relaxed pt-2">
-                  No payment cards or down payments needed. Book now and our supervisor will contact you within 24 hours.
+                  Share your location and requirements so we can discuss your project and prepare a quotation.
                 </p>
               </div>
 
               <button
                 type="button"
-                onClick={() => openQuoteModal("Free Growth Design Bundle")}
+                onClick={() => openQuoteModal("Furniture and Interior Consultation")}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold py-3.5 px-6 shadow-md transition duration-300 text-sm cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                Claim Free Bundle Offer
+                Get a Free Quote
                 <ArrowRight className="h-4.5 w-4.5" />
               </button>
               

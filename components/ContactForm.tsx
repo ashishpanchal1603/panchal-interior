@@ -8,7 +8,7 @@ import { useToast } from "@/components/admin/Toast";
 
 const subjectOptions = [
   { value: "General Inquiry", label: "General Inquiry / Information" },
-  { value: "Custom Furniture Design", label: "Custom Furniture Manufacturing" },
+  { value: "Custom Furniture Design", label: "Customized Furniture Solutions" },
   { value: "Modular Kitchen Consultation", label: "Modular Kitchen Layout Setup" },
   { value: "Turnkey Interior Execution", label: "Full House Interior Design" },
   { value: "Site Measurement Visit", label: "Schedule Site Measurement Visit" },

@@ -427,7 +427,7 @@ export default function InteriorEstimator() {
           {/* Reset footer bar */}
           {calcType && !isSubmitted && (
             <div className="bg-stone-50 border-t border-stone-100 px-8 py-4 flex items-center justify-between text-xs text-stone-500 font-medium select-none">
-              <span>*Submit your specifications to get a customized estimate based on Gota, Ahmedabad factory rates.</span>
+              <span>Submit your specifications for an estimate based on dimensions, materials, and the scope of work.</span>
               <button
                 type="button"
                 onClick={resetEstimator}

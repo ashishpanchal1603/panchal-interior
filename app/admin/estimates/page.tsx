@@ -32,7 +32,7 @@ function EstimatesContent() {
     name: "Panchal Interior",
     phone: "+91 96649 56491",
     email: "info@panchalinterior.com",
-    address: "Panchal Complex, Gota, Ahmedabad"
+    address: "Based in Gota, Ahmedabad, Gujarat"
   });
 
   // Filters

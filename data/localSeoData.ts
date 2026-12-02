@@ -38,12 +38,12 @@ export interface LandingPageConfig {
 }
 
 export const areasWeServe = [
-  { name: "Ahmedabad", desc: "Central hubs, showrooms, and residential corridors." },
+  { name: "Ahmedabad", desc: "On-site furniture and interior services across the city." },
   { name: "Nikol", desc: "Premium apartment renovation & modern custom woodwork." },
   { name: "Chandkheda", desc: "Suburban modern modular kitchens and solid wood beds." },
   { name: "Bopal", desc: "Turnkey luxury residential design and complete home styling." },
   { name: "South Bopal", desc: "Contemporary interior layouts, modular closets, and L-shape sofas." },
-  { name: "Gota", desc: "Panchal Interior factory workshop area and CP teak wood polishing." },
+  { name: "Gota", desc: "Our base in Ahmedabad and part of our on-site service area." },
   { name: "Satellite", desc: "Bespoke veneer styling, luxury TV background consoles, and glass wardrobes." },
   { name: "Thaltej", desc: "Boil water resistant plywood modular kitchens & premium recliners." },
   { name: "Science City", desc: "Duplex penthouse interior execution & modular multi-tier pantries." },
@@ -57,18 +57,18 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
     id: "interior-designer-ahmedabad",
     slug: "interior-designer-ahmedabad",
     title: "Best Interior Designer in Ahmedabad | Turnkey Home Decor",
-    metaDescription: "Consult Ahmedabad's top turnkey interior designer. Get custom 3D layouts, false ceiling, painting, electrical, and factory-rate furniture. Free measurement visit.",
+    metaDescription: "On-site interior design, carpentry, and customized furniture in Ahmedabad and Gandhinagar. Request a consultation to discuss your layout and materials.",
     h1: "Turnkey Interior Design Solutions in Ahmedabad",
     keywords: ["Interior Designer Ahmedabad", "Residential Interior Ahmedabad", "Panchal Interior Design", "Ahmedabad home decor", "Interior decorator Bopal"],
     hero: {
-      subtitle: "Transform your house into a premium living space with masterfully planned layouts and custom factory-direct furniture execution.",
+      subtitle: "Transform your house into a premium living space with personalized layouts, customized furniture, and on-site installation.",
       image: "/images/hero.png"
     },
     whyChooseUs: {
       title: "Why Choose Panchal Interior as Your Designer?",
       description: "We are not just designers who draw blueprints; we are master craftsmen who execute the carpentry, ceiling, and painting directly. This ensures what you see in the 3D renders is exactly what is delivered at your home.",
       points: [
-        { title: "Direct Workshop Fabrication", desc: "All wardrobes, kitchens, and panels are manufactured in our Gota workshop using state-of-the-art machinery." },
+        { title: "On-site Carpentry", desc: "We plan wardrobe, kitchen, and panel work around the measurements and conditions at your property." },
         { title: "End-to-End Site Execution", desc: "From false ceiling and wall painting to electrical wiring and modular hardware installation, we handle everything." },
         { title: "Transparent Pricing", desc: "No percentage commissions or hidden markups. We provide itemized quotes based on exact dimensions." }
       ]
@@ -86,10 +86,10 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
       title: "Our Step-by-Step Interior Design Process",
       description: "From a blank layout to a completely finished luxury home, we keep our clients updated at every milestone.",
       steps: [
-        { step: 1, title: "Free Site Consultation", desc: "We visit your property in Ahmedabad to take measurements and understand your budget requirements." },
+        { step: 1, title: "Site Consultation", desc: "We visit your property in Ahmedabad to take measurements and understand your budget requirements." },
         { step: 2, title: "2D Layout & Space Planning", desc: "We present initial layout proposals showing optimal placement of beds, sofas, and kitchen platforms." },
         { step: 3, title: "Dynamic 3D Renderings", desc: "We create photorealistic 3D drawings of your rooms so you can visualize color palettes, veneers, and lighting." },
-        { step: 4, title: "Factory Production", desc: "Carpentry panels are cut, routed, and edgebanded in our workshop to minimize on-site dust and noise." },
+        { step: 4, title: "On-site Furniture Work", desc: "Our carpenters prepare and fit cabinetry and panels to the approved layout." },
         { step: 5, title: "On-Site Assembly & Handover", desc: "Professional installation followed by clean-up, styling check, and formal handover of keys." }
       ]
     },
@@ -103,22 +103,22 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
       ]
     },
     faqs: [
-      { question: "How much does interior design service cost in Ahmedabad?", answer: "Turnkey interior designs for a 3BHK flat in Ahmedabad range from ₹6 Lakhs to ₹12 Lakhs depending on veneer selections, hardware quality, and cabinetry coverage. We provide free site visits to draft precise budget estimates." },
+      { question: "How much does interior design service cost in Ahmedabad?", answer: "Turnkey interior designs for a 3BHK flat in Ahmedabad range from ₹6 Lakhs to ₹12 Lakhs depending on veneer selections, hardware quality, and cabinetry coverage. You can request a site visit to discuss measurements and a detailed quotation." },
       { question: "Do you charge separate design fees?", answer: "When you select our turnkey design and execution package, our 3D drawing and space planning fees are fully integrated into the production cost." },
       { question: "Can you manage electrical, plumbing, and painting?", answer: "Yes, we handle complete wall chasing, Polycab copper wiring, modular Legrand switchboards, gypsum ceiling plastering, and Asian Paints Royale velvet finishes." },
       { question: "How long does a full home interior project take?", answer: "Typically, a complete turnkey 3BHK interior project is executed in 45-60 business days from layout approval." },
-      { question: "Do you provide site visits in Bopal, Satellite, and Nikol?", answer: "Yes! We provide completely free site visits and measurements to Bopal, South Bopal, Satellite, Nikol, Gota, Thaltej, Science City, Chandkheda, and other areas of Ahmedabad." }
+      { question: "Do you provide site visits in Bopal, Satellite, and Nikol?", answer: "Yes. We book site visits across Ahmedabad, including Bopal, Satellite, and Nikol, as well as Gandhinagar and nearby areas." }
     ]
   },
   "custom-furniture-ahmedabad": {
     id: "custom-furniture-ahmedabad",
     slug: "custom-furniture-ahmedabad",
-    title: "Custom Wood Furniture Manufacturers in Ahmedabad | Factory Rates",
-    metaDescription: "Get premium custom-made furniture in Ahmedabad. Solid CP teakwood, waterproof plywood beds, sofa frames, and dining tables made to order directly from our local Gota factory.",
-    h1: "Bespoke Custom Furniture Manufacturers in Ahmedabad",
-    keywords: ["Custom Furniture Ahmedabad", "Furniture Manufacturer Gota", "Teak Wood Bed Ahmedabad", "Bespoke carpentry Gujarat", "Direct factory rates furniture"],
+    title: "Customized Wood Furniture & On-site Carpentry in Ahmedabad",
+    metaDescription: "Discuss customized beds, wardrobes, TV units, and other furniture with an on-site carpentry team serving Ahmedabad and Gandhinagar.",
+    h1: "Customized Furniture and On-site Carpentry in Ahmedabad",
+    keywords: ["Custom Furniture Ahmedabad", "Carpentry Services Gota", "Teak Wood Bed Ahmedabad", "Bespoke carpentry Gujarat", "Custom furniture quotations"],
     hero: {
-      subtitle: "Skip retail showroom margins. Get hand-framed solid wood beds, wardrobes, and TV units custom-built directly from our Gota workshop.",
+      subtitle: "Plan solid wood beds, wardrobes, and TV units around your space, materials, and preferred finish.",
       image: "/images/wooden_bed.png"
     },
     whyChooseUs: {
@@ -127,7 +127,7 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
       points: [
         { title: "Premium CP Teak Wood", desc: "We source seasoned wood logs known for beautiful grains and oil resistance against termites." },
         { title: "German Edge-Banding Machines", desc: "Shutters are machine edgebanded with hot-melt glue to eliminate peeling edges." },
-        { title: "No Middleman Markup", desc: "By manufacturing directly, we save our clients 30% to 40% on luxury custom furniture." }
+        { title: "Transparent Quotations", desc: "Your quotation reflects the agreed materials, dimensions, and scope of work." }
       ]
     },
     benefits: {
@@ -136,18 +136,18 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
       items: [
         { title: "Fits Your Space Perfectly", desc: "No awkward gaps or blocked walkways. We customize furniture width and height to fit your rooms." },
         { title: "Your Choice of Finish", desc: "Select custom high-gloss laminates, natural charcoal veneers, PU paints, or melamine polishes." },
-        { title: "Structural Termite Warranty", desc: "All custom furniture pieces carry our factory-direct 5-year replacement warranty." }
+        { title: "Structural Termite Warranty", desc: "Ask about the termite protection and warranty terms for your selected materials." }
       ]
     },
     process: {
-      title: "Our Furniture Manufacturing Process",
-      description: "We maintain absolute transparency, allowing clients to inspect the wood quality directly at our factory.",
+      title: "Our Customized Furniture Process",
+      description: "We review material samples and finishes with you during the consultation.",
       steps: [
         { step: 1, title: "Exact Measurement", desc: "We measure your room coordinates to ensure cabinets fit with millimeter accuracy." },
         { step: 2, title: "CAD Drawing & Design", desc: "Our designers draft internal drawer layout plans and get your final confirmation." },
         { step: 3, title: "Timber Selection", desc: "We select CP teak wood logs or Greenply BWR plywood boards for structural framing." },
-        { step: 4, title: "Workshop Carpentry", desc: "Expert carpenters construct the core structures, panels, and drawer slots in our factory." },
-        { step: 5, title: "PU Polish & Site Setup", desc: "Sanding, base coatings, and final topcoats are sprayed in our paint booth before assembly." }
+        { step: 4, title: "On-site Carpentry", desc: "Our carpenters build and fit furniture around the approved site measurements." },
+        { step: 5, title: "PU Polish & Site Setup", desc: "We finish and fit the furniture according to the selected materials and site requirements." }
       ]
     },
     popularDesigns: {
@@ -164,14 +164,14 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
       { question: "Which grade of plywood and wood logs do you use?", answer: "We use CP Teak Wood, Neem Wood, and premium waterproof BWP/BWR marine grade plywood (Century/Greenply) with Hettich or Hafele hardware." },
       { question: "Can we select custom laminates or PU finishes?", answer: "Yes, you can choose from high-gloss laminates, acrylic panels, charcoal cladding, matte PU paint, or natural melamine polished veneer finishes." },
       { question: "What is your warranty policy against termites?", answer: "Every custom plywood structure and solid wood frame we build carries a 5-year replacement warranty against structural borer termites." },
-      { question: "Do you offer free shipping and on-site assembly?", answer: "Yes! We handle packaging, safe transport, and professional on-site installation across Ahmedabad completely free." }
+      { question: "Do you offer on-site furniture installation?", answer: "Yes. We discuss delivery and on-site installation when preparing your quotation." }
     ]
   },
   "modular-kitchen-ahmedabad": {
     id: "modular-kitchen-ahmedabad",
     slug: "modular-kitchen-ahmedabad",
-    title: "Modular Kitchen Manufacturers in Ahmedabad | Waterproof Cabinets",
-    metaDescription: "Top modular kitchen manufacturers in Ahmedabad. Water-proof BWP marine plywood cabinets, soft-close hardware (Hettich/Hafele), and quartz platforms. Direct workshop rates.",
+    title: "Modular Kitchen Design & Installation in Ahmedabad",
+    metaDescription: "Plan your modular kitchen with on-site measurements, cabinet and hardware selection, and installation in Ahmedabad and Gandhinagar.",
     h1: "Waterproof Modular Kitchens in Ahmedabad",
     keywords: ["Modular Kitchen Ahmedabad", "Acrylic Kitchen Cabinets", "Waterproof kitchen cabinets Gota", "U-shape kitchen designs Satellite", "Hettich soft-close hardware"],
     hero: {
@@ -179,7 +179,7 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
       image: "/images/modular_kitchen.png"
     },
     whyChooseUs: {
-      title: "Ahmedabad's Trusted Kitchen Manufacturers",
+      title: "Modular Kitchen Planning in Ahmedabad",
       description: "Indian cooking involves heavy spice usage, heat, and moisture. We build kitchen carcasses exclusively using Boil Water Proof (BWP) Marine Grade Plywood and fit them with anti-rust SS 304 baskets to prevent rust and warping.",
       points: [
         { title: "BWP Grade Marine Plywood", desc: "Core cabinets are 100% waterproof and termite-proof, ensuring they don't swell up." },
@@ -193,17 +193,17 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
       items: [
         { title: "Moisture & Heat Resistance", desc: "Our BWP cabinet carcasses survive hot boiling water leakage without structural damage." },
         { title: "Smart Corner Optimization", desc: "Hafele Magic Corner and dynamic carousel trays maximize storage spaces." },
-        { title: "Factory Machine Edgebanding", desc: "Cabinet shutter edges are sealed with automated machines to prevent peeling." }
+        { title: "Sealed Cabinet Edges", desc: "Discuss edge finishes and cabinet materials during your consultation." }
       ]
     },
     process: {
       title: "Our Kitchen Execution Timeline",
-      description: "We assemble modular cabinets in our factory first, keeping on-site assembly clean and rapid.",
+      description: "We plan fitting and assembly around your kitchen layout and site conditions.",
       steps: [
         { step: 1, title: "Site Measurement", desc: "We take precise measurements of window layout, gas pipes, chimney outlets, and plumbing points." },
         { step: 2, title: "3D Drawing & Layout Plan", desc: "We plan L-Shape, U-Shape, or Parallel layouts and present photorealistic 3D rendering designs." },
         { step: 3, title: "Finishes & Hardware Selection", desc: "Select acrylic, PU paint, or high-gloss laminates and premium soft-closing drawer guides." },
-        { step: 4, title: "Factory Fabrication", desc: "Cabinets are machine cut, edge-banded, and pre-drilled in our factory for zero gaps." },
+        { step: 4, title: "Cabinet Preparation", desc: "Cabinets are prepared and fitted to the approved site measurements." },
         { step: 5, title: "Quartz Fitting & Assembly", desc: "Modular boxes are mounted, SS baskets adjusted, and quartz countertop fitted within 4 to 7 days." }
       ]
     },
@@ -227,16 +227,16 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
   "custom-sofa-ahmedabad": {
     id: "custom-sofa-ahmedabad",
     slug: "custom-sofa-ahmedabad",
-    title: "Custom Sofa Manufacturers in Ahmedabad | Luxury Sofa Sets",
-    metaDescription: "Ahmedabad's leading custom sofa manufacturers. Premium L-shape sectionals, recliners, and sofa beds built with neem wood frame, Sleepwell foam, and Italian velvet fabric.",
-    h1: "Custom Sofa Manufacturers in Ahmedabad",
-    keywords: ["Custom Sofa Ahmedabad", "L shape sofa manufacturer Gota", "Luxury sofa set Thaltej", "Sleepwell foam sofa Ahmedabad", "Bespoke fabric sofa Satellite"],
+    title: "Customized Sofas in Ahmedabad | Design & Material Selection",
+    metaDescription: "Discuss customized sofas, L-shaped sectionals, and upholstery options for your space in Ahmedabad and Gandhinagar.",
+    h1: "Customized Sofas in Ahmedabad",
+    keywords: ["Custom Sofa Ahmedabad", "Customized L-shaped sofas Gota", "Luxury sofa set Thaltej", "Sleepwell foam sofa Ahmedabad", "Bespoke fabric sofa Satellite"],
     hero: {
       subtitle: "Breathe luxury into your lounge. Get ergonomic L-shaped sectional sofas custom-tailored with high-density Sleepwell foam and velvet upholstery.",
       image: "/images/l_shape_sofa.png"
     },
     whyChooseUs: {
-      title: "Ahmedabad's Luxury Sofa Manufacturers",
+      title: "Sofa Design & Upholstery Options",
       description: "A great sofa is built from the inside out. We frame all our custom sofas using seasoned solid neem wood logs, high-tensile steel zigzag spring suspension, and multi-density Sleepwell HR foam, preventing seat sagging for up to 10 years.",
       points: [
         { title: "Seasoned Solid Wood Frame", desc: "Frames are built with termite-treated neem or pine wood for robust core durability." },
@@ -255,7 +255,7 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
     },
     process: {
       title: "Our Sofa Customization Steps",
-      description: "We customize and upholster sofa sets in our factory before plastic-wrapped delivery.",
+      description: "We help you choose a sofa layout, frame, foam, and upholstery suited to your space.",
       steps: [
         { step: 1, title: "Style & Size Consultation", desc: "Select a base style (Chesterfield, Tufted, Sectional) and define length." },
         { step: 2, title: "Timber Frame Joinery", desc: "Seasoned wood logs are joined with heavy screws and corner brackets." },
@@ -266,18 +266,18 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
     },
     popularDesigns: {
       title: "Popular Custom Sofa Models",
-      description: "Take a tour of our sofa models, manufactured directly at our local workshop.",
+      description: "Explore sofa designs and frame details to discuss during your consultation.",
       items: [
         { title: "Scandinavian Sectional", desc: "Sleek L-shaped corner sofa styled with light wood legs, clean lines, and soft linen blend upholstery.", image: "/images/l_shape_sofa.png" },
         { title: "Royal Velvet Chesterfield", desc: "Classic Chesterfield design with deep button tufting, rolled arms, and CP teak wood turned legs.", image: "/images/sofa_set.png" },
-        { title: "Sofa Frame Construction", desc: "Neem wood frame construction phase in Gota factory showing spring and web layouts.", image: "/images/sofa_frame_construction.png" }
+        { title: "Sofa Frame Construction", desc: "Neem wood sofa frame showing spring and webbing details.", image: "/images/sofa_frame_construction.png" }
       ]
     },
     faqs: [
       { question: "Can I customize the sofa foam density and fabric?", answer: "Yes! You can choose from 32, 40, or 50-density Sleepwell HR foam, and select fabrics like Italian velvet, suede, or premium leatherette from our catalogs." },
-      { question: "What is the difference between factory-made and readymade sofas?", answer: "Readymade online sofas often use light packaging wood and low-density foam that sags within 2 years. Our custom sofas use seasoned solid wood frames and heavy spring suspensions, carrying a 5-year borer warranty." },
+      { question: "What is the difference between custom and ready-made sofas?", answer: "Readymade online sofas often use light packaging wood and low-density foam that sags within 2 years. Our custom sofas use seasoned solid wood frames and heavy spring suspensions, carrying a 5-year borer warranty." },
       { question: "Do you provide sofa-cum-bed and L-shape configurations?", answer: "Yes, we custom fabricate L-shape sectionals, 3+2 sets, luxury recliners, and heavy metal frame pull-out sofa-cum-beds." },
-      { question: "How long does custom sofa manufacturing take?", answer: "It takes 10-15 business days from fabric and layout approval to complete manufacturing and delivery." },
+      { question: "How long does custom sofa work take?", answer: "It takes 10-15 business days from fabric and layout approval to complete the furniture work and arrange delivery." },
       { question: "Do you send sample catalogs to Thaltej or Chandkheda?", answer: "Yes, our supervisor visits your site in Ahmedabad with fabric shade-cards and design catalogs for selection." }
     ]
   },
@@ -285,15 +285,15 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
     id: "wardrobe-design-ahmedabad",
     slug: "wardrobe-design-ahmedabad",
     title: "Sliding Wardrobe & Closet Designers in Ahmedabad | Bespoke Layouts",
-    metaDescription: "Best wardrobe designers in Ahmedabad. Custom sliding doors, glass profile closets, walk-in wardrobes, and lockers built with waterproof plywood. Get factory-direct quotes.",
+    metaDescription: "Customized sliding wardrobes, glass profile closets, and walk-in wardrobes with site measurements and installation in Ahmedabad and Gandhinagar.",
     h1: "Bespoke Wardrobe & Closet Designers in Ahmedabad",
-    keywords: ["Wardrobe Design Ahmedabad", "Sliding Wardrobe Gota", "Glass Profile Wardrobes Satellite", "Walk-in closet designs Bopal", "Plywood wardrobe manufacturer"],
+    keywords: ["Wardrobe Design Ahmedabad", "Sliding Wardrobe Gota", "Glass Profile Wardrobes Satellite", "Walk-in closet designs Bopal", "Customized plywood wardrobes"],
     hero: {
       subtitle: "Store your clothes in style. Get bespoke floor-to-ceiling wardrobes featuring heavy-duty sliding tracks and custom internal layouts.",
       image: "/images/wardrobe.png"
     },
     whyChooseUs: {
-      title: "Ahmedabad's Premium Closet Manufacturers",
+      title: "Customized Wardrobes in Ahmedabad",
       description: "Standard wardrobes often warp or sag due to structural weight. We frame our wardrobes using heavy-duty BWR plywood and fit sliding shutters with aluminum profiles and anti-jump tracks to ensure smooth sliding door operation.",
       points: [
         { title: "Anti-Jump Sliding Tracks", desc: "Shutters glide smoothly without jumping off the tracks." },
@@ -312,12 +312,12 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
     },
     process: {
       title: "Our Wardrobe Construction Process",
-      description: "We assemble the wardrobe carcasses in our Gota factory first, reducing on-site work timeline.",
+      description: "We plan wardrobe assembly and fitting around the approved layout and site conditions.",
       steps: [
         { step: 1, title: "Wall Measurement", desc: "We take measurements of wall height, depth clearances, and switchboard locations." },
         { step: 2, title: "Internal Layout Plan", desc: "We design drawer partitions, hanging space, and drawers, tailored for your wardrobe storage needs." },
         { step: 3, title: "Materials Selection", desc: "Select external finishes like high-gloss laminates, acrylic panels, or tinted profile glass." },
-        { step: 4, title: "Factory Panel Cutting", desc: "Plywood boards are machine cut and edge-banded to ensure zero structural gaps." },
+        { step: 4, title: "Panel Preparation", desc: "Panels and fittings are prepared to the approved wardrobe dimensions." },
         { step: 5, title: "On-Site Assembly", desc: "Modular sections are bolted together and sliding doors aligned on-site within 3-5 days." }
       ]
     },
@@ -331,7 +331,7 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
       ]
     },
     faqs: [
-      { question: "Do you manufacture sliding profile glass wardrobes?", answer: "Yes! We specialize in champagne-gold and black aluminum profile glass wardrobes with automatic interior LED strip lights." },
+      { question: "Do you provide customized sliding profile glass wardrobes?", answer: "Yes! We specialize in champagne-gold and black aluminum profile glass wardrobes with automatic interior LED strip lights." },
       { question: "How much depth is required for a sliding wardrobe?", answer: "A sliding wardrobe requires a minimum depth of 24 inches to ensure hanger garments do not rub against the sliding doors." },
       { question: "What sliding hardware brands do you use?", answer: "We install heavy-duty sliding tracks and soft-close mechanisms from Hettich, Hafele, and Ebco." },
       { question: "Can we customize the internal layout and drawers?", answer: "Absolutely. You can customize the count of hanging rods, locker drawers, pull-out trousers racks, and tie organizers." },
@@ -344,7 +344,7 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
     title: "Modern TV Unit & Wall Panel Designers in Ahmedabad | Custom Consoles",
     metaDescription: "Get customized TV units and wall paneling in Ahmedabad. Floating consoles, marble sheet backgrounds, fluted wooden louvers, and warm LED setups designed to fit your TV size.",
     h1: "Modern TV Unit & Wall Panel Designers in Ahmedabad",
-    keywords: ["TV Unit Design Ahmedabad", "Floating TV Console Gota", "Fluted Wall Paneling Satellite", "Marble TV background Thaltej", "Custom TV unit factory rates"],
+    keywords: ["TV Unit Design Ahmedabad", "Floating TV Console Gota", "Fluted Wall Paneling Satellite", "Marble TV background Thaltej", "Customized TV unit quotations"],
     hero: {
       subtitle: "Enhance your entertainment experience with elegant wall-mounted TV backdrops featuring hidden wires and warm LED accent lighting.",
       image: "/images/tv_unit.png"
@@ -374,7 +374,7 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
         { step: 1, title: "Wall Space Analysis", desc: "We measure wall dimensions, television dimensions, and electrical point locations." },
         { step: 2, title: "3D Visualizer Render", desc: "We prepare 3D models showing colors, laminates, fluted panel patterns, and LED placement." },
         { step: 3, title: "Material Procurement", desc: "We source HDMR wood boards, selected veneers, and LED driver boxes." },
-        { step: 4, title: "Workshop Carpentry", desc: "Console drawers and back frames are cut and polished in our Gota factory." },
+        { step: 4, title: "On-site Carpentry", desc: "Our carpenters prepare and fit drawers, frames, and wall panels to the site dimensions." },
         { step: 5, title: "On-Site Installation", desc: "Backboards are wall-mounted, cable conduits routed, and console fitted within 2-3 days." }
       ]
     },
@@ -388,7 +388,7 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
       ]
     },
     faqs: [
-      { question: "How long does a standard TV unit installation take?", answer: "On-site installation takes about 2 to 3 days after cutting and processing is completed in our Gota workshop." },
+      { question: "How long does a standard TV unit installation take?", answer: "Installation time depends on the layout, materials, and site. We discuss the schedule before work begins." },
       { question: "Do you design pre-wired cable channels?", answer: "Yes, we route internal PVC conduits behind the wall paneling to hide all television power cords and HDMI cables." },
       { question: "Which back panel materials are popular in Ahmedabad?", answer: "Natural wood veneers, fluted louvers, high-definition marble sheets, charcoal cladding panels, and acoustic panels are highly popular." },
       { question: "Can the TV console accommodate home theaters and soundbars?", answer: "Absolutely. We customize drawer storage cabinet heights and media shelf slots to fit your audio amplifiers and soundbars." },
@@ -399,7 +399,7 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
     id: "home-interior-ahmedabad",
     slug: "home-interior-ahmedabad",
     title: "Turnkey Home Interior Solutions in Ahmedabad | 3D Designs",
-    metaDescription: "Premium turnkey residential interior services in Ahmedabad. Budget packages for 2BHK/3BHK flats, complete renovation, and custom wood carpentry. Direct factory rates.",
+    metaDescription: "Complete home interiors and on-site carpentry for apartments and houses in Ahmedabad and Gandhinagar. Discuss the scope and get a transparent quotation.",
     h1: "Turnkey Home Interior Solutions in Ahmedabad",
     keywords: ["Home Interior Ahmedabad", "Apartment Renovation Bopal", "3BHK Flat Interior Satellite", "Turnkey residential solutions Gota", "Plywood furniture package"],
     hero: {
@@ -412,7 +412,7 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
       points: [
         { title: "No Hidden Project Cost", desc: "We provide itemized budget cost lists before commencing site work." },
         { title: "3D Photorealistic Design", desc: "Visualize colors, veneers, and furniture coordinates before production." },
-        { title: "Direct Factory Pricing", desc: "Save up to 30% by skipping retail showroom margins and intermediaries." }
+        { title: "Transparent Quotations", desc: "Review the materials and scope of work in your quotation before approving the project." }
       ]
     },
     benefits: {
@@ -428,10 +428,10 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
       title: "Our Home Renovation Journey",
       description: "We follow a systematic workflow from measurement to final key handover.",
       steps: [
-        { step: 1, title: "Free Site Visit", desc: "We visit your property to measure dimensions and discuss layout concepts." },
+        { step: 1, title: "Site Visit", desc: "We visit your property to measure dimensions and discuss layout concepts." },
         { step: 2, title: "Design Proposal & 3D Render", desc: "We present layout options and prepare detailed 3D color illustrations." },
         { step: 3, title: "Material Procurement", desc: "We help you select CP teak wood, veneers, laminates, fabrics, and hardware." },
-        { step: 4, title: "Factory Production", desc: "All plywood panels and cabinetry are cut and edge-banded in our Gota workshop." },
+        { step: 4, title: "On-site Furniture Work", desc: "Our carpenters carry out furniture work and fitting to the approved dimensions." },
         { step: 5, title: "Assembly & Handover", desc: "Mess-free on-site assembly, painting, false ceiling, cleanup, and final handover." }
       ]
     },
@@ -445,11 +445,11 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
       ]
     },
     faqs: [
-      { question: "Do you charge separately for site visits and initial budgeting?", answer: "No, site visits, measurements, and initial budget estimations are completely free for properties inside Ahmedabad." },
-      { question: "What is your process for full apartment renovation?", answer: "We take dimensions, prepare 3D designs, fabricate cabinetry modules in our Gota factory, coordinate paint/electrical works on-site, and assemble modular components." },
+      { question: "How do I arrange a site visit?", answer: "Share your location and project requirements. We’ll confirm availability and discuss the next steps before booking a visit." },
+      { question: "What is your process for full apartment renovation?", answer: "We measure your property, discuss layouts and materials, then coordinate carpentry, painting, electrical work, and installation on site." },
       { question: "Are electrical, false ceiling, and carpentry managed by a single supervisor?", answer: "Yes, we deploy a dedicated project supervisor to coordinate all specialized craftsmen, ensuring zero gaps." },
       { question: "Do you offer packages for 2BHK and 3BHK flat interiors?", answer: "Yes, we offer customized material packages (laminates, veneers, PU coatings) based on exact carpet area measurements and your budget." },
-      { question: "How do you ensure project handover deadlines are met?", answer: "We execute major cabinetry cutting, edge-banding, and painting inside our factory. This minimizes on-site delay risks, ensuring handover on time." }
+      { question: "How do you ensure project handover deadlines are met?", answer: "We agree on the scope, material selections, and installation milestones before work starts and discuss schedule changes as they arise." }
     ]
   }
 };

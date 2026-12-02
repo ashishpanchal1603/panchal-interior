@@ -11,7 +11,7 @@ import { useToast } from "@/components/admin/Toast";
 const interestOptions = [
   { value: "", label: "General Inquiry / Custom Project" },
   { value: "Custom Furniture", label: "Custom Furniture" },
-  { value: "Sofa Manufacturing", label: "Sofa Manufacturing" },
+  { value: "Sofa Manufacturing", label: "Customized Sofas" },
   { value: "Modular Kitchen", label: "Modular Kitchen" },
   { value: "Interior Design", label: "Interior Design" },
   { value: "Electrical Work", label: "Electrical Work" },
@@ -73,7 +73,7 @@ export default function QuoteModal() {
 
   // Sync prefilled interest when modal opens
   useEffect(() => {
-    const targetInterest = prefilledItem || "";
+    const targetInterest = interestOptions.find((option) => option.label === prefilledItem)?.value ?? prefilledItem;
     if (interest !== targetInterest) {
       const timer = setTimeout(() => {
         setInterest(targetInterest);

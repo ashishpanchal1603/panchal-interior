@@ -37,7 +37,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
       `interior design ${project.location.toLowerCase()}`,
       `bespoke carpentry ${project.category.toLowerCase()}`,
       "Ahmedabad interior designer",
-      "Gota furniture workshop"
+      "On-site carpentry Ahmedabad"
     ],
     alternates: {
       canonical: `https://panchal-interior.vercel.app/projects/${project.slug}`,
@@ -246,7 +246,7 @@ export default async function ProjectDetailPage(props: PageProps) {
               Project Design & Execution Overview
             </h2>
             <p className="text-stone-600 text-sm leading-relaxed">
-              {project.description} This layout was customized to match the floor plan parameters, focusing on space optimization, structural durability, and a premium aesthetic finish. All cabinetry and wooden profiles were machined and finished in our Gota factory to ensure zero on-site gaps.
+              {project.description} This layout was customized to match the floor plan parameters, focusing on space optimization, structural durability, and a premium aesthetic finish.
             </p>
             <p className="text-stone-600 text-sm leading-relaxed">
               From false ceilings with conceal LED profiles to heavy-duty wardrobe drawers, our designers supervised every segment. The result is a seamless, beautiful living space built with termite-treated logs and boiling water resistant boards.
@@ -294,7 +294,7 @@ export default async function ProjectDetailPage(props: PageProps) {
             <ShieldCheck className="h-8 w-8 text-primary mb-3" />
             <h4 className="font-bold text-white text-sm">5-Year Wood Warranty</h4>
             <p className="text-stone-400 text-xs mt-2 leading-relaxed">
-              Every solid wood custom furniture and modular plywood frame in this project carries our workshop-direct replacement warranty.
+              Contact us for the warranty terms that apply to the furniture and fittings in your project.
             </p>
           </div>
         </div>
@@ -400,7 +400,7 @@ export default async function ProjectDetailPage(props: PageProps) {
           <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#a17a4c_1px,transparent_1px)] [background-size:16px_16px]" />
           <h3 className="font-outfit text-2xl font-bold">Love this project layout style?</h3>
           <p className="text-stone-400 text-xs sm:text-sm mt-3 max-w-md mx-auto leading-relaxed">
-            Connect with राजेश पंचाल and schedule a free site visit. We will take exact site measurements and prepare custom 3D estimates.
+            Book a site visit to discuss your layout, measurements, materials, and quotation.
           </p>
           <div className="mt-8 flex flex-wrap gap-3 justify-center">
             <BookConsultationButton
@@ -412,7 +412,7 @@ export default async function ProjectDetailPage(props: PageProps) {
               href="/contact"
               className="font-outfit font-medium text-sm md:text-base rounded-lg border border-stone-700 hover:bg-stone-800 text-stone-300 py-3 px-6 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              Contact Our Showroom
+              Discuss Your Furniture Requirements
             </Link>
           </div>
         </div>

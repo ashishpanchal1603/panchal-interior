@@ -30,10 +30,10 @@ interface LandingPageTemplateProps {
 export default function AhmedabadLandingTemplate({ config }: LandingPageTemplateProps) {
   // Conversion Optimization Badges data
   const conversionBadges = [
-    { title: "Free Site Visit", desc: " Ahmedabad measurements", icon: <MapPin className="h-6 w-6 text-primary" /> },
-    { title: "Free Consultation", desc: "Expert material review", icon: <HelpCircle className="h-6 w-6 text-primary" /> },
-    { title: "Factory Direct Pricing", desc: "No middleman markup", icon: <Tag className="h-6 w-6 text-primary" /> },
-    { title: "Custom Manufacturing", desc: "100% made to order", icon: <Wrench className="h-6 w-6 text-primary" /> },
+    { title: "Site Visit", desc: "Measurements at your property", icon: <MapPin className="h-6 w-6 text-primary" /> },
+    { title: "Personalized Consultation", desc: "Expert material review", icon: <HelpCircle className="h-6 w-6 text-primary" /> },
+    { title: "Transparent Quotations", desc: "Clear scope and material costs", icon: <Tag className="h-6 w-6 text-primary" /> },
+    { title: "Customized Furniture", desc: "100% made to order", icon: <Wrench className="h-6 w-6 text-primary" /> },
     { title: "Premium Materials", desc: "CP teak & BWR plywood", icon: <Gem className="h-6 w-6 text-primary" /> },
     { title: "On-Time Delivery", desc: "Guaranteed handover", icon: <Clock className="h-6 w-6 text-primary" /> }
   ];
@@ -58,38 +58,6 @@ export default function AhmedabadLandingTemplate({ config }: LandingPageTemplate
     ]
   };
 
-  // LocalBusiness Schema
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Panchal Interior ",
-    "image": "https://panchal-interior.vercel.app/images/hero.png",
-    "@id": `https://panchal-interior.vercel.app/${config.slug}/#localbusiness`,
-    "url": `https://panchal-interior.vercel.app/${config.slug}`,
-    "telephone": "+919664956491",
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Panchal Complex, Near Gota Bridge, Gota",
-      "addressLocality": "Ahmedabad",
-      "addressRegion": "Gujarat",
-      "postalCode": "382481",
-      "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 23.083652879129598,
-      "longitude": 72.52989107604581
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "09:00",
-      "closes": "20:00"
-    },
-    "sameAs": ["https://facebook.com", "https://instagram.com", "https://youtube.com"]
-  };
-
   // FAQ Schema
   const faqSchema = {
     "@context": "https://schema.org",
@@ -111,12 +79,6 @@ export default function AhmedabadLandingTemplate({ config }: LandingPageTemplate
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c")
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localBusinessSchema).replace(/</g, "\\u003c")
         }}
       />
       <script
@@ -225,8 +187,8 @@ export default function AhmedabadLandingTemplate({ config }: LandingPageTemplate
             </p>
             <div className="pt-4">
               <BookConsultationButton
-                label="Book Free Consultation"
-                productOrServiceName={`Workshop Visit - ${config.h1}`}
+                label="Request a Consultation"
+                productOrServiceName={`Site Visit - ${config.h1}`}
                 className="rounded-lg bg-stone-900 hover:bg-stone-850 text-white font-bold py-3 px-5 text-xs shadow transition cursor-pointer border-none"
               />
             </div>
@@ -327,7 +289,7 @@ export default function AhmedabadLandingTemplate({ config }: LandingPageTemplate
                   </div>
                   <div className="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
                     <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-100/50 px-2 py-0.5 rounded">
-                      ✔ Factory Direct
+                      On-site Service
                     </span>
                     <BookConsultationButton
                       label="Get Free Quote"
@@ -348,7 +310,7 @@ export default function AhmedabadLandingTemplate({ config }: LandingPageTemplate
           <span className="text-xs font-bold text-primary uppercase tracking-widest">Neighborhood Services</span>
           <h2 className="font-cormorant text-3xl font-extrabold text-stone-900 mt-2">Areas We Serve in Ahmedabad</h2>
           <p className="text-stone-500 text-xs sm:text-sm mt-2">
-            Panchal Interior offers free site visits, consultations, and quick shipping to all major locations.
+            Based in Gota, we visit customers in Ahmedabad, Gandhinagar, and surrounding areas for consultation, measurements, and installation.
           </p>
         </div>
 
@@ -411,11 +373,11 @@ export default function AhmedabadLandingTemplate({ config }: LandingPageTemplate
         <div className="max-w-4xl mx-auto px-5 relative z-10 space-y-6">
           <h3 className="font-outfit text-3xl font-extrabold">Need Custom Layout Estimates in Ahmedabad?</h3>
           <p className="text-stone-400 text-sm max-w-xl mx-auto leading-relaxed">
-            Get in touch with Rajesh Panchal today. We provide completely free site measurements, layout blueprints, and factory-direct estimates.
+            Request a consultation to discuss your layout, site measurements, and quotation.
           </p>
           <div className="flex flex-wrap gap-3.5 justify-center pt-4">
             <BookConsultationButton
-              label="Book Free Consultation"
+              label="Request a Consultation"
               productOrServiceName={`${config.h1} Bottom CTA`}
               className="rounded-lg bg-primary hover:bg-primary-hover text-white font-bold py-3 px-6 text-sm cursor-pointer border-none shadow-md transition duration-300"
             />

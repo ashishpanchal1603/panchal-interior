@@ -39,7 +39,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Panchal Interior & Furniture Solutions | Custom Home Solutions in Ahmedabad",
   description:
-    "Bespoke furniture manufacturing, modular kitchens, wardrobes, sofa sets, and turnkey residential/commercial interior designs in Ahmedabad, Gujarat. 5-year warranty.",
+    "On-site carpentry, customized furniture, modular kitchens, and complete home interiors in Ahmedabad, Gandhinagar, and surrounding areas.",
   alternates: {
     canonical: "https://panchal-interior.vercel.app",
   },
@@ -47,16 +47,16 @@ export const metadata: Metadata = {
 
 const homeFaqs = [
   {
-    question: "What services does Panchal Interior  offer in Ahmedabad?",
-    answer: "We offer end-to-end interior design and custom furniture manufacturing solutions. This includes custom sofas, modular kitchens, modular wardrobes, TV unit design, bedroom furniture, false ceilings, electrical work, and turnkey residential and commercial execution."
+    question: "What furniture and interior services do you offer?",
+    answer: "We provide on-site carpentry and customized furniture, including modular kitchens, wardrobes, TV units, bedroom furniture, and pooja mandirs, plus complete home interiors."
   },
   {
-    question: "Do you have a physical workshop or experience center?",
-    answer: "Yes! Our main manufacturing workshop is located near Gota Bridge, Ahmedabad. Customers are welcome to schedule a visit to inspect materials, watch raw furniture carpentry in progress, and review finish catalog options."
+    question: "Which areas do you serve?",
+    answer: "We are based in Gota, Ahmedabad, Gujarat and serve Ahmedabad, Gandhinagar, and surrounding areas at customers’ properties."
   },
   {
-    question: "Is the site measurement and consultation visit completely free?",
-    answer: "Absolutely. We offer a free, no-obligation site measurement visit anywhere in Ahmedabad. Our team will visit your property, take precise measurements, evaluate space requirements, and discuss layout ideas."
+    question: "What happens during a site visit?",
+    answer: "We take measurements at your property and discuss layouts, materials, and the scope of work before preparing a quotation."
   },
   {
     question: "What materials do you use for modular kitchens and furniture?",
@@ -111,55 +111,6 @@ export default function HomePage() {
     }
   };
 
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Panchal Interior & Furniture Solutions",
-    "image": "https://panchal-interior.vercel.app/images/hero.png",
-    "@id": "https://panchal-interior.vercel.app/#localbusiness",
-    "url": "https://panchal-interior.vercel.app",
-    "telephone": "+919664956491",
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Panchal Complex, Near Gota Bridge, Gota",
-      "addressLocality": "Ahmedabad",
-      "addressRegion": "Gujarat",
-      "postalCode": "382481",
-      "addressCountry": "IN",
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 23.083652879129598,
-      "longitude": 72.52989107604581,
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "09:00",
-      "closes": "20:00",
-    },
-    "sameAs": ["https://facebook.com", "https://instagram.com", "https://youtube.com"],
-  };
-
-  const furnitureStoreSchema = {
-    "@context": "https://schema.org",
-    "@type": "FurnitureStore",
-    "name": "Panchal Interior & Furniture Solutions",
-    "image": "https://panchal-interior.vercel.app/images/sofa_set.png",
-    "@id": "https://panchal-interior.vercel.app/#furniturestore",
-    "url": "https://panchal-interior.vercel.app",
-    "telephone": "+919664956491",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Panchal Complex, Near Gota Bridge, Gota",
-      "addressLocality": "Ahmedabad",
-      "addressRegion": "Gujarat",
-      "postalCode": "382481",
-      "addressCountry": "IN",
-    },
-  };
-
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -177,18 +128,6 @@ export default function HomePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localBusinessSchema).replace(/</g, "\\u003c"),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(furnitureStoreSchema).replace(/</g, "\\u003c"),
-        }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -243,7 +182,7 @@ export default function HomePage() {
                     <ArrowRight className="h-4 w-4 transform group-hover:translate-x-1 transition-transform" />
                   </Link>
                   <BookConsultationButton
-                    label="Book Free Consultation"
+                    label="Request a Consultation"
                     className="font-outfit font-medium text-xs text-primary hover:underline cursor-pointer bg-transparent border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     productOrServiceName={service.name}
                   />
@@ -350,7 +289,7 @@ export default function HomePage() {
                 Why Choose Us
               </h2>
               <p className="text-stone-500 text-sm mt-3 max-w-xl mx-auto">
-                Our commitment to materials, design, and direct factory pricing makes us your perfect home solutions partner.
+                Our commitment to materials, design, and transparent quotations makes us your perfect home solutions partner.
               </p>
             </AnimateOnScroll>
           </div>
@@ -531,11 +470,11 @@ export default function HomePage() {
             Ready to Transform Your Living Space?
           </h2>
           <p className="text-stone-400 text-sm sm:text-base mt-4 max-w-xl mx-auto leading-relaxed">
-            Get in touch with our design experts today. We provide free site measurement consultations and dynamic 3D rendering designs.
+            Get in touch with our design experts today. Book a site visit to discuss measurements, materials, and layout options.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
             <BookConsultationButton
-              label="Get Free Site Visit"
+              label="Book a Site Visit"
               productOrServiceName="Bottom CTA"
               className="font-outfit font-medium text-sm md:text-base rounded-lg bg-primary hover:bg-primary-hover text-white py-3 px-8 shadow-lg transition duration-300 cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             />

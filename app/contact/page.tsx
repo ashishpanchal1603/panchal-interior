@@ -4,18 +4,19 @@ import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import FaqAccordion from "@/components/FaqAccordion";
 import type { Metadata } from "next";
+import { getBaseUrl } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Contact Us — Schedule Site Measurement Visit",
   description:
-    "Connect with Panchal Interior design team in Ahmedabad. Schedule a free site measurement visit or visit our factory workshop near Gota Bridge.",
+    "Book a site visit or request a quotation for on-site carpentry, customized furniture, and interiors in Ahmedabad and Gandhinagar.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
     title: "Contact Us — Schedule Site Measurement Visit | Panchal Interior",
     description:
-      "Connect with Panchal Interior design team in Ahmedabad. Schedule a free site measurement visit or visit our factory workshop near Gota Bridge.",
+      "Book a site visit or request a quotation for on-site carpentry, customized furniture, and interiors in Ahmedabad and Gandhinagar.",
     url: "https://panchal-interior.vercel.app/contact",
     siteName: "Panchal Interior",
     locale: "en_IN",
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact Us — Schedule Site Measurement Visit | Panchal Interior",
     description:
-      "Connect with Panchal Interior design team in Ahmedabad. Schedule a free site measurement visit or visit our factory workshop near Gota Bridge.",
+      "Book a site visit or request a quotation for on-site carpentry, customized furniture, and interiors in Ahmedabad and Gandhinagar.",
     images: ["https://panchal-interior.vercel.app/og-image.jpg"],
   },
 };
@@ -41,9 +42,9 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   const contactFaqs = [
     {
-      question: "Do you charge for site visits and measurements?",
+      question: "How do I book a site visit?",
       answer:
-        "No, site visits and measurements are completely free of charge for locations within Ahmedabad. Our supervisor will visit your site, take precise dimensions, and discuss initial layouts with no obligation.",
+        "Share your location and requirements using the contact form. We’ll discuss availability, measurements, and material options before arranging a visit.",
     },
     {
       question: "What is your warranty policy on wood furniture?",
@@ -53,7 +54,7 @@ export default function ContactPage() {
     {
       question: "What is the typical timeframe for a modular kitchen setup?",
       answer:
-        "Once the 3D layout design is approved and dimensions are finalized, factory cutting and edge-banding takes 10-12 days. On-site modular assembly and countertop quartz fitting takes only 3-5 days, causing minimal disruption at your home.",
+        "The schedule depends on the approved layout, material selections, and site conditions. We discuss the timing for carpentry, fitting, and countertop installation before work begins.",
     },
   ];
 
@@ -62,20 +63,8 @@ export default function ContactPage() {
     "@type": "ContactPage",
     "name": "Contact Panchal Interior",
     "description": "Get in touch with Panchal Interior to schedule a site measurement visit in Ahmedabad.",
-    "url": "https://panchal-interior.vercel.app/contact",
-    "mainEntity": {
-      "@type": "ProfessionalService",
-      "name": "Panchal Interior & Furniture Solutions",
-      "telephone": "+919664956491",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Panchal Complex, Near Gota Bridge, Gota",
-        "addressLocality": "Ahmedabad",
-        "addressRegion": "Gujarat",
-        "postalCode": "382481",
-        "addressCountry": "IN",
-      },
-    },
+    "url": `${getBaseUrl()}/contact`,
+    "mainEntity": { "@id": `${getBaseUrl()}/#business` },
   };
 
   const faqPageSchema = {
@@ -110,7 +99,7 @@ export default function ContactPage() {
         <div className="absolute inset-0">
           <Image
             src="/images/hero.png"
-            alt="Panchal Interior Gota Factory Showroom Map Contact"
+            alt="Panchal Interior Gota "
             fill
             priority
             sizes="100vw"
@@ -127,7 +116,7 @@ export default function ContactPage() {
             Contact Panchal Interior
           </h1>
           <p className="text-stone-400 text-xs sm:text-sm mt-3 max-w-xl mx-auto">
-            Have a project in mind? Reach out to our design consultants or visit our factory workshop directly in Ahmedabad.
+            Tell us about your project to arrange a consultation at your property in Ahmedabad, Gandhinagar, or a surrounding area.
           </p>
         </div>
       </section>
@@ -139,7 +128,7 @@ export default function ContactPage() {
           {/* Contact Cards Block */}
           <div className="bg-white border border-stone-200/60 rounded-2xl p-6 shadow-sm space-y-6">
             <h2 className="font-cormorant text-xl font-bold text-stone-900 border-b border-stone-100 pb-3">
-              Office & Factory Details
+              Contact & Service Area
             </h2>
 
             <ul className="space-y-5 text-sm">
@@ -149,10 +138,10 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <span className="block text-xs font-bold text-stone-400 uppercase tracking-wider">
-                    Factory Address
+                    Areas We Serve
                   </span>
                   <span className="block text-stone-700 font-semibold leading-relaxed mt-1">
-                    Panchal Complex, Near Gota Bridge, Gota, Ahmedabad, Gujarat - 382481
+                    Ahmedabad, Gandhinagar, and surrounding areas. Based in Gota, Ahmedabad, Gujarat.
                   </span>
                 </div>
               </li>
@@ -197,13 +186,10 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <span className="block text-xs font-bold text-stone-400 uppercase tracking-wider">
-                    Operating Hours
+                    Site Visits
                   </span>
                   <span className="block text-stone-700 font-semibold mt-1">
-                    Monday - Saturday: 9:00 AM - 8:00 PM <br />
-                    <span className="text-stone-400 font-medium">
-                      (Sundays: Pre-booked Site Visits Only)
-                    </span>
+                    By appointment at your property
                   </span>
                 </div>
               </li>
@@ -218,42 +204,18 @@ export default function ContactPage() {
         </div>
 
         {/* Right Column (7 Cols): Contact Form */}
-        <div className="lg:col-span-7">
+        <div id="contact-form" className="lg:col-span-7 scroll-mt-24">
           <ContactForm />
         </div>
       </section>
 
-      {/* 3. Embedded Google Maps Section */}
       <section className="max-w-7xl mx-auto px-5 mt-16">
-        <div className="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm">
-          <div className="p-5 border-b border-stone-100 flex justify-between items-center bg-stone-50">
-            <div>
-              <h3 className="font-outfit text-lg font-bold text-stone-900">Visit Our Factory Workshop</h3>
-              <p className="text-stone-400 text-xs mt-0.5">Explore materials, laminates, and wood logs in person.</p>
-            </div>
-            <a
-              href="https://maps.google.com/?q=Gota+Bridge,+Ahmedabad"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Panchal Complex location in Google Maps"
-              className="text-xs font-bold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              Open in Google Maps
-            </a>
+        <div className="bg-white border border-stone-200 rounded-2xl shadow-sm p-6 flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <h2 className="font-outfit text-lg font-bold text-stone-900">Plan a Site Visit</h2>
+            <p className="text-stone-600 text-sm mt-1">Share your location and furniture requirements so we can arrange a visit to your property.</p>
           </div>
-
-          <div className="h-96 w-full relative">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3670.366710492806!2d72.52989107604581!3d23.083652879129598!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e82dc430f8f87%3A0xe54fa2373fb2e389!2sGota%20Bridge!5e0!3m2!1sen!2sin!4v1717876800000!5m2!1sen!2sin"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen={true}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Panchal Interior Factory Location Map"
-            />
-          </div>
+          <a href="#contact-form" className="text-sm font-bold text-primary hover:underline">Book a Site Visit</a>
         </div>
       </section>
     </div>

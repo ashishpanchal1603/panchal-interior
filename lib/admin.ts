@@ -160,7 +160,7 @@ export const getSettings = () => readJsonFile<AdminSettings>("settings.json", {
     name: "Panchal Interior",
     phone: "+91 96649 56491",
     email: "info@panchalinterior.com",
-    address: "Panchal Complex, Near Gota Bridge, Gota, Ahmedabad"
+    address: "Based in Gota, Ahmedabad, Gujarat"
   },
   defaultTerms: []
 });

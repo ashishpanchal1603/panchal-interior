@@ -41,7 +41,7 @@ export default function Footer() {
 
   const servicesLinks = [
     { label: "Custom Furniture", href: "/services/custom-furniture" },
-    { label: "Sofa Manufacturing", href: "/services/sofa-manufacturing" },
+    { label: "Customized Sofas", href: "/services/sofa-manufacturing" },
     { label: "Modular Kitchen", href: "/services/modular-kitchen" },
     { label: "Interior Design", href: "/services/interior-design" },
     { label: "Electrical Work", href: "/services/electrical-work" },
@@ -77,7 +77,7 @@ export default function Footer() {
             </div>
           </Link>
           <p className="text-sm text-stone-400 leading-relaxed">
-            Ahmedabad&apos;s leading custom furniture manufacturers and turnkey interior design consultants. Delivering quality, style, and premium comfort to homes since 2011.
+            On-site carpentry, customized furniture, and complete home interiors. Based in Gota, Ahmedabad, and serving Ahmedabad, Gandhinagar, and surrounding areas.
           </p>
           <div className="flex gap-3 pt-2">
             <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Panchal Interior Facebook Page" className="flex h-9 w-9 items-center justify-center rounded-full bg-stone-900 text-stone-400 hover:bg-primary hover:text-white transition">
@@ -180,7 +180,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Col 4: Contact & Showroom */}
+        {/* Col 4: Contact & Service Area */}
         <div>
           <h4 className="font-outfit text-white text-base font-bold uppercase tracking-wider border-b border-stone-800 pb-3 mb-5">
             Get In Touch
@@ -189,7 +189,7 @@ export default function Footer() {
             <li className="flex gap-3">
               <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
               <span className="text-stone-400 leading-relaxed">
-                Panchal Complex, Near Gota Bridge, Gota, Ahmedabad, Gujarat - 382481
+                Ahmedabad, Gandhinagar, and surrounding areas
               </span>
             </li>
             <li className="flex gap-3 items-center">
@@ -207,7 +207,7 @@ export default function Footer() {
             <li className="flex gap-3 items-center">
               <Clock className="h-5 w-5 text-primary shrink-0" />
               <span className="text-stone-400">
-                Mon - Sat: 9:00 AM - 8:00 PM
+                Site visits by appointment
               </span>
             </li>
           </ul>

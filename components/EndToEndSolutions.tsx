@@ -231,7 +231,7 @@ const categoryGalleries: Record<string, { title: string; subtitle: string; image
   },
   movable: {
     title: "Sofa Frame & Custom Furniture Carpentry",
-    subtitle: "Seasoned pine/neem wood frames, heavy webbing, and Sleepwell foam in our local workshop",
+    subtitle: "Seasoned pine/neem wood frames, heavy webbing, and Sleepwell foam",
     images: [
       "/images/sofa_carpenter_1.png",
       "/images/sofa_frame_construction.png",
@@ -242,7 +242,7 @@ const categoryGalleries: Record<string, { title: string; subtitle: string; image
   },
   pooja: {
     title: "Artisanal Teak Wood Pooja Mandirs",
-    subtitle: "Teak carvings, temple domes, and melamine hand polishing work in our Gota workshop",
+    subtitle: "Teak carvings, temple domes, and melamine hand polishing work",
     images: [
       "/images/pooja_unit_carpenter_1.png",
       "/images/custom_door_grill.png",
@@ -408,7 +408,7 @@ export default function EndToEndSolutions() {
             End-to-End Interior Solutions
           </h2>
           <p className="text-stone-500 text-sm sm:text-base mt-4">
-            Everything you need for your home under one roof. Our Ahmedabad workshop designs and manufactures all components locally.
+            From modular kitchens and customized wardrobes to TV units, bedroom furniture, and pooja mandirs, we plan and carry out furniture work at your property.
           </p>
         </div>
 
@@ -518,7 +518,7 @@ export default function EndToEndSolutions() {
                       {/* Carpentry badge for raw work-in-progress pictures */}
                       {img.includes("carpenter") && (
                         <span className="absolute top-2 left-2 text-[9px] font-black uppercase tracking-wider bg-amber-500 text-stone-950 px-2 py-0.5 rounded-md shadow">
-                          Workshop / On-Site Work
+                          Carpentry in Progress
                         </span>
                       )}
                     </div>
@@ -529,7 +529,7 @@ export default function EndToEndSolutions() {
               {/* Modal Footer */}
               <div className="p-5 border-t border-stone-150 bg-white flex flex-col sm:flex-row justify-between items-center gap-4 shrink-0">
                 <div className="text-left hidden sm:block">
-                  <span className="text-[10px] uppercase font-black tracking-widest text-primary">Ahmedabad Carpentry Factory</span>
+                  <span className="text-[10px] uppercase font-black tracking-widest text-primary">On-site Carpentry</span>
                   <p className="text-xs text-stone-500 mt-0.5">Custom solid wood designs, termite-proof treatments & 5-year warranty.</p>
                 </div>
                 {/* <button
@@ -541,7 +541,7 @@ export default function EndToEndSolutions() {
                   className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold py-3 px-6 shadow-md transition duration-300 cursor-pointer text-sm"
                 >
                   <Send className="h-4 w-4" />
-                  <span>Get Free Measurement Quote</span>
+                  <span>Get a Free Quote</span>
                 </button> */}
               </div>
             </motion.div>

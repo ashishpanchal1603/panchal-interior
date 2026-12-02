@@ -101,7 +101,7 @@ export const servicesData: Service[] = [
       { step: 1, title: "Consultation & Measurement", desc: "We discuss your layout, functional requirements, and styling choices." },
       { step: 2, title: "3D CAD Modeling", desc: "Our designers prepare custom 3D models with detailed measurements for your approval." },
       { step: 3, title: "Material Selection", desc: "Select from a wide range of premium veneers, laminates, fabrics, and hardware." },
-      { step: 4, title: "Crafting & Finishing", desc: "Our skilled carpenters build and polish the furniture in our state-of-the-art workshop." },
+      { step: 4, title: "Crafting & Finishing", desc: "Our carpenters carry out furniture work and finishing at your property." },
       { step: 5, title: "Delivery & Installation", desc: "Careful transport and professional installation by our team." }
     ],
     faqs: [
@@ -111,8 +111,8 @@ export const servicesData: Service[] = [
   },
   {
     slug: "sofa-manufacturing",
-    name: "Sofa Manufacturing",
-    description: "Modern, luxury, and ergonomic sofa manufacturing solutions with premium fabrics and foam.",
+    name: "Customized Sofas",
+    description: "Customized sofas with fabric, foam, and layout options suited to your space.",
     icon: "Armchair",
     image: "/images/l_shape_sofa.png",
     features: [
@@ -151,7 +151,7 @@ export const servicesData: Service[] = [
       { step: 1, title: "Site Measurement & Analysis", desc: "We take precise measurements of the kitchen space, window openings, plumbing, and gas lines." },
       { step: 2, title: "2D Layout & 3D Rendering", desc: "We design a functional work triangle (Sink, Hob, Fridge) and prepare premium 3D visualizations." },
       { step: 3, title: "Material & Appliance Finalization", desc: "Choose cabinet finishes, countertop stone (granite, quartz), and built-in appliances (chimney, hob, oven)." },
-      { step: 4, title: "Factory Production", desc: "All modular cabinets and shutters are machine-cut and edge-banded in our factory for zero gaps." },
+      { step: 4, title: "Cabinetry Work", desc: "We prepare and fit modular cabinets and shutters to the approved measurements." },
       { step: 5, title: "Site Assembly", desc: "Quick and mess-free installation on-site within 4-7 days by our professional installers." }
     ],
     faqs: [
@@ -242,7 +242,7 @@ export const categoriesData: Category[] = [
   { id: "tv-unit", name: "TV Unit", description: "Modern and wooden wall-mounted TV consoles.", image: "/images/tv_unit.png" },
   { id: "wardrobe", name: "Wardrobe", description: "Bespoke sliding, open, and classic wardrobes.", image: "/images/wardrobe.png" },
   { id: "wooden-bed", name: "Wooden Bed", description: "Premium teak wood and hydraulic storage beds.", image: "/images/wooden_bed.png" },
-  { id: "modular-kitchen-cat", name: "Modular Kitchen", description: "Factory-finish custom modular kitchen setups.", image: "/images/modular_kitchen.png" }
+  { id: "modular-kitchen-cat", name: "Modular Kitchen", description: "Customized modular kitchens planned for your space.", image: "/images/modular_kitchen.png" }
 ];
 
 export const productsData: Product[] = [
@@ -334,7 +334,7 @@ export const productsData: Product[] = [
     id: "gloss-acrylic-modular-kitchen",
     categoryId: "modular-kitchen-cat",
     name: "German High-Gloss Acrylic Kitchen",
-    description: "A super premium modular kitchen utilizing factory-finished high-gloss acrylic panels. Features smart soft-close drawers, pull-out pantry, quartz countertop, and integrated profile handles.",
+    description: "A super premium modular kitchen utilizing high-gloss acrylic panels. Features smart soft-close drawers, pull-out pantry, quartz countertop, and integrated profile handles.",
     image: "/images/modular_kitchen.png",
     gallery: ["/images/modular_kitchen.png", "/images/hero.png"],
     //priceRange: "₹1,80,000 - ₹3,50,000",
@@ -509,7 +509,7 @@ export const projectsData: Project[] = [
       { title: "Bedroom Wardrobe", desc: "Custom floor-to-ceiling wardrobes featuring space-saving sliding profile mechanisms and internal LED coves." }
     ],
     faqs: [
-      { question: "Did you manufacture the sofa set in this project?", answer: "Yes, the sofa sets in our projects are custom-fabricated directly in our Gota workshop using 40-density HR Sleepwell foam and custom premium fabrics." }
+      { question: "Was the sofa set customized for this project?", answer: "Yes, the sofa was customized for the space and the selected upholstery." }
     ]
   },
   {
@@ -578,7 +578,7 @@ export const projectsData: Project[] = [
       { title: "Main Door Entrance", desc: "Custom hand-polished solid teak wood main door with detailed molding frames and brass handles." }
     ],
     faqs: [
-      { question: "How long did this kitchen setup take?", answer: "This project was completed within 15 Days including layout finalization, workshop cutting, and on-site assembly." }
+      { question: "How long did this kitchen setup take?", answer: "This project was completed within 15 Days including layout finalization, material preparation, and on-site installation." }
     ]
   },
   {
@@ -727,7 +727,7 @@ Here is a simple blueprint for budget allocation:
 **Key 2026 Trends:**
 1. **Teak Polish & Veneers**: Solid teak wood and warm veneers are returning to popularity over cold laminates, celebrating natural wood grains.
 2. **Climate-Smart False Ceilings**: Multi-layer false ceilings incorporating LED strip runs help insulate rooms from Ahmedabad's intense summer heat.
-3. **Factory-Finished Modular Furniture**: Homeowners are choosing off-site factory cutting and edge-banding to minimize on-site dust, paint smells, and carpentry delays.
+3. **Furniture Planned Around the Site**: Confirm measurements, access, and material selections early so carpentry and installation can be scheduled around the household.
 4. **Open Kitchen Layouts**: Parallel modular kitchens with breakfast counters are replacing traditional closed kitchens in modern apartments.`,
     date: "June 18, 2026",
     author: "Rajesh Panchal",
@@ -761,14 +761,6 @@ export const testimonialsData: Testimonial[] = [
     location: "Bodakdev, Ahmedabad",
     text: "Extremely pleased with the TV cabinet and wardrobe execution. They did 3D visualization first, and the actual delivery looks exactly like the 3D renders. Soft-close drawers function incredibly smoothly.",
     rating: 5
-  },
-  {
-    id: 4,
-    name: "Pooja Mehta",
-    role: "Business Owner",
-    location: "C.G. Road, Ahmedabad",
-    text: "Professional service and transparent pricing. No hidden costs. They used high quality Hettich hardware and provided direct factory rates. Excellent support!",
-    rating: 5
   }
 ];
 
@@ -781,8 +773,8 @@ export const statsData: Stat[] = [
 
 export const advantagesData: Advantage[] = [
   {
-    title: "Factory Direct Prices",
-    description: "No middlemen margins. We manufacture furniture directly in our local workshop, passing on the cost benefits to you.",
+    title: "Transparent Quotations",
+    description: "We discuss materials, dimensions, and the scope of work before preparing a quotation.",
     icon: "BadgePercent"
   },
   {
@@ -802,7 +794,7 @@ export const advantagesData: Advantage[] = [
   },
   {
     title: "On Time Delivery",
-    description: "We strictly adhere to project timelines. We plan and build major parts in our workshop to avoid on-site delays.",
+    description: "We plan carpentry and installation around the site schedule and discuss milestones before work begins.",
     icon: "CalendarCheck"
   },
   {

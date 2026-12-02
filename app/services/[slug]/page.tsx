@@ -9,6 +9,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import BookConsultationButton from "@/components/BookConsultationButton";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import type { Metadata } from "next";
+import { getBaseUrl, serviceAreas } from "@/lib/schema";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -30,13 +31,13 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
 
   return {
     title: `${service.name} — Custom Solutions in Ahmedabad`,
-    description: `${service.description} Custom-built in our local Gota workshop. View 3D layout designs and execution specifications.`,
+    description: `${service.description} Available across Ahmedabad, Gandhinagar, and surrounding areas.`,
     alternates: {
       canonical: `https://panchal-interior.vercel.app/services/${service.slug}`,
     },
     openGraph: {
       title: `${service.name} — Custom Solutions in Ahmedabad | Panchal Interior`,
-      description: `${service.description} Custom-built in our local Gota workshop. View 3D layout designs and execution specifications.`,
+      description: `${service.description} Available across Ahmedabad, Gandhinagar, and surrounding areas.`,
       url: `https://panchal-interior.vercel.app/services/${service.slug}`,
       type: "website",
       images: [
@@ -51,7 +52,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: `${service.name} — Custom Solutions in Ahmedabad | Panchal Interior`,
-      description: `${service.description} Custom-built in our local Gota workshop. View 3D layout designs and execution specifications.`,
+      description: `${service.description} Available across Ahmedabad, Gandhinagar, and surrounding areas.`,
       images: ["https://panchal-interior.vercel.app/og-image.jpg"],
     },
   };
@@ -81,20 +82,13 @@ export default async function ServiceDetailPage(props: PageProps) {
 
   const professionalServiceSchema = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Service",
     "name": `Panchal ${service.name} Services`,
-    "image": `https://panchal-interior.vercel.app${service.image}`,
-    "@id": `https://panchal-interior.vercel.app/services/${service.slug}/#service`,
-    "url": `https://panchal-interior.vercel.app/services/${service.slug}`,
-    "telephone": "+919664956491",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Panchal Complex, Near Gota Bridge, Gota",
-      "addressLocality": "Ahmedabad",
-      "addressRegion": "Gujarat",
-      "postalCode": "382481",
-      "addressCountry": "IN",
-    },
+    "image": `${getBaseUrl()}${service.image}`,
+    "@id": `${getBaseUrl()}/services/${service.slug}/#service`,
+    "url": `${getBaseUrl()}/services/${service.slug}`,
+    "areaServed": serviceAreas,
+    "provider": { "@id": `${getBaseUrl()}/#business` },
   };
 
   const breadcrumbSchema = {
@@ -188,7 +182,7 @@ export default async function ServiceDetailPage(props: PageProps) {
               Service Overview & Specifications
             </h2>
             <p className="text-stone-600 text-sm leading-relaxed">
-              We deliver premium-grade construction and finishes custom-made in our local workshop. When choosing Panchal Interior for {service.name}, you are guaranteed durability, fine wood craftsmanship, and zero middleman markup.
+              We discuss the requirements for {service.name} at your property and provide a quotation based on materials, site measurements, and the scope of work.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
               {service.features.map((feat, i) => (
@@ -249,13 +243,13 @@ export default async function ServiceDetailPage(props: PageProps) {
               Request Site Measurement
             </h3>
             <p className="text-stone-400 text-xs mt-2 leading-relaxed relative z-10">
-              We send our senior supervisor to your site in Ahmedabad for free measurement and material discussion.
+              Book a site visit for measurements and material selection in Ahmedabad, Gandhinagar, or nearby areas.
             </p>
 
             <ul className="space-y-4 my-6 text-xs text-stone-300 border-t border-stone-800 pt-6 relative z-10">
               <li className="flex gap-2.5 items-center">
                 <Calendar className="h-4.5 w-4.5 text-primary shrink-0" />
-                <span>Available Mon - Sat (9am - 6pm)</span>
+                <span>Site visits by appointment</span>
               </li>
               <li className="flex gap-2.5 items-center">
                 <MessageSquareCode className="h-4.5 w-4.5 text-primary shrink-0" />
@@ -264,7 +258,7 @@ export default async function ServiceDetailPage(props: PageProps) {
             </ul>
 
             <BookConsultationButton
-              label="Book Free Consultation"
+              label="Request a Consultation"
               productOrServiceName={`${service.name} Service Detail`}
               className="w-full rounded-xl bg-primary hover:bg-primary-hover text-white font-bold py-3 px-4 shadow-md transition text-sm relative z-10 cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             />

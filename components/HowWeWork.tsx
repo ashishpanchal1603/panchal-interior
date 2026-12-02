@@ -27,14 +27,14 @@ export default function HowWeWork() {
     },
     {
       step: 4,
-      title: "Manufacturing",
-      desc: "We build all cabinets and units in our local factory with strict quality checks and premium plywood.",
+      title: "On-site Carpentry",
+      desc: "Our carpenters carry out furniture work at your property using the agreed materials and dimensions.",
       icon: <Hammer className="h-5 w-5 text-primary" />
     },
     {
       step: 5,
       title: "Installation",
-      desc: "Complete on-site assembly, precise fitting, and handover by our expert in-house carpentry team.",
+      desc: "Complete on-site assembly, precise fitting, and handover by our carpentry team.",
       icon: <CheckSquare className="h-5 w-5 text-primary" />
     }
   ];
@@ -92,7 +92,7 @@ export default function HowWeWork() {
         {/* Call to Action Trigger */}
         <div className="mt-16 text-center">
           <BookConsultationButton
-            label="Book Free Consultation"
+            label="Request a Consultation"
             productOrServiceName="Process Timeline Consultation"
             className="font-outfit font-medium text-sm md:text-base group inline-flex items-center gap-2 rounded-xl bg-primary hover:bg-primary-hover text-white py-3.5 px-8 shadow-lg transition duration-300 cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           />

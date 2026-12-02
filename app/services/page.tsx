@@ -18,14 +18,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Professional Furniture & Interior Services",
   description:
-    "We provide modular kitchen setup, customized sofa manufacturing, wardrobes, custom solid wood furniture, electrical design, and premium painting services in Ahmedabad.",
+    "Explore on-site carpentry, modular kitchens, customized sofas and wardrobes, solid wood furniture, electrical work, and painting across Ahmedabad and Gandhinagar.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
     title: "Professional Furniture & Interior Services | Panchal Interior",
     description:
-      "We provide modular kitchen setup, customized sofa manufacturing, wardrobes, custom solid wood furniture, electrical design, and premium painting services in Ahmedabad.",
+      "Explore on-site carpentry, modular kitchens, customized sofas and wardrobes, solid wood furniture, electrical work, and painting across Ahmedabad and Gandhinagar.",
     url: "https://panchal-interior.vercel.app/services",
     siteName: "Panchal Interior",
     locale: "en_IN",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Professional Furniture & Interior Services | Panchal Interior",
     description:
-      "We provide modular kitchen setup, customized sofa manufacturing, wardrobes, custom solid wood furniture, electrical design, and premium painting services in Ahmedabad.",
+      "Explore on-site carpentry, modular kitchens, customized sofas and wardrobes, solid wood furniture, electrical work, and painting across Ahmedabad and Gandhinagar.",
     images: ["https://panchal-interior.vercel.app/og-image.jpg"],
   },
 };
@@ -171,7 +171,7 @@ export default function ServicesPage() {
                   <ArrowRight className="h-4 w-4 transform group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <BookConsultationButton
-                  label="Book Free Consultation"
+                  label="Request a Consultation"
                   className="font-outfit font-medium text-sm md:text-base rounded-lg bg-primary hover:bg-primary-hover text-white py-2.5 px-4 shadow-sm transition cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   productOrServiceName={service.name}
                 />
@@ -187,11 +187,11 @@ export default function ServicesPage() {
           <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#a17a4c_1px,transparent_1px)] [background-size:16px_16px]" />
           <h3 className="font-outfit text-xl sm:text-2xl font-bold">Looking for a specific customization?</h3>
           <p className="font-outfit text-sm md:text-base leading-relaxed text-stone-300 mt-2 max-w-md mx-auto">
-            We love challenging architectural designs. Contact our workshop directly and share your custom concepts.
+            Share your furniture or interior requirements so we can discuss materials, dimensions, and installation at your property.
           </p>
           <div className="mt-6 flex flex-wrap gap-3 justify-center">
             <BookConsultationButton
-              label="Book Free Consultation"
+              label="Request a Consultation"
               className="font-outfit font-medium text-sm md:text-base rounded-lg bg-primary hover:bg-primary-hover text-white py-2.5 px-5 cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               productOrServiceName="Rajesh Panchal Customization"
             />

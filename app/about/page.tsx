@@ -8,14 +8,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About Our Story & Craftsmanship",
   description:
-    "Learn about Panchal Interior, Ahmedabad's leading custom wood furniture manufacturing and turnkey home interior solution firm since 2011.",
+    "Meet Panchal Interior, a Gota-based team providing on-site carpentry, customized furniture, and home interiors across Ahmedabad and Gandhinagar.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About Our Story & Craftsmanship | Panchal Interior",
     description:
-      "Learn about Panchal Interior, Ahmedabad's leading custom wood furniture manufacturing and turnkey home interior solution firm since 2011.",
+      "Meet Panchal Interior, a Gota-based team providing on-site carpentry, customized furniture, and home interiors across Ahmedabad and Gandhinagar.",
     url: "https://panchal-interior.vercel.app/about",
     siteName: "Panchal Interior",
     locale: "en_IN",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Our Story & Craftsmanship | Panchal Interior",
     description:
-      "Learn about Panchal Interior, Ahmedabad's leading custom wood furniture manufacturing and turnkey home interior solution firm since 2011.",
+      "Meet Panchal Interior, a Gota-based team providing on-site carpentry, customized furniture, and home interiors across Ahmedabad and Gandhinagar.",
     images: ["https://panchal-interior.vercel.app/og-image.jpg"],
   },
 };
@@ -52,38 +52,13 @@ export default function AboutPage() {
     },
     {
       title: "Fair Transparent Rates",
-      desc: "With our local workshop setup, we bypass middleman showrooms and offer high-end factory-direct pricing.",
+      desc: "Our quotations detail materials and the scope of work before the project starts.",
       icon: <HeartHandshake className="h-6 w-6 text-primary" />,
     },
   ];
 
-  const professionalServiceSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Panchal Interior & Furniture Solutions",
-    "image": "https://panchal-interior.vercel.app/images/hero.png",
-    "@id": "https://panchal-interior.vercel.app/about/#professionalservice",
-    "url": "https://panchal-interior.vercel.app/about",
-    "telephone": "+919664956491",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Panchal Complex, Near Gota Bridge, Gota",
-      "addressLocality": "Ahmedabad",
-      "addressRegion": "Gujarat",
-      "postalCode": "382481",
-      "addressCountry": "IN",
-    },
-  };
-
   return (
     <div className="bg-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(professionalServiceSchema).replace(/</g, "\\u003c"),
-        }}
-      />
-
       {/* 1. Page Header */}
       <section className="relative py-24 bg-stone-900 overflow-hidden text-center">
         <div className="absolute inset-0">
@@ -140,7 +115,7 @@ export default function AboutPage() {
                 <div>
                   <h4 className="font-bold text-stone-900 text-sm">Our Mission</h4>
                   <p className="font-outfit text-sm text-stone-500 mt-1">
-                    To design modular, highly durable spaces at honest factory rates.
+                    To design durable, functional spaces with transparent quotations.
                   </p>
                 </div>
               </div>
@@ -165,7 +140,7 @@ export default function AboutPage() {
           >
             <Image
               src="/images/sofa_set.png"
-              alt="Panchal Interior Workshop Craftsmanship"
+              alt="Panchal Interior carpentry and furniture craftsmanship"
               fill
               sizes="(max-w-7xl) 50vw, 100vw"
               className="object-cover"
@@ -206,7 +181,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Workshop Setup & Quality Standards */}
+      {/* 4. On-site Process and Quality Standards */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <AnimateOnScroll
@@ -215,7 +190,7 @@ export default function AboutPage() {
           >
             <Image
               src="/images/modular_kitchen.png"
-              alt="Modular Kitchen Fabrication in Ahmedabad factory"
+              alt="Carpentry work on modular kitchen cabinetry"
               fill
               sizes="(max-w-7xl) 50vw, 100vw"
               className="object-cover"
@@ -224,10 +199,10 @@ export default function AboutPage() {
 
           <AnimateOnScroll variant="fadeInUp" className="space-y-6">
             <h2 className="font-cormorant text-3xl font-extrabold text-stone-900 leading-tight">
-              Factory Manufacturing & Finishing Quality
+              On-site Carpentry & Furniture Installation
             </h2>
             <p className="text-stone-600 text-sm leading-relaxed">
-              We operate our own local workshop in Gota, Ahmedabad, fully equipped with automated edge-banding machines, pneumatic drills, panel saws, and a dedicated dust-free paint booth.
+              Based in Gota, Ahmedabad, we work at customers’ properties across Ahmedabad, Gandhinagar, and surrounding areas. We visit your site for consultation, measurements, material selection, carpentry, and installation.
             </p>
             <ul className="space-y-3 text-stone-600 text-sm">
               <li className="flex gap-2.5 items-start">
@@ -235,7 +210,7 @@ export default function AboutPage() {
                   ✓
                 </span>
                 <span>
-                  <strong>Machine Edge Banding:</strong> Cabinet doors are finished with automated hot-melt glue edge-banders, preventing future peeling.
+                  <strong>Site Measurements:</strong> We measure the space and check access, clearances, and fitting requirements.
                 </span>
               </li>
               <li className="flex gap-2.5 items-start">
@@ -243,7 +218,7 @@ export default function AboutPage() {
                   ✓
                 </span>
                 <span>
-                  <strong>PU Paint Booth:</strong> Handcrafted custom tables and panels are polished inside a pressurized booth for a mirror-like dust-free polish.
+                  <strong>Material Selection:</strong> We review wood, laminates, finishes, and hardware with you before finalizing the work.
                 </span>
               </li>
               <li className="flex gap-2.5 items-start">
@@ -251,7 +226,7 @@ export default function AboutPage() {
                   ✓
                 </span>
                 <span>
-                  <strong>Heavy Hardware:</strong> We strictly integrate soft-closing drawer guides and hinges from Hettich, Hafele, and Blum, with warranties up to 10 years.
+                  <strong>Installation:</strong> We fit the furniture at your property and check the doors, drawers, and hardware during handover.
                 </span>
               </li>
             </ul>
@@ -268,12 +243,12 @@ export default function AboutPage() {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
             <BookConsultationButton
-              label="Get Free Site Visit"
+              label="Book a Site Visit"
               productOrServiceName="About Page Site Visit"
               className="font-outfit font-medium text-sm md:text-base rounded-lg bg-primary hover:bg-primary-hover text-white py-3 px-6 shadow-md transition cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             />
             <BookConsultationButton
-              label="Book Free Consultation"
+              label="Request a Consultation"
               productOrServiceName="About Page Consultation"
               className="font-outfit font-medium text-sm md:text-base rounded-lg border border-white/30 text-white hover:bg-white hover:text-stone-950 py-3 px-6 transition flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary bg-transparent cursor-pointer"
             />

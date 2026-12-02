@@ -31,8 +31,8 @@ export default function TrustBadges() {
       icon: <Users className="h-5 w-5" />
     },
     {
-      title: "Factory Direct Pricing",
-      desc: "No middleman showroom markup",
+      title: "Transparent Quotations",
+      desc: "Clear scope and material costs",
       icon: <Tag className="h-5 w-5" />
     },
     {
@@ -41,7 +41,7 @@ export default function TrustBadges() {
       icon: <Gem className="h-5 w-5" />
     },
     {
-      title: "Free Site Visit",
+      title: "Site Visits by Appointment",
       desc: "No-obligation digital measurements",
       icon: <MapPin className="h-5 w-5" />
     },

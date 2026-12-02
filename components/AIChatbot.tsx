@@ -13,36 +13,36 @@ interface Message {
 type LangType = "en" | "hi" | "gu";
 
 const greetings = {
-  en: "👋 **Welcome to Panchal Interior.** I am your AI Design Assistant. Ask me about custom kitchen pricing, 5-year wood warranty, or showroom timings in Gota, Ahmedabad!",
-  hi: "👋 **पंचाल इंटीरियर में आपका स्वागत है।** मैं आपका एआई डिज़ाइन सहायक हूँ। मुझसे मॉड्यूलर किचन की कीमत, 5 साल की लकड़ी की वारंटी, या गोटा, अहमदाबाद में शोरूम के समय के बारे में पूछें!",
-  gu: "👋 **પંચાલ ઇન્ટિરિયરમાં તમારું સ્વાગત છે.** હું તમારો AI ડિઝાઇન આસિસ્ટન્ટ છું. મને મોડ્યુલર કિચનની કિંમત, 5 વર્ષની લાકડાની વોરંટી, અથવા ગોતા, અમદાવાદમાં શોરૂમના સમય વિશે પૂછો!",
+  en: "👋 **Welcome to Panchal Interior.** I am your AI Design Assistant. Ask me about custom kitchen pricing, 5-year wood warranty, or on-site visits in Ahmedabad and Gandhinagar!",
+  hi: "👋 **पंचाल इंटीरियर में आपका स्वागत है।** मैं आपका एआई डिज़ाइन सहायक हूँ। मुझसे मॉड्यूलर किचन की कीमत, 5 साल की लकड़ी की वारंटी, या अहमदाबाद और गांधीनगर में साइट विज़िट के बारे में पूछें!",
+  gu: "👋 **પંચાલ ઇન્ટિરિયરમાં તમારું સ્વાગત છે.** હું તમારો AI ડિઝાઇન આસિસ્ટન્ટ છું. મને મોડ્યુલર કિચનની કિંમત, 5 વર્ષની લાકડાની વોરંટી, અથવા અમદાવાદ અને ગાંધીનગરમાં સાઇટ વિઝિટ વિશે પૂછો!",
 };
 
 const suggestionChips = {
   en: [
     { text: "Modular Kitchen cost?", query: "modular kitchen cost and layout options" },
     { text: "Warranty details?", query: "do you offer warranty on wooden furniture?" },
-    { text: "Where is the showroom?", query: "showroom address and location map" },
+    { text: "Which areas do you serve?", query: "service area" },
     { text: "Call Ashish Panchal", query: "whatsapp contact phone number Ashish Panchal" },
   ],
   hi: [
     { text: "किचन का खर्च?", query: "modular kitchen cost and layout options" },
     { text: "वारंटी की जानकारी?", query: "do you offer warranty on wooden furniture?" },
-    { text: "शोरूम कहाँ है?", query: "showroom address and location map" },
+    { text: "आप किन क्षेत्रों में सेवा देते हैं?", query: "service area" },
     { text: "आशिष को कॉल करें", query: "whatsapp contact phone number Ashish Panchal" },
   ],
   gu: [
     { text: "કિચનનો ખર્ચ?", query: "modular kitchen cost and layout options" },
     { text: "વોરંટીની માહિતી?", query: "do you offer warranty on wooden furniture?" },
-    { text: "શોરૂમ ક્યાં છે?", query: "showroom address and location map" },
+    { text: "તમે કયા વિસ્તારોમાં સેવા આપો છો?", query: "service area" },
     { text: "આશિષને કોલ કરો", query: "whatsapp contact phone number Ashish Panchal" },
   ],
 };
 
 const headerSubtexts = {
-  en: "Owner Ashish Panchal Showroom",
-  hi: "ओनर आशिष पंचाल शोरूम",
-  gu: "ઓનર આશિષ પંચાલ શોરૂમ",
+  en: "On-site furniture and interiors",
+  hi: "आपके पते पर फर्नीचर और इंटीरियर सेवाएँ",
+  gu: "તમારી સાઇટ પર ફર્નિચર અને ઇન્ટિરિયર સેવાઓ",
 };
 
 const tooltipText = {
@@ -53,15 +53,15 @@ const tooltipText = {
 
 const systemAlerts = {
   en: {
-    connIssue: "🤖 **System Alert:** I encountered a temporary connection issue. Please feel free to call our showroom directly at **+91 99251 11438**.",
+    connIssue: "🤖 **System Alert:** I encountered a temporary connection issue. Please feel free to call us directly at **+91 99251 11438**.",
     timeout: "🤖 **System Alert:** Connection timeout. Please check your network or call us directly."
   },
   hi: {
-    connIssue: "🤖 **सिस्टम अलर्ट:** मुझे नेटवर्क कनेक्शन में समस्या आ रही है। कृपया सीधे हमारे शोरूम नंबर **+91 99251 11438** पर कॉल करें।",
+    connIssue: "🤖 **सिस्टम अलर्ट:** मुझे नेटवर्क कनेक्शन में समस्या आ रही है। कृपया सीधे हमारे नंबर **+91 99251 11438** पर कॉल करें।",
     timeout: "🤖 **सिस्टम अलर्ट:** कनेक्शन टाइमआउट। कृपया अपना नेटवर्क जांचें या सीधे कॉल करें।"
   },
   gu: {
-    connIssue: "🤖 **સિસ્ટમ એલર્ટ:** નેટવર્ક કનેક્શનમાં કોઈ સમસ્યા આવી છે. કૃપા કરીને સીધા અમારા શોરૂમ નંબર **+91 99251 11438** પર કૉલ કરો.",
+    connIssue: "🤖 **સિસ્ટમ એલર્ટ:** નેટવર્ક કનેક્શનમાં કોઈ સમસ્યા આવી છે. કૃપા કરીને સીધા અમારા નંબર **+91 99251 11438** પર કૉલ કરો.",
     timeout: "🤖 **સિસ્ટમ એલર્ટ:** કનેક્શન ટાઇમઆઉટ. કૃપા કરીને તમારું નેટવર્ક તપાસો અથવા સીધો ફોન કરો."
   }
 };

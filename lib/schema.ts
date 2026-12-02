@@ -3,7 +3,9 @@
  * This library uses the dynamic `NEXT_PUBLIC_SITE_URL` to ensure environment consistency.
  */
 
-const getBaseUrl = (): string => {
+export const serviceAreas = ["Ahmedabad", "Gandhinagar", "Surrounding areas in Gujarat"];
+
+export const getBaseUrl = (): string => {
   return (process.env.NEXT_PUBLIC_SITE_URL || "https://panchal-interior.vercel.app").replace(/\/$/, "");
 };
 
@@ -31,7 +33,7 @@ export function getWebsiteSchema() {
 
 /**
  * Returns the Organization Schema.
- * Standardizes global brand identifiers and connects official social profiles.
+ * Describes the business, its service area, and contact information.
  */
 export function getOrganizationSchema() {
   const baseUrl = getBaseUrl();
@@ -40,85 +42,15 @@ export function getOrganizationSchema() {
     "@type": "Organization",
     "name": "Panchal Interior & Furniture Solutions",
     "url": baseUrl,
+    "@id": `${baseUrl}/#business`,
+    "description": "On-site carpentry, customized furniture, and home interiors. Based in Gota, Ahmedabad, Gujarat.",
+    "areaServed": serviceAreas,
     "logo": `${baseUrl}/images/hero.png`,
-    "sameAs": [
-      "https://facebook.com",
-      "https://instagram.com",
-      "https://youtube.com"
-    ],
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+919664956491",
       "contactType": "customer service",
-      "areaServed": "IN",
       "availableLanguage": ["en", "gu", "hi"]
-    }
-  };
-}
-
-/**
- * Returns the LocalBusiness Schema.
- * Identifies geo-coordinates, operating hours, and local physical address details.
- */
-export function getLocalBusinessSchema() {
-  const baseUrl = getBaseUrl();
-  return {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Panchal Interior & Furniture Solutions",
-    "image": `${baseUrl}/images/hero.png`,
-    "@id": `${baseUrl}/#localbusiness`,
-    "url": baseUrl,
-    "telephone": "+919664956491",
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Panchal Complex, Near Gota Bridge, Gota",
-      "addressLocality": "Ahmedabad",
-      "addressRegion": "Gujarat",
-      "postalCode": "382481",
-      "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 23.083652879129598,
-      "longitude": 72.52989107604581
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "09:00",
-      "closes": "20:00"
-    },
-    "sameAs": [
-      "https://facebook.com",
-      "https://instagram.com",
-      "https://youtube.com"
-    ]
-  };
-}
-
-/**
- * Returns the FurnitureStore Schema.
- * Specialized type of LocalBusiness for stores/workshops retailing custom furniture.
- */
-export function getFurnitureStoreSchema() {
-  const baseUrl = getBaseUrl();
-  return {
-    "@context": "https://schema.org",
-    "@type": "FurnitureStore",
-    "name": "Panchal Interior & Furniture Solutions",
-    "image": `${baseUrl}/images/sofa_set.png`,
-    "@id": `${baseUrl}/#furniturestore`,
-    "url": baseUrl,
-    "telephone": "+919664956491",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Panchal Complex, Near Gota Bridge, Gota",
-      "addressLocality": "Ahmedabad",
-      "addressRegion": "Gujarat",
-      "postalCode": "382481",
-      "addressCountry": "IN"
     }
   };
 }

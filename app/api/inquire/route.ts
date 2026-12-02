@@ -171,7 +171,7 @@ export async function POST(request: Request) {
         ` : ""}
         
         <p style="font-size: 11px; color: #a79a86; text-align: center; border-top: 1px solid #e7dfd3; padding-top: 15px; margin-top: 30px;">
-          This lead was generated automatically from Gota, Ahmedabad cost estimator page.
+          This lead was submitted through the furniture cost estimator.
         </p>
       </div>
     `;

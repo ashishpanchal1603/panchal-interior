@@ -25,7 +25,7 @@ export default function PreviewPanel({
   // Determine active image and description based on state
   let imageSrc = "/images/hero.png";
   let title = "Premium Interior Designs";
-  let description = "Direct-from-factory craftmanship in Gota, Ahmedabad.";
+  let description = "Customized furniture with on-site carpentry and installation.";
   let badge = "Real Feel 3D Preview";
   let specs: string[] = [];
 

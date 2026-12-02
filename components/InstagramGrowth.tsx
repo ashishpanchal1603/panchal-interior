@@ -28,7 +28,7 @@ export default function InstagramGrowth() {
     {
       day: "Sunday",
       theme: "Before & After Stories",
-      desc: "Interactive before-after carpentry comparisons directly from Gota factory sites.",
+      desc: "Before-and-after photos of on-site carpentry and furniture installation.",
       icon: <RefreshCw className="h-5 w-5 text-primary" />
     }
   ];

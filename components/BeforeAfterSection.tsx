@@ -77,7 +77,7 @@ export default function BeforeAfterSection() {
             Real Home Transformations
           </h2>
           <p className="text-stone-500 text-sm mt-3">
-            See how we transform raw carpenter-made frames from our Gota workshop into premium finished spaces. Click tabs to toggle comparison.
+            Compare carpentry in progress with the finished furniture and interiors.
           </p>
         </div>
 
@@ -150,7 +150,7 @@ export default function BeforeAfterSection() {
                 {/* Footer Action */}
                 <div className="px-6 pb-6 pt-2 flex items-center justify-between border-t border-stone-50 mt-2">
                   <span className="text-[10px] font-semibold text-stone-400">
-                    📍 Factory Direct Rate
+                    On-site Furniture Work
                   </span>
                   <button
                     type="button"

@@ -61,7 +61,7 @@ export default function BlogPage() {
             Panchal Interior Blog
           </h1>
           <p className="text-stone-400 text-xs sm:text-sm mt-3 max-w-xl mx-auto">
-            Tips, materials buying guides, space planning ideas, and advice directly from local furniture manufacturers.
+            Tips, materials buying guides, space planning ideas, and advice directly from our carpentry and interior team.
           </p>
         </div>
       </section>

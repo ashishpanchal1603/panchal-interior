@@ -618,7 +618,7 @@ export default function AdminLeadsPage() {
             <div className="bg-stone-50 border-t border-stone-100 px-6 py-3.5 text-xs text-stone-500 font-semibold flex items-center justify-between select-none">
               <span>Showing {filteredLeads.length} of {totalLeads} total inquires.</span>
               <span className="text-[10px] text-stone-400 flex items-center gap-1 uppercase tracking-wider">
-                <TrendingUp className="h-3.5 w-3.5 text-primary" /> Ahmedabad Direct Factory Leads database.
+                <TrendingUp className="h-3.5 w-3.5 text-primary" /> On-site furniture and interior inquiries.
               </span>
             </div>
           )}

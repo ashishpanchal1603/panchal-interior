@@ -55,7 +55,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-stone-300 text-base sm:text-lg mt-6 leading-relaxed"
           >
-            We create beautiful, functional and comfortable spaces that reflect your unique style and personality. Built to last with factory-direct rates in Ahmedabad.
+            On-site carpentry, customized furniture, and complete home interiors across Ahmedabad, Gandhinagar, and surrounding areas.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -69,7 +69,7 @@ export default function Hero() {
               onClick={() => openQuoteModal("Hero CTA")}
               className="group flex items-center gap-2 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold py-3.5 px-7 shadow-lg transition duration-300 cursor-pointer border-none"
             >
-              Get Free Site Visit
+              Book a Site Visit
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </button>
             <a

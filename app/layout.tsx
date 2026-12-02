@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     template: "%s | Panchal Interior",
   },
   description:
-    "Panchal Interior offers premium Custom Furniture, luxury Sofa Manufacturing, modular Kitchen designs, and Turnkey Home Renovation and Interior Solutions in Ahmedabad, Gujarat.",
+    "Panchal Interior provides on-site carpentry, customized furniture, modular kitchens, and complete home interiors in Ahmedabad, Gandhinagar, and surrounding areas.",
   applicationName: "Panchal Interior",
   creator: "Panchal Interior",
   publisher: "Panchal Interior",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     "Panchal Interior",
     "Custom Furniture Ahmedabad",
     "Modular Kitchen Ahmedabad",
-    "Sofa Manufacturing Ahmedabad",
+    "Customized Sofas Ahmedabad",
     "Interior Designer Ahmedabad",
     "Wardrobe Designer Ahmedabad",
     "Turnkey Interior Solutions Ahmedabad",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Panchal Interior - Furniture & Turnkey Interior Solutions",
-    description: "Premium modular kitchens, luxury sofas, custom wardrobes, and turnkey interior solutions directly from our Gota workshop with a 5-year warranty.",
+    description: "On-site carpentry, modular kitchens, customized wardrobes, and home interiors across Ahmedabad and Gandhinagar.",
     url: "/",
     siteName: "Panchal Interior",
     locale: "en_IN",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Panchal Interior & Furniture Solutions | Ahmedabad",
-    description: "Premium modular kitchen, custom wardrobes, and turnkey interior designs directly from our workshop with 5-year warranty.",
+    description: "On-site furniture work and installation across Ahmedabad, Gandhinagar, and surrounding areas.",
     images: ["/og-image.jpg"],
   },
   robots: {
