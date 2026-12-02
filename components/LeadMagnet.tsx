@@ -2,15 +2,14 @@
 
 import React from "react";
 import { CheckCircle2, Gift, Sparkles, ArrowRight } from "lucide-react";
-import { useQuoteModal } from "./QuoteModalContext";
+import Link from "next/link";
+import { siteVisitHref } from "@/lib/business";
 import AnimateOnScroll from "./AnimateOnScroll";
 
 export default function LeadMagnet() {
-  const { openQuoteModal } = useQuoteModal();
-
   const offers = [
     {
-      title: "Site Visit",
+      title: "Free Site Visit",
       desc: "Detailed digital measurements at your home or office space.",
     },
     {
@@ -87,14 +86,12 @@ export default function LeadMagnet() {
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => openQuoteModal("Furniture and Interior Consultation")}
+              <Link href={siteVisitHref} data-site-visit-source="project_planning"
                 className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold py-3.5 px-6 shadow-md transition duration-300 text-sm cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                Get a Free Quote
+                Book Your Free Site Visit
                 <ArrowRight className="h-4.5 w-4.5" />
-              </button>
+              </Link>
               
               <div className="flex items-center justify-center gap-1.5 text-[10px] text-stone-500 font-semibold uppercase tracking-wider">
                 <Sparkles className="h-3.5 w-3.5 text-primary" /> Premium Teak & Plywood Woodworks

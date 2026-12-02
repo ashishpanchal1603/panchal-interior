@@ -1,9 +1,11 @@
+import { businessBase, businessPhone } from "./business";
+
 /**
  * Reusable JSON-LD Structured Data Schema Generators for Technical SEO.
  * This library uses the dynamic `NEXT_PUBLIC_SITE_URL` to ensure environment consistency.
  */
 
-export const serviceAreas = ["Ahmedabad", "Gandhinagar", "Surrounding areas in Gujarat"];
+export const serviceAreas = ["Ahmedabad", "Gandhinagar", "Gota", "Nikol", "Naroda", "Zundal", "Surrounding areas in Gujarat"];
 
 export const getBaseUrl = (): string => {
   return (process.env.NEXT_PUBLIC_SITE_URL || "https://panchal-interior.vercel.app").replace(/\/$/, "");
@@ -43,12 +45,12 @@ export function getOrganizationSchema() {
     "name": "Panchal Interior & Furniture Solutions",
     "url": baseUrl,
     "@id": `${baseUrl}/#business`,
-    "description": "On-site carpentry, customized furniture, and home interiors. Based in Gota, Ahmedabad, Gujarat.",
+    "description": `On-site carpentry, customized furniture, and home interiors. ${businessBase}.`,
     "areaServed": serviceAreas,
     "logo": `${baseUrl}/images/hero.png`,
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+919664956491",
+      "telephone": businessPhone,
       "contactType": "customer service",
       "availableLanguage": ["en", "gu", "hi"]
     }

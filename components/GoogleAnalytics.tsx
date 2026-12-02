@@ -1,21 +1,17 @@
 "use client";
 
 import Script from "next/script";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, Suspense } from "react";
 import { GA_TRACKING_ID, pageview, trackConversion } from "@/lib/gtag";
 
 function AnalyticsTracker() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
 
   // Track page views on route changes
   useEffect(() => {
-    if (pathname) {
-      const url = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : "");
-      pageview(url);
-    }
-  }, [pathname, searchParams]);
+    if (pathname && !pathname.startsWith("/estimate/") && !pathname.startsWith("/admin")) pageview(pathname);
+  }, [pathname]);
 
   // Global click tracker for link actions
   useEffect(() => {
@@ -25,13 +21,18 @@ function AnalyticsTracker() {
       if (!anchor) return;
 
       const href = anchor.getAttribute("href") || "";
+      const visitSource = anchor.dataset.siteVisitSource;
+      if (visitSource) {
+        trackConversion({ eventName: "free_site_visit_click", buttonSource: visitSource });
+        return;
+      }
       const text = (anchor.innerText || anchor.ariaLabel || anchor.title || "").trim();
 
       // 1. WhatsApp Click Tracking
       if (href.includes("wa.me") || href.includes("whatsapp.com")) {
         trackConversion({
           eventName: "whatsapp_click",
-          buttonSource: text || "WhatsApp Link",
+          buttonSource: "whatsapp_link",
           serviceSelected: "WhatsApp Chat",
         });
         return;
@@ -40,8 +41,8 @@ function AnalyticsTracker() {
       // 2. Phone Call Click Tracking
       if (href.startsWith("tel:")) {
         trackConversion({
-          eventName: "phone_call_click",
-          buttonSource: text || href,
+          eventName: "phone_click",
+          buttonSource: "phone_link",
           serviceSelected: "Phone Helpline",
         });
         return;

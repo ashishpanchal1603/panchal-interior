@@ -1,3 +1,4 @@
+import { businessBase, businessPhoneLabel } from "./business";
 import fs from "fs/promises";
 import path from "path";
 
@@ -158,9 +159,9 @@ export const getSettings = () => readJsonFile<AdminSettings>("settings.json", {
   defaultDiscount: 0,
   companyDetails: {
     name: "Panchal Interior",
-    phone: "+91 96649 56491",
+    phone: businessPhoneLabel,
     email: "info@panchalinterior.com",
-    address: "Based in Gota, Ahmedabad, Gujarat"
+    address: businessBase
   },
   defaultTerms: []
 });

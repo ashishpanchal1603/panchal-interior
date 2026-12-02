@@ -1,3 +1,4 @@
+import { businessTel } from "@/lib/business";
 import Link from "next/link";
 import Image from "next/image";
 import { servicesData } from "@/data/interiorData";
@@ -196,7 +197,7 @@ export default function ServicesPage() {
               productOrServiceName="Rajesh Panchal Customization"
             />
             <a
-              href="tel:+919664956491"
+              href={businessTel}
               aria-label="Call Panchal Interior customer support hotline"
               className="rounded-lg border border-stone-700 hover:bg-stone-850 text-stone-300 font-bold py-2.5 px-5 text-sm flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >

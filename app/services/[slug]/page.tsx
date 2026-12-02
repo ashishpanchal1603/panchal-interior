@@ -1,3 +1,4 @@
+import { siteVisitHref, businessTel } from "@/lib/business";
 import React from "react";
 export const unstable_instant = false;
 import Link from "next/link";
@@ -6,7 +7,6 @@ import { notFound } from "next/navigation";
 import { servicesData } from "@/data/interiorData";
 import { CheckCircle, ArrowLeft, Calendar, MessageSquareCode } from "lucide-react";
 import FaqAccordion from "@/components/FaqAccordion";
-import BookConsultationButton from "@/components/BookConsultationButton";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import type { Metadata } from "next";
 import { getBaseUrl, serviceAreas } from "@/lib/schema";
@@ -33,16 +33,16 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
     title: `${service.name} — Custom Solutions in Ahmedabad`,
     description: `${service.description} Available across Ahmedabad, Gandhinagar, and surrounding areas.`,
     alternates: {
-      canonical: `https://panchal-interior.vercel.app/services/${service.slug}`,
+      canonical: `/services/${service.slug}`,
     },
     openGraph: {
       title: `${service.name} — Custom Solutions in Ahmedabad | Panchal Interior`,
       description: `${service.description} Available across Ahmedabad, Gandhinagar, and surrounding areas.`,
-      url: `https://panchal-interior.vercel.app/services/${service.slug}`,
+      url: `/services/${service.slug}`,
       type: "website",
       images: [
         {
-          url: "https://panchal-interior.vercel.app/og-image.jpg",
+          url: "/og-image.jpg",
           width: 1024,
           height: 1024,
           alt: `${service.name} Custom Woodworking`,
@@ -53,7 +53,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
       card: "summary_large_image",
       title: `${service.name} — Custom Solutions in Ahmedabad | Panchal Interior`,
       description: `${service.description} Available across Ahmedabad, Gandhinagar, and surrounding areas.`,
-      images: ["https://panchal-interior.vercel.app/og-image.jpg"],
+      images: ["/og-image.jpg"],
     },
   };
 }
@@ -243,13 +243,13 @@ export default async function ServiceDetailPage(props: PageProps) {
               Request Site Measurement
             </h3>
             <p className="text-stone-400 text-xs mt-2 leading-relaxed relative z-10">
-              Book a site visit for measurements and material selection in Ahmedabad, Gandhinagar, or nearby areas.
+              Book a free site visit for measurements and material selection in Ahmedabad, Gandhinagar, or nearby areas.
             </p>
 
             <ul className="space-y-4 my-6 text-xs text-stone-300 border-t border-stone-800 pt-6 relative z-10">
               <li className="flex gap-2.5 items-center">
                 <Calendar className="h-4.5 w-4.5 text-primary shrink-0" />
-                <span>Site visits by appointment</span>
+                <span>Free site visits by appointment</span>
               </li>
               <li className="flex gap-2.5 items-center">
                 <MessageSquareCode className="h-4.5 w-4.5 text-primary shrink-0" />
@@ -257,14 +257,10 @@ export default async function ServiceDetailPage(props: PageProps) {
               </li>
             </ul>
 
-            <BookConsultationButton
-              label="Request a Consultation"
-              productOrServiceName={`${service.name} Service Detail`}
-              className="w-full rounded-xl bg-primary hover:bg-primary-hover text-white font-bold py-3 px-4 shadow-md transition text-sm relative z-10 cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            />
+            <Link href={siteVisitHref} data-site-visit-source="service_detail" className="block text-center w-full rounded-xl bg-primary hover:bg-primary-hover text-white font-bold py-3 px-4 shadow-md transition text-sm relative z-10 cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Book Your Free Site Visit</Link>
 
             <a
-              href="tel:+919664956491"
+              href={businessTel}
               className="block w-full text-center mt-3 text-xs text-stone-400 hover:text-white underline transition relative z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               Call Now

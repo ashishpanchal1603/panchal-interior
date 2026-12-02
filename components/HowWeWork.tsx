@@ -2,41 +2,48 @@
 
 import React from "react";
 import AnimateOnScroll from "./AnimateOnScroll";
-import BookConsultationButton from "./BookConsultationButton";
-import { MessageSquare, Calendar, Palette, Hammer, CheckSquare, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { siteVisitHref } from "@/lib/business";
+import { MessageSquare, Calendar, Palette, Hammer, CheckSquare, FileText } from "lucide-react";
 
 export default function HowWeWork() {
   const steps = [
     {
       step: 1,
-      title: "Consultation",
-      desc: "Speak with our design experts to discuss your space requirements, preferences, and budget parameters.",
-      icon: <MessageSquare className="h-5 w-5 text-primary" />
+      title: "Book a Free Site Visit",
+      desc: "Share your locality, furniture requirements, and preferred visit date.",
+      icon: <Calendar className="h-5 w-5 text-primary" />,
     },
     {
       step: 2,
-      title: "Site Visit",
-      desc: "We visit your property in Ahmedabad for precise digital measurements and physical space evaluation.",
-      icon: <Calendar className="h-5 w-5 text-primary" />
+      title: "On-site Consultation & Measurement",
+      desc: "We visit your property and take measurements to understand the space.",
+      icon: <MessageSquare className="h-5 w-5 text-primary" />,
     },
     {
       step: 3,
-      title: "Design",
-      desc: "Our design team creates personalized 3D models and layout blueprints of your interior/furniture.",
-      icon: <Palette className="h-5 w-5 text-primary" />
+      title: "Design & Material Discussion",
+      desc: "Review layouts, materials, finishes, and hardware for your project.",
+      icon: <Palette className="h-5 w-5 text-primary" />,
     },
     {
       step: 4,
-      title: "On-site Carpentry",
-      desc: "Our carpenters carry out furniture work at your property using the agreed materials and dimensions.",
-      icon: <Hammer className="h-5 w-5 text-primary" />
+      title: "Customized Quotation",
+      desc: "Review an itemized quotation based on your measurements and selections.",
+      icon: <FileText className="h-5 w-5 text-primary" />,
     },
     {
       step: 5,
-      title: "Installation",
-      desc: "Complete on-site assembly, precise fitting, and handover by our carpentry team.",
-      icon: <CheckSquare className="h-5 w-5 text-primary" />
-    }
+      title: "Furniture Work & Installation",
+      desc: "Our carpenters carry out the agreed work and install the furniture at your property.",
+      icon: <Hammer className="h-5 w-5 text-primary" />,
+    },
+    {
+      step: 6,
+      title: "Final Quality Check & Handover",
+      desc: "We check the fit, finish, and hardware with you before handover.",
+      icon: <CheckSquare className="h-5 w-5 text-primary" />,
+    },
   ];
 
   return (
@@ -48,7 +55,7 @@ export default function HowWeWork() {
               Our Process
             </span>
             <h2 className="text-3xl sm:text-4xl font-cormorant font-black text-stone-900 mt-4 leading-tight">
-              Our 5-Step Work Method
+              How We Work
             </h2>
             <p className="font-outfit text-sm md:text-base leading-relaxed text-stone-600 mt-3">
               How we execute projects from your initial request to the final clean handover.
@@ -57,9 +64,9 @@ export default function HowWeWork() {
         </div>
 
         {/* Steps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mt-12 relative">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-8 mt-12 relative">
           {/* Connector Line for Desktop */}
-          <div className="hidden md:block absolute top-12 left-[10%] right-[10%] h-[2px] bg-stone-100 z-0" />
+          <div className="hidden xl:block absolute top-12 left-[8%] right-[8%] h-[2px] bg-stone-100 z-0" />
           
           {steps.map((st, idx) => (
             <AnimateOnScroll
@@ -91,11 +98,7 @@ export default function HowWeWork() {
 
         {/* Call to Action Trigger */}
         <div className="mt-16 text-center">
-          <BookConsultationButton
-            label="Request a Consultation"
-            productOrServiceName="Process Timeline Consultation"
-            className="font-outfit font-medium text-sm md:text-base group inline-flex items-center gap-2 rounded-xl bg-primary hover:bg-primary-hover text-white py-3.5 px-8 shadow-lg transition duration-300 cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          />
+          <Link href={siteVisitHref} data-site-visit-source="process" className="font-outfit font-medium text-sm md:text-base group inline-flex items-center gap-2 rounded-xl bg-primary hover:bg-primary-hover text-white py-3.5 px-8 shadow-lg transition duration-300 cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Book Your Free Site Visit</Link>
         </div>
       </div>
     </section>

@@ -41,7 +41,7 @@ export default function TrustBadges() {
       icon: <Gem className="h-5 w-5" />
     },
     {
-      title: "Site Visits by Appointment",
+      title: "Free Site Visit",
       desc: "No-obligation digital measurements",
       icon: <MapPin className="h-5 w-5" />
     },

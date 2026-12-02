@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Panchal Interior - Furniture & Turnkey Interior Solutions",
-    description: "On-site carpentry, modular kitchens, customized wardrobes, and home interiors across Ahmedabad and Gandhinagar.",
+    description: "Book a free site visit for on-site carpentry, modular kitchens, customized furniture, and home interiors in Ahmedabad and Gandhinagar.",
     url: "/",
     siteName: "Panchal Interior",
     locale: "en_IN",

@@ -1,5 +1,6 @@
 "use client";
 
+import { businessPhoneLabel, businessTel, businessWhatsApp } from "@/lib/business";
 import React from "react";
 import { Calendar, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
@@ -8,11 +9,11 @@ import AnimateOnScroll from "./AnimateOnScroll";
 export default function GoogleBusinessProfile() {
   const actions = [
     {
-      title: "Request a Consultation",
+      title: "General Inquiry",
       desc: "Tell us what you want to build and discuss the layout, materials, and quotation.",
       icon: <Calendar className="h-5 w-5" />,
       cta: "Send an Inquiry",
-      href: "/contact#contact-form",
+      href: "/contact#general-inquiry",
       color: "hover:border-blue-500/30 hover:bg-blue-50/5 hover:-translate-y-1 hover:shadow-lg",
       iconColor: "text-blue-600 bg-blue-50 border-blue-100 group-hover:bg-blue-600 group-hover:text-white",
       textHover: "group-hover:text-blue-600",
@@ -21,7 +22,7 @@ export default function GoogleBusinessProfile() {
       title: "On-site Service Areas",
       desc: "We visit properties across Ahmedabad, Gandhinagar, and surrounding areas.",
       icon: <MapPin className="h-5 w-5" />,
-      cta: "Book a Site Visit",
+      cta: "Book Your Free Site Visit",
       href: "/contact#contact-form",
       color: "hover:border-red-500/30 hover:bg-red-50/5 hover:-translate-y-1 hover:shadow-lg",
       iconColor: "text-red-500 bg-red-50 border-red-100 group-hover:bg-red-500 group-hover:text-white",
@@ -32,7 +33,7 @@ export default function GoogleBusinessProfile() {
       desc: "Send us layout sketches or photographs for quick feedback from our designers.",
       icon: <FaWhatsapp className="h-5 w-5" />,
       cta: "Start Chat",
-      href: "https://wa.me/919664956491?text=Hi%20Panchal%20Interior%20%2C%20I%20found%20your%20business%20on%20Google.%20I%20would%20like%20to%20discuss%20my%20interior%20project.",
+      href: businessWhatsApp("Hi Panchal Interior, I found your business on Google and would like to discuss my interior project."),
       color: "hover:border-emerald-500/30 hover:bg-emerald-50/5 hover:-translate-y-1 hover:shadow-lg",
       iconColor: "text-emerald-500 bg-emerald-50 border-emerald-100 group-hover:bg-emerald-500 group-hover:text-white",
       textHover: "group-hover:text-emerald-600",
@@ -41,8 +42,8 @@ export default function GoogleBusinessProfile() {
       title: "Call Direct Helpline",
       desc: "Speak with Mr. Amit Panchal for quick answers regarding budgets and timelines.",
       icon: <Phone className="h-5 w-5" />,
-      cta: "Call +91 96649 56491",
-      href: "tel:+919664956491",
+      cta: `Call ${businessPhoneLabel}`,
+      href: businessTel,
       color: "hover:border-primary/30 hover:bg-primary-light/5 hover:-translate-y-1 hover:shadow-lg",
       iconColor: "text-primary bg-primary-light border-primary-cream/50 group-hover:bg-primary group-hover:text-white",
       textHover: "group-hover:text-primary",
@@ -95,6 +96,7 @@ export default function GoogleBusinessProfile() {
                 <div className="pt-5">
                   <a
                     href={act.href}
+                    data-site-visit-source={act.href === "/contact#contact-form" ? "service_area_card" : undefined}
                     target={act.href.startsWith("https://") ? "_blank" : undefined}
                     rel="noopener noreferrer"
                     className={`inline-flex items-center gap-1.5 text-sm font-bold text-stone-900 transition duration-300 ${act.textHover}`}

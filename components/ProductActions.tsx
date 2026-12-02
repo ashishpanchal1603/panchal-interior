@@ -1,5 +1,6 @@
 "use client";
 
+import { businessWhatsApp } from "@/lib/business";
 import React from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { useQuoteModal } from "./QuoteModalContext";
@@ -12,14 +13,12 @@ interface ProductActionsProps {
 export default function ProductActions({ productId, productName }: ProductActionsProps) {
   const { openQuoteModal } = useQuoteModal();
 
-  const waMessage = encodeURIComponent(
-    `Hello Panchal Interior, I would like to get customization options and price estimate for the product: "${productName}" (ID: ${productId}).`
-  );
+  const waMessage = `Hello Panchal Interior, I would like to get customization options and price estimate for the product: "${productName}" (ID: ${productId}).`;
 
   return (
     <div className="flex flex-col sm:flex-row gap-4 border-t border-stone-100 pt-8">
       <a
-        href={`https://wa.me/919664956491?text=${waMessage}`}
+        href={businessWhatsApp(waMessage)}
         target="_blank"
         rel="noopener noreferrer"
         className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 px-6 shadow-md transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"

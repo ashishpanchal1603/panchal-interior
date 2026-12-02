@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { useQuoteModal } from "./QuoteModalContext";
+import { siteVisitHref, generalWhatsApp } from "@/lib/business";
+import Link from "next/link";
+
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 export default function Hero() {
-  const { openQuoteModal } = useQuoteModal();
 
   return (
     <section className="relative h-[650px] w-full overflow-hidden bg-stone-900 flex items-center">
@@ -55,7 +56,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-stone-300 text-base sm:text-lg mt-6 leading-relaxed"
           >
-            On-site carpentry, customized furniture, and complete home interiors across Ahmedabad, Gandhinagar, and surrounding areas.
+            We come to your location for on-site carpentry, customized furniture, and complete home interiors across Ahmedabad, Gandhinagar, and surrounding areas.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -65,15 +66,14 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="mt-10 flex flex-wrap gap-4"
           >
-            <button
-              onClick={() => openQuoteModal("Hero CTA")}
+            <Link href={siteVisitHref} data-site-visit-source="hero"
               className="group flex items-center gap-2 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold py-3.5 px-7 shadow-lg transition duration-300 cursor-pointer border-none"
             >
-              Book a Site Visit
-              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </button>
+              Book Your Free Site Visit
+              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
             <a
-              href="https://wa.me/919664956491?text=Hi%20Panchal%20Interior%20%2C%0A%0AI%20need%20interior%2Ffurniture%20work.%0A%0ALocation%3A%20%0ARequirement%3A%20%0ABudget%3A%20%0APreferred%20Timeline%3A%20"
+              href={generalWhatsApp}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-2 rounded-xl border border-white/20 hover:border-white hover:bg-white/10 text-white font-bold py-3.5 px-7 transition duration-300 cursor-pointer"

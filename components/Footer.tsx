@@ -1,10 +1,10 @@
 "use client";
 
+import { businessBase, businessCoverage, siteVisitHref, generalWhatsApp, businessTel, businessPhoneLabel } from "@/lib/business";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { Sofa, Phone, Mail, MapPin, Clock, ArrowRight } from "lucide-react";
-import { useQuoteModal } from "./QuoteModalContext";
 import { FaFacebookF, FaInstagram, FaYoutube, FaWhatsapp } from "react-icons/fa";
 
 export default function Footer() {
@@ -12,7 +12,6 @@ export default function Footer() {
   if (pathname?.startsWith("/admin")) {
     return null;
   }
-  const { openQuoteModal } = useQuoteModal();
   const [currentYear, setCurrentYear] = useState<number>(2026);
   const router = useRouter();
 
@@ -77,7 +76,7 @@ export default function Footer() {
             </div>
           </Link>
           <p className="text-sm text-stone-400 leading-relaxed">
-            On-site carpentry, customized furniture, and complete home interiors. Based in Gota, Ahmedabad, and serving Ahmedabad, Gandhinagar, and surrounding areas.
+            On-site carpentry, customized furniture, and complete home interiors. {businessBase}.
           </p>
           <div className="flex gap-3 pt-2">
             <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Panchal Interior Facebook Page" className="flex h-9 w-9 items-center justify-center rounded-full bg-stone-900 text-stone-400 hover:bg-primary hover:text-white transition">
@@ -89,7 +88,7 @@ export default function Footer() {
             <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Panchal Interior YouTube Channel" className="flex h-9 w-9 items-center justify-center rounded-full bg-stone-900 text-stone-400 hover:bg-primary hover:text-white transition">
               <FaYoutube className="h-4 w-4" />
             </a>
-            <a href="https://wa.me/919664956491?text=Hi%20Panchal%20Interior%20%2C%0A%0AI%20need%20interior%2Ffurniture%20work.%0A%0ALocation%3A%20%0ARequirement%3A%20%0ABudget%3A%20%0APreferred%20Timeline%3A%20" target="_blank" rel="noopener noreferrer" aria-label="Contact Panchal Interior on WhatsApp" className="flex h-9 w-9 items-center justify-center rounded-full bg-stone-900 text-stone-400 hover:bg-primary hover:text-white transition">
+            <a href={generalWhatsApp} target="_blank" rel="noopener noreferrer" aria-label="Contact Panchal Interior on WhatsApp" className="flex h-9 w-9 items-center justify-center rounded-full bg-stone-900 text-stone-400 hover:bg-primary hover:text-white transition">
               <FaWhatsapp className="h-4 w-4" />
             </a>
           </div>
@@ -189,36 +188,32 @@ export default function Footer() {
             <li className="flex gap-3">
               <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
               <span className="text-stone-400 leading-relaxed">
-                Ahmedabad, Gandhinagar, and surrounding areas
+                {businessCoverage}
               </span>
             </li>
             <li className="flex gap-3 items-center">
               <Phone className="h-5 w-5 text-primary shrink-0" />
-              <a href="tel:+919664956491" className="hover:text-white transition font-semibold text-white">
-                +91 96649 56491
+              <a href={businessTel} className="hover:text-white transition font-semibold text-white">
+                {businessPhoneLabel}
               </a>
             </li>
             <li className="flex gap-3 items-center">
               <Mail className="h-5 w-5 text-primary shrink-0" />
-              <a href="mailto:info@panchalinterior.com" className="hover:text-white transition text-stone-400">
+              <a href="mailto:info@panchalinterior.com" className="min-w-0 wrap-anywhere text-stone-400 transition hover:text-white">
                 info@panchalinterior.com
               </a>
             </li>
             <li className="flex gap-3 items-center">
               <Clock className="h-5 w-5 text-primary shrink-0" />
               <span className="text-stone-400">
-                Site visits by appointment
+                Free site visits by appointment
               </span>
             </li>
           </ul>
 
-          <button
-            type="button"
-            onClick={() => openQuoteModal()}
-            className="w-full mt-6 rounded-lg bg-stone-900 border border-stone-800 text-primary hover:bg-primary hover:text-white font-bold py-2 px-4 shadow-sm hover:border-primary transition text-sm cursor-pointer"
-          >
-            Request Site Consultation
-          </button>
+          <Link href={siteVisitHref} data-site-visit-source="footer"
+              className="block w-full mt-6 rounded-lg text-center bg-stone-900 border border-stone-800 text-primary hover:bg-primary hover:text-white font-bold py-2 px-4 shadow-sm hover:border-primary transition text-sm cursor-pointer"
+            >Book Your Free Site Visit</Link>
         </div>
 
       </div>

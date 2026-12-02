@@ -48,6 +48,7 @@ export const areasWeServe = [
   { name: "Thaltej", desc: "Boil water resistant plywood modular kitchens & premium recliners." },
   { name: "Science City", desc: "Duplex penthouse interior execution & modular multi-tier pantries." },
   { name: "Vastral", desc: "Space-optimized sliding wardrobes and budget-friendly wood modifications." },
+  { name: "Zundal", desc: "On-site carpentry, furniture consultations, and installation." },
   { name: "Naroda", desc: "Teak wood mandirs, sofa sets, and complete bedroom layout setups." },
   { name: "Ranip", desc: "Compact home transformations, false ceilings, and painting services." }
 ];
@@ -107,7 +108,7 @@ export const landingPagesData: Record<string, LandingPageConfig> = {
       { question: "Do you charge separate design fees?", answer: "When you select our turnkey design and execution package, our 3D drawing and space planning fees are fully integrated into the production cost." },
       { question: "Can you manage electrical, plumbing, and painting?", answer: "Yes, we handle complete wall chasing, Polycab copper wiring, modular Legrand switchboards, gypsum ceiling plastering, and Asian Paints Royale velvet finishes." },
       { question: "How long does a full home interior project take?", answer: "Typically, a complete turnkey 3BHK interior project is executed in 45-60 business days from layout approval." },
-      { question: "Do you provide site visits in Bopal, Satellite, and Nikol?", answer: "Yes. We book site visits across Ahmedabad, including Bopal, Satellite, and Nikol, as well as Gandhinagar and nearby areas." }
+      { question: "Do you provide site visits in Bopal, Satellite, and Nikol?", answer: "Yes. We offer free furniture site visits in Ahmedabad, including Gota, Nikol, and Naroda, as well as Gandhinagar and nearby areas such as Zundal." }
     ]
   },
   "custom-furniture-ahmedabad": {

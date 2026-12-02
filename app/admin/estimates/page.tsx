@@ -1,5 +1,6 @@
 "use client";
 
+import { businessBase, businessPhoneLabel } from "@/lib/business";
 import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -30,9 +31,9 @@ function EstimatesContent() {
   const [estimates, setEstimates] = useState<Estimate[]>([]);
   const [companyDetails, setCompanyDetails] = useState<CompanyDetails>({
     name: "Panchal Interior",
-    phone: "+91 96649 56491",
+    phone: businessPhoneLabel,
     email: "info@panchalinterior.com",
-    address: "Based in Gota, Ahmedabad, Gujarat"
+    address: businessBase
   });
 
   // Filters

@@ -1,5 +1,6 @@
 "use client";
 
+import SiteVisitForm from "./SiteVisitForm";
 import React, { useState } from "react";
 import { Send, Loader2, CheckCircle2 } from "lucide-react";
 import CustomSelect from "./CustomSelect";
@@ -11,10 +12,21 @@ const subjectOptions = [
   { value: "Custom Furniture Design", label: "Customized Furniture Solutions" },
   { value: "Modular Kitchen Consultation", label: "Modular Kitchen Layout Setup" },
   { value: "Turnkey Interior Execution", label: "Full House Interior Design" },
-  { value: "Site Measurement Visit", label: "Schedule Site Measurement Visit" },
 ];
 
 export default function ContactForm() {
+  return (
+    <div className="bg-white border border-stone-200/60 rounded-2xl p-5 sm:p-8 shadow-sm">
+      <SiteVisitForm />
+      <details id="general-inquiry" className="scroll-mt-24 mt-6 border-t border-stone-200 pt-5">
+        <summary className="cursor-pointer font-semibold text-primary">Send a general inquiry</summary>
+        <GeneralInquiryForm />
+      </details>
+    </div>
+  );
+}
+
+function GeneralInquiryForm() {
   const { showToast } = useToast();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -94,7 +106,7 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="bg-white border border-stone-200/60 rounded-2xl p-6 sm:p-8 shadow-sm">
+    <div className="mt-5">
       <h2 className="font-outfit text-xl sm:text-2xl font-bold text-stone-900 mb-6">
         Send Us a Message
       </h2>
@@ -117,7 +129,7 @@ export default function ContactForm() {
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form method="post" onSubmit={handleSubmit} className="space-y-5">
           {/* Honeypot field: invisible to users, but bots will fill it */}
           <div className="absolute opacity-0 -z-50 h-0 w-0 pointer-events-none" aria-hidden="true">
             <label htmlFor="website">Leave this field empty</label>

@@ -1,3 +1,4 @@
+import { siteVisitHref, generalWhatsApp, businessTel } from "@/lib/business";
 import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/Hero";
@@ -37,11 +38,11 @@ import GoogleBusinessProfile from "@/components/GoogleBusinessProfile";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Panchal Interior & Furniture Solutions | Custom Home Solutions in Ahmedabad",
+  title: "On-site Carpenter & Customized Furniture in Ahmedabad",
   description:
-    "On-site carpentry, customized furniture, modular kitchens, and complete home interiors in Ahmedabad, Gandhinagar, and surrounding areas.",
+    "On-site carpentry, custom furniture, modular kitchens, and home interiors in Ahmedabad and Gandhinagar. Book a free furniture site visit.",
   alternates: {
-    canonical: "https://panchal-interior.vercel.app",
+    canonical: "/",
   },
 };
 
@@ -56,7 +57,7 @@ const homeFaqs = [
   },
   {
     question: "What happens during a site visit?",
-    answer: "We take measurements at your property and discuss layouts, materials, and the scope of work before preparing a quotation."
+    answer: "During your free site visit we take measurements at your property and discuss layouts, materials, and the scope of work before preparing a quotation."
   },
   {
     question: "What materials do you use for modular kitchens and furniture?",
@@ -473,19 +474,15 @@ export default function HomePage() {
             Get in touch with our design experts today. Book a site visit to discuss measurements, materials, and layout options.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-            <BookConsultationButton
-              label="Book a Site Visit"
-              productOrServiceName="Bottom CTA"
-              className="font-outfit font-medium text-sm md:text-base rounded-lg bg-primary hover:bg-primary-hover text-white py-3 px-8 shadow-lg transition duration-300 cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            />
+            <Link href={siteVisitHref} data-site-visit-source="home_bottom" className="font-outfit font-medium text-sm md:text-base rounded-lg bg-primary hover:bg-primary-hover text-white py-3 px-8 shadow-lg transition duration-300 cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Book Your Free Site Visit</Link>
             <a
-              href="tel:+919664956491"
+              href={businessTel}
               className="font-outfit font-medium text-sm md:text-base rounded-lg border border-stone-800 text-stone-300 hover:bg-stone-900 hover:text-white py-3 px-8 transition flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
             >
               Call Now
             </a>
             <a
-              href="https://wa.me/919664956491?text=Hi%20Panchal%20Interior%20%2C%0A%0AI%20need%20interior%2Ffurniture%20work.%0A%0ALocation%3A%20%0ARequirement%3A%20%0ABudget%3A%20%0APreferred%20Timeline%3A%20"
+              href={generalWhatsApp}
               target="_blank"
               rel="noopener noreferrer"
               className="font-outfit font-medium text-sm md:text-base rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white py-3 px-8 shadow-lg transition flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"

@@ -1,5 +1,6 @@
 "use client";
 
+import { businessTel, businessPhoneLabel } from "@/lib/business";
 import React, { useState, useEffect, useRef } from "react";
 import { MessageCircle, X, Send, Bot, PhoneCall, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -53,15 +54,15 @@ const tooltipText = {
 
 const systemAlerts = {
   en: {
-    connIssue: "🤖 **System Alert:** I encountered a temporary connection issue. Please feel free to call us directly at **+91 99251 11438**.",
+    connIssue: `🤖 **System Alert:** I encountered a temporary connection issue. Please feel free to call us directly at **${businessPhoneLabel}**.`,
     timeout: "🤖 **System Alert:** Connection timeout. Please check your network or call us directly."
   },
   hi: {
-    connIssue: "🤖 **सिस्टम अलर्ट:** मुझे नेटवर्क कनेक्शन में समस्या आ रही है। कृपया सीधे हमारे नंबर **+91 99251 11438** पर कॉल करें।",
+    connIssue: `🤖 **सिस्टम अलर्ट:** मुझे नेटवर्क कनेक्शन में समस्या आ रही है। कृपया सीधे हमारे नंबर **${businessPhoneLabel}** पर कॉल करें।`,
     timeout: "🤖 **सिस्टम अलर्ट:** कनेक्शन टाइमआउट। कृपया अपना नेटवर्क जांचें या सीधे कॉल करें।"
   },
   gu: {
-    connIssue: "🤖 **સિસ્ટમ એલર્ટ:** નેટવર્ક કનેક્શનમાં કોઈ સમસ્યા આવી છે. કૃપા કરીને સીધા અમારા નંબર **+91 99251 11438** પર કૉલ કરો.",
+    connIssue: `🤖 **સિસ્ટમ એલર્ટ:** નેટવર્ક કનેક્શનમાં કોઈ સમસ્યા આવી છે. કૃપા કરીને સીધા અમારા નંબર **${businessPhoneLabel}** પર કૉલ કરો.`,
     timeout: "🤖 **સિસ્ટમ એલર્ટ:** કનેક્શન ટાઇમઆઉટ. કૃપા કરીને તમારું નેટવર્ક તપાસો અથવા સીધો ફોન કરો."
   }
 };
@@ -360,7 +361,7 @@ export default function AIChatbot() {
 
                 {/* Direct Phone Call Link */}
                 <a
-                  href="tel:+919925111438"
+                  href={businessTel}
                   className="rounded-full hover:bg-stone-850 p-1.5 text-primary hover:text-white transition cursor-pointer flex items-center justify-center"
                   title="Call Ashish Panchal"
                 >

@@ -31,7 +31,7 @@ export const event = (
       event_category: category,
       event_label: label,
       value: value,
-      page_location: window.location.href,
+      page_location: window.location.origin + window.location.pathname,
       timestamp: new Date().toISOString(),
       ...rest,
     });

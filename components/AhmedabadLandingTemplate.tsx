@@ -1,5 +1,6 @@
 "use client";
 
+import { siteVisitHref, generalWhatsApp, businessTel } from "@/lib/business";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -30,7 +31,7 @@ interface LandingPageTemplateProps {
 export default function AhmedabadLandingTemplate({ config }: LandingPageTemplateProps) {
   // Conversion Optimization Badges data
   const conversionBadges = [
-    { title: "Site Visit", desc: "Measurements at your property", icon: <MapPin className="h-6 w-6 text-primary" /> },
+    { title: "Free Site Visit", desc: "Measurements at your property", icon: <MapPin className="h-6 w-6 text-primary" /> },
     { title: "Personalized Consultation", desc: "Expert material review", icon: <HelpCircle className="h-6 w-6 text-primary" /> },
     { title: "Transparent Quotations", desc: "Clear scope and material costs", icon: <Tag className="h-6 w-6 text-primary" /> },
     { title: "Customized Furniture", desc: "100% made to order", icon: <Wrench className="h-6 w-6 text-primary" /> },
@@ -138,14 +139,14 @@ export default function AhmedabadLandingTemplate({ config }: LandingPageTemplate
               className="rounded-xl bg-primary hover:bg-primary-hover text-white font-bold py-3.5 px-8 text-sm shadow-lg transition duration-300 cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             />
             <a
-              href="tel:+919664956491"
+              href={businessTel}
               className="rounded-xl border border-stone-500 hover:border-white hover:bg-stone-800 text-white font-bold py-3.5 px-6 text-sm flex items-center justify-center gap-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <Phone className="h-4 w-4" />
               Call Now
             </a>
             <a
-              href="https://wa.me/919664956491?text=Hi%20Panchal%20Interior%20%2C%0A%0AI%20need%20interior%2Ffurniture%20work.%0A%0ALocation%3A%20%0ARequirement%3A%20%0ABudget%3A%20%0APreferred%20Timeline%3A%20"
+              href={generalWhatsApp}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 text-sm flex items-center justify-center gap-2 shadow-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -186,11 +187,7 @@ export default function AhmedabadLandingTemplate({ config }: LandingPageTemplate
               {config.whyChooseUs.description}
             </p>
             <div className="pt-4">
-              <BookConsultationButton
-                label="Request a Consultation"
-                productOrServiceName={`Site Visit - ${config.h1}`}
-                className="rounded-lg bg-stone-900 hover:bg-stone-850 text-white font-bold py-3 px-5 text-xs shadow transition cursor-pointer border-none"
-              />
+              <Link href={siteVisitHref} data-site-visit-source="local_landing" className="rounded-lg bg-stone-900 hover:bg-stone-850 text-white font-bold py-3 px-5 text-xs shadow transition cursor-pointer border-none">Book Your Free Site Visit</Link>
             </div>
           </div>
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -382,14 +379,14 @@ export default function AhmedabadLandingTemplate({ config }: LandingPageTemplate
               className="rounded-lg bg-primary hover:bg-primary-hover text-white font-bold py-3 px-6 text-sm cursor-pointer border-none shadow-md transition duration-300"
             />
             <a
-              href="tel:+919664956491"
+              href={businessTel}
               className="rounded-lg border border-stone-800 text-stone-300 hover:bg-stone-900 hover:text-white font-bold py-3 px-5 text-sm flex items-center justify-center gap-2 transition duration-300"
             >
               <Phone className="h-4 w-4" />
               Call Now
             </a>
             <a
-              href="https://wa.me/919664956491?text=Hi%20Panchal%20Interior%20%2C%0A%0AI%20need%20interior%2Ffurniture%20work.%0A%0ALocation%3A%20%0ARequirement%3A%20%0ABudget%3A%20%0APreferred%20Timeline%3A%20"
+              href={generalWhatsApp}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-5 text-sm flex items-center justify-center gap-2 shadow-md transition duration-300"

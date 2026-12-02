@@ -1,5 +1,6 @@
 "use client";
 
+import { businessPhone } from "@/lib/business";
 import React, { useState, useRef } from "react";
 import {
   Printer,
@@ -131,7 +132,7 @@ export default function EstimatePublicView({
     }
   };
 
-  const cleanStudioPhone = (companyDetails.phone || "+919664956491").replace(
+  const cleanStudioPhone = (companyDetails.phone || businessPhone).replace(
     /\D/g,
     ""
   );
@@ -444,7 +445,7 @@ export default function EstimatePublicView({
             </a>
 
             <a
-              href={`tel:${companyDetails.phone || "+919664956491"}`}
+              href={`tel:${companyDetails.phone || businessPhone}`}
               className="flex items-center gap-2 px-4 py-2.5 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-bold transition active:scale-95 shadow-md"
             >
               <Phone className="h-4 w-4" />

@@ -1,3 +1,4 @@
+import { businessBase, businessPhoneLabel } from "@/lib/business";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { Suspense } from "react";
@@ -22,8 +23,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `Estimate ${estimate.estimateNumber} - ${estimate.customerName} | Panchal Interior`,
-    description: `Official cost estimate proposal prepared for ${estimate.customerName} by Panchal Interior.`,
+    title: `Estimate ${estimate.estimateNumber} | Panchal Interior`,
+    description: `Official cost estimate proposal by Panchal Interior.`,
     robots: {
       index: false,
       follow: false,
@@ -47,7 +48,7 @@ async function EstimateContent({ params }: PageProps) {
   return (
     <EstimatePublicView
       estimate={estimate}
-      companyDetails={settings.companyDetails}
+      companyDetails={{ ...settings.companyDetails, address: businessBase, phone: businessPhoneLabel }}
     />
   );
 }

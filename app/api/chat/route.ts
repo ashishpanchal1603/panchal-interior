@@ -1,3 +1,4 @@
+import { businessPhoneLabel } from "@/lib/business";
 import { NextResponse } from "next/server";
 
 interface ChatMessage {
@@ -91,7 +92,7 @@ export async function POST(request: Request) {
     if (lang === "gu") {
       if (isLocationQuery) {
         reply = `📍 **અમારો સેવા વિસ્તાર**
-અમે ગોટા, અમદાવાદથી અમદાવાદ, ગાંધીનગર અને આસપાસના વિસ્તારોમાં સેવા આપીએ છીએ. પરામર્શ, માપ, મટિરિયલની પસંદગી અને ઇન્સ્ટોલેશન માટે અમે તમારી સાઇટ પર આવીએ છીએ. **[સાઇટ વિઝિટ બુક કરો](/contact#contact-form)**.`;
+અમે ગોટા, અમદાવાદથી અમદાવાદ, ગાંધીનગર અને આસપાસના વિસ્તારોમાં સેવા આપીએ છીએ. પરામર્શ, માપ, મટિરિયલની પસંદગી અને ઇન્સ્ટોલેશન માટે અમે તમારી સાઇટ પર આવીએ છીએ. **[મફત સાઇટ વિઝિટ બુક કરો](/contact#contact-form)**.`;
       } else if (isPricingQuery) {
         reply = `💰 **કિંમત અને અંદાજ**
 કિંમત માપ, મટિરિયલ અને કામના વ્યાપ પર આધારિત છે. પ્રાથમિક અંદાજ માટે **[બજેટ પ્લાનર](/#cost-estimator)** વાપરો અથવા **[મફત કોટેશન મેળવો](/contact#contact-form)**.`;
@@ -120,13 +121,13 @@ export async function POST(request: Request) {
 
 પૂર્ણ થયેલા પ્રોજેક્ટ્સના ફોટા જોવા અમારા **[પ્રોજેક્ટ્સ પેજ](/projects)** ની મુલાકાત લો.`;
       } else if (isHoursQuery) {
-        reply = `📅 **સાઇટ વિઝિટ**
+        reply = `📅 **મફત સાઇટ વિઝિટ**
 અમે અગાઉથી સમય નક્કી કરીને તમારી સાઇટ પર આવીએ છીએ. **[સંપર્ક ફોર્મ](/contact#contact-form)** દ્વારા તમારી જરૂરિયાતો અને સ્થળ જણાવો.`;
       } else if (isContactQuery) {
         reply = `📞 **અમારો સીધો સંપર્ક કરો:**
 તમે **આશિષ પંચાલ**નો સીધો સંપર્ક કરી શકો છો:
 
-- **મોબાઇલ / વોટ્સએપ:** **+91 99251 11438**
+- **મોબાઇલ / વોટ્સએપ:** **${businessPhoneLabel}**
 - **ઇમેઇલ:** inquiries@panchalinterior.com
 - **સેવા વિસ્તાર:** અમદાવાદ, ગાંધીનગર અને આસપાસના વિસ્તારો
 
@@ -150,7 +151,7 @@ export async function POST(request: Request) {
 
 ઝડપી માહિતી માટે:
 - સાઇઝ મુજબ કિચન/કબાટનો અંદાજ મેળવવા અમારા **[બજેટ પ્લાનર](/#cost-estimator)** નો ઉપયોગ કરો.
-- સીધા કૉલ અથવા વોટ્સએપ માટે ઓનર **આશિષ પંચાલ** નો સંપર્ક કરો: **+91 99251 11438**.
+- સીધા કૉલ અથવા વોટ્સએપ માટે ઓનર **આશિષ પંચાલ** નો સંપર્ક કરો: **${businessPhoneLabel}**.
 - સાઇટ વિઝિટ નક્કી કરવા **[ઇન્ક્વાયરી ફોર્મ ભરો](/contact)**.`;
       }
     }
@@ -158,7 +159,7 @@ export async function POST(request: Request) {
     else if (lang === "hi") {
       if (isLocationQuery) {
         reply = `📍 **हमारा सेवा क्षेत्र**
-हम गोटा, अहमदाबाद से अहमदाबाद, गांधीनगर और आसपास के क्षेत्रों में सेवाएँ देते हैं। परामर्श, माप, सामग्री चयन और इंस्टॉलेशन के लिए हम आपके पते पर आते हैं। **[साइट विज़िट बुक करें](/contact#contact-form)**।`;
+हम गोटा, अहमदाबाद से अहमदाबाद, गांधीनगर और आसपास के क्षेत्रों में सेवाएँ देते हैं। परामर्श, माप, सामग्री चयन और इंस्टॉलेशन के लिए हम आपके पते पर आते हैं। **[मुफ़्त साइट विज़िट बुक करें](/contact#contact-form)**।`;
       } else if (isPricingQuery) {
         reply = `💰 **कीमत और बजट अनुमान**
 कीमत माप, सामग्री और काम के दायरे पर निर्भर करती है। शुरुआती अनुमान के लिए **[बजट प्लानर](/#cost-estimator)** इस्तेमाल करें या **[मुफ़्त कोटेशन माँगें](/contact#contact-form)**।`;
@@ -187,13 +188,13 @@ export async function POST(request: Request) {
 
 तस्वीरें देखने के लिए हमारे **[प्रोजेक्ट्स पेज](/projects)** पर जाएं।`;
       } else if (isHoursQuery) {
-        reply = `📅 **साइट विज़िट**
+        reply = `📅 **मुफ़्त साइट विज़िट**
 हम आपके पते पर पहले से तय समय पर आते हैं। अपना स्थान और ज़रूरतें **[संपर्क फ़ॉर्म](/contact#contact-form)** में भेजें।`;
       } else if (isContactQuery) {
         reply = `📞 **सीधे हमसे संपर्क करें:**
 आप **आशिष पंचाल** से सीधे संपर्क कर सकते हैं:
 
-- **मोबाइल / व्हाट्सएप:** **+91 99251 11438**
+- **मोबाइल / व्हाट्सएप:** **${businessPhoneLabel}**
 - **ईमेल:** inquiries@panchalinterior.com
 - **सेवा क्षेत्र:** अहमदाबाद, गांधीनगर और आसपास के क्षेत्र
 
@@ -217,7 +218,7 @@ export async function POST(request: Request) {
 
 त्वरित सहायता के लिए:
 - अपने साइज के अनुसार किचन/वार्डरोब का खर्च जानने के लिए हमारे **[बजट प्लानर](/#cost-estimator)** का उपयोग करें।
-- ओनर **आशिष पंचाल** से सीधे बात या व्हाट्सएप करने के लिए कॉल करें: **+91 99251 11438**।
+- ओनर **आशिष पंचाल** से सीधे बात या व्हाट्सएप करने के लिए कॉल करें: **${businessPhoneLabel}**।
 - साइट विजिट शेड्यूल करने के लिए कृपया **[यहाँ फॉर्म भरें](/contact)**।`;
       }
     }
@@ -225,7 +226,7 @@ export async function POST(request: Request) {
     else {
       if (isLocationQuery) {
         reply = `📍 **Service Areas**
-Based in Gota, Ahmedabad, we serve Ahmedabad, Gandhinagar, and surrounding areas. We visit your property for consultation, measurements, material selection, carpentry, and installation. **[Book a Site Visit](/contact#contact-form)**.`;
+Based in Gota, Ahmedabad, we serve Ahmedabad, Gandhinagar, and surrounding areas. We visit your property for consultation, measurements, material selection, carpentry, and installation. **[Book Your Free Site Visit](/contact#contact-form)**.`;
       } else if (isPricingQuery) {
         reply = `💰 **Pricing & Estimates**
 Your quotation depends on measurements, materials, and the scope of work. Try the **[Design Budget Planner](/#cost-estimator)** for a preliminary estimate or **[Get a Free Quote](/contact#contact-form)**.`;
@@ -255,13 +256,13 @@ We have executed over **500+ projects** in Ahmedabad, including:
 
 Explore high-quality project details and before-after transitions on our **[Projects Page](/projects)**.`;
       } else if (isHoursQuery) {
-        reply = `📅 **Site Visits**
+        reply = `📅 **Free Site Visits**
 We visit your property by appointment. Share your location and requirements using the **[Contact Form](/contact#contact-form)** to arrange a time.`;
       } else if (isContactQuery) {
         reply = `📞 **Get in Touch Directly:**
 You can contact **Ashish Panchal** directly:
 
-- **Mobile / WhatsApp:** **+91 99251 11438**
+- **Mobile / WhatsApp:** **${businessPhoneLabel}**
 - **Email:** inquiries@panchalinterior.com
 - **Service Area:** Ahmedabad, Gandhinagar, and surrounding areas
 
@@ -285,7 +286,7 @@ I understand you are interested in details for: *"${message}"*.
 
 To give you the most accurate help:
 - For **costs and estimates**, you can calculate layouts on our **[Design Budget Planner](/#cost-estimator)**.
-- For **direct contact**, call or WhatsApp our owner **Ashish Panchal** at **+91 99251 11438**.
+- For **direct contact**, call or WhatsApp our owner **Ashish Panchal** at **${businessPhoneLabel}**.
 - For **materials, pricing, or site visits**, feel free to send us an inquiry via our **[Contact Page](/contact)**.
 
 Or, ask me about topics like *kitchen*, *sofa*, *warranty*, *service area*, or *contact* for quick automated answers!`;

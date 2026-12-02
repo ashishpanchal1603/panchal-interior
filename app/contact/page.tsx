@@ -1,3 +1,4 @@
+import { businessBase, businessCoverage, businessTel, businessPhoneLabel } from "@/lib/business";
 import React from "react";
 import Image from "next/image";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
@@ -7,23 +8,23 @@ import type { Metadata } from "next";
 import { getBaseUrl } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Schedule Site Measurement Visit",
+  title: "Contact Us — Book a Free Site Visit",
   description:
-    "Book a site visit or request a quotation for on-site carpentry, customized furniture, and interiors in Ahmedabad and Gandhinagar.",
+    "Book a free site visit for on-site carpentry, customized furniture, and interiors in Ahmedabad, Gandhinagar, and surrounding areas.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
-    title: "Contact Us — Schedule Site Measurement Visit | Panchal Interior",
+    title: "Contact Us — Book a Free Site Visit | Panchal Interior",
     description:
-      "Book a site visit or request a quotation for on-site carpentry, customized furniture, and interiors in Ahmedabad and Gandhinagar.",
-    url: "https://panchal-interior.vercel.app/contact",
+      "Book a free site visit for on-site carpentry, customized furniture, and interiors in Ahmedabad, Gandhinagar, and surrounding areas.",
+    url: "/contact",
     siteName: "Panchal Interior",
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: "https://panchal-interior.vercel.app/og-image.jpg",
+        url: "/og-image.jpg",
         width: 1024,
         height: 1024,
         alt: "Contact Panchal Interior",
@@ -32,19 +33,19 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Us — Schedule Site Measurement Visit | Panchal Interior",
+    title: "Contact Us — Book a Free Site Visit | Panchal Interior",
     description:
-      "Book a site visit or request a quotation for on-site carpentry, customized furniture, and interiors in Ahmedabad and Gandhinagar.",
-    images: ["https://panchal-interior.vercel.app/og-image.jpg"],
+      "Book a free site visit for on-site carpentry, customized furniture, and interiors in Ahmedabad, Gandhinagar, and surrounding areas.",
+    images: ["/og-image.jpg"],
   },
 };
 
 export default function ContactPage() {
   const contactFaqs = [
     {
-      question: "How do I book a site visit?",
+      question: "How do I request a free site visit?",
       answer:
-        "Share your location and requirements using the contact form. We’ll discuss availability, measurements, and material options before arranging a visit.",
+        "Share your locality, furniture requirements, and preferred date, then send the prefilled WhatsApp message. Our team will contact you to confirm availability.",
     },
     {
       question: "What is your warranty policy on wood furniture?",
@@ -81,7 +82,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-stone-50 min-h-screen pb-20">
+    <div className="bg-stone-50 min-h-screen pb-28 md:pb-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -141,7 +142,7 @@ export default function ContactPage() {
                     Areas We Serve
                   </span>
                   <span className="block text-stone-700 font-semibold leading-relaxed mt-1">
-                    Ahmedabad, Gandhinagar, and surrounding areas. Based in Gota, Ahmedabad, Gujarat.
+                    {businessBase}<br />{businessCoverage}
                   </span>
                 </div>
               </li>
@@ -155,10 +156,10 @@ export default function ContactPage() {
                     Hotline Contact
                   </span>
                   <a
-                    href="tel:+919664956491"
+                    href={businessTel}
                     className="block text-stone-900 font-bold hover:text-primary transition mt-1"
                   >
-                    +91 96649 56491
+                    {businessPhoneLabel}
                   </a>
                 </div>
               </li>
@@ -186,7 +187,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <span className="block text-xs font-bold text-stone-400 uppercase tracking-wider">
-                    Site Visits
+                    Free Site Visits
                   </span>
                   <span className="block text-stone-700 font-semibold mt-1">
                     By appointment at your property
@@ -204,20 +205,11 @@ export default function ContactPage() {
         </div>
 
         {/* Right Column (7 Cols): Contact Form */}
-        <div id="contact-form" className="lg:col-span-7 scroll-mt-24">
+        <div id="contact-form" className="min-w-0 scroll-mt-24 lg:col-span-7">
           <ContactForm />
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-5 mt-16">
-        <div className="bg-white border border-stone-200 rounded-2xl shadow-sm p-6 flex flex-wrap justify-between items-center gap-4">
-          <div>
-            <h2 className="font-outfit text-lg font-bold text-stone-900">Plan a Site Visit</h2>
-            <p className="text-stone-600 text-sm mt-1">Share your location and furniture requirements so we can arrange a visit to your property.</p>
-          </div>
-          <a href="#contact-form" className="text-sm font-bold text-primary hover:underline">Book a Site Visit</a>
-        </div>
-      </section>
     </div>
   );
 }

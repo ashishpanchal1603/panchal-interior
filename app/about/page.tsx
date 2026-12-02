@@ -1,3 +1,4 @@
+import { siteVisitHref } from "@/lib/business";
 import Image from "next/image";
 import Link from "next/link";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
@@ -242,11 +243,7 @@ export default function AboutPage() {
             Get in touch for a site visit. We will measure your space and build dynamic 3D layouts, presenting realistic costs with zero hidden charges.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-            <BookConsultationButton
-              label="Book a Site Visit"
-              productOrServiceName="About Page Site Visit"
-              className="font-outfit font-medium text-sm md:text-base rounded-lg bg-primary hover:bg-primary-hover text-white py-3 px-6 shadow-md transition cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            />
+            <Link href={siteVisitHref} data-site-visit-source="about" className="font-outfit font-medium text-sm md:text-base rounded-lg bg-primary hover:bg-primary-hover text-white py-3 px-6 shadow-md transition cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Book Your Free Site Visit</Link>
             <BookConsultationButton
               label="Request a Consultation"
               productOrServiceName="About Page Consultation"

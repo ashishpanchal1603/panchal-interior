@@ -1,3 +1,4 @@
+import { siteVisitHref } from "@/lib/business";
 import React from "react";
 export const unstable_instant = false;
 import Link from "next/link";
@@ -6,7 +7,6 @@ import { notFound } from "next/navigation";
 import { projectsData } from "@/data/interiorData";
 import { getProjectDetails } from "@/components/lib/ProjectDetailsMapper";
 import { ArrowLeft, MapPin, Calendar, Check, FolderKanban, ShieldCheck, ChevronRight } from "lucide-react";
-import BookConsultationButton from "@/components/BookConsultationButton";
 import FaqAccordion from "@/components/FaqAccordion";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import type { Metadata } from "next";
@@ -400,16 +400,12 @@ export default async function ProjectDetailPage(props: PageProps) {
           <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#a17a4c_1px,transparent_1px)] [background-size:16px_16px]" />
           <h3 className="font-outfit text-2xl font-bold">Love this project layout style?</h3>
           <p className="text-stone-400 text-xs sm:text-sm mt-3 max-w-md mx-auto leading-relaxed">
-            Book a site visit to discuss your layout, measurements, materials, and quotation.
+            We come to your location to discuss your layout, measurements, materials, and quotation.
           </p>
           <div className="mt-8 flex flex-wrap gap-3 justify-center">
-            <BookConsultationButton
-              label={`Consult about ${project.title}`}
-              productOrServiceName={project.title}
-              className="font-outfit font-medium text-sm md:text-base rounded-lg bg-primary hover:bg-primary-hover text-white py-3 px-6 cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            />
+            <Link href={siteVisitHref} data-site-visit-source="project_detail" className="block text-center font-outfit font-medium text-sm md:text-base rounded-lg bg-primary hover:bg-primary-hover text-white py-3 px-6 cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Book Your Free Site Visit</Link>
             <Link
-              href="/contact"
+              href="/contact#general-inquiry"
               className="font-outfit font-medium text-sm md:text-base rounded-lg border border-stone-700 hover:bg-stone-800 text-stone-300 py-3 px-6 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               Discuss Your Furniture Requirements
