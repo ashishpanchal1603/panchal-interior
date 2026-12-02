@@ -282,39 +282,39 @@ function CustomersContent() {
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-stone-100 dark:divide-stone-850 overflow-x-auto">
-                <table className="w-full text-left min-w-[500px] text-xs">
-                  <thead>
-                    <tr className="bg-stone-50/50 dark:bg-stone-950/20 px-6 py-3.5 text-[10px] font-extrabold uppercase tracking-wider text-stone-500 border-b border-stone-100 dark:border-stone-850">
-                      <th className="py-3 px-6">Client Name</th>
-                      <th className="py-3 px-4">Contact Phone</th>
-                      <th className="py-3 px-4">Email</th>
-                      <th className="py-3 px-4">Site Location</th>
-                      <th className="py-3 px-6 text-right">Actions</th>
+              <div className="divide-y divide-stone-100 dark:divide-stone-850 responsive-table-frame">
+                <table role="table" className="responsive-table w-full text-left text-xs">
+                  <thead role="rowgroup">
+                    <tr role="row" className="bg-stone-50/50 dark:bg-stone-950/20 px-6 py-3.5 text-[10px] font-extrabold uppercase tracking-wider text-stone-500 border-b border-stone-100 dark:border-stone-850">
+                      <th role="columnheader" scope="col" className="py-3 px-6">Client Name</th>
+                      <th role="columnheader" scope="col" className="py-3 px-4">Contact Phone</th>
+                      <th role="columnheader" scope="col" className="py-3 px-4">Email</th>
+                      <th role="columnheader" scope="col" className="py-3 px-4">Site Location</th>
+                      <th role="columnheader" scope="col" className="py-3 px-6 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100 dark:divide-stone-850">
+                  <tbody role="rowgroup" className="divide-y divide-stone-100 dark:divide-stone-850">
                     {filteredCustomers.map((cust) => (
-                      <tr 
+                      <tr role="row"
                         key={cust.id}
                         onClick={() => setActiveHistoryClient(cust)}
                         className={`cursor-pointer transition hover:bg-stone-50/40 dark:hover:bg-stone-950/10 ${
                           activeHistoryClient?.id === cust.id ? "bg-primary-light/40 dark:bg-primary/5" : ""
                         }`}
                       >
-                        <td className="py-4 px-6 font-outfit font-bold text-stone-900 dark:text-white text-sm">
+                        <td role="cell" data-label="Client Name" className="py-4 px-6 font-outfit font-bold text-stone-900 dark:text-white text-sm">
                           {cust.name}
                         </td>
-                        <td className="py-4 px-4 text-stone-700 dark:text-stone-300 font-semibold">
+                        <td role="cell" data-label="Contact Phone" className="py-4 px-4 text-stone-700 dark:text-stone-300 font-semibold">
                           {cust.phone}
                         </td>
-                        <td className="py-4 px-4 text-stone-500 dark:text-stone-400">
+                        <td role="cell" data-label="Email" className="py-4 px-4 text-stone-500 dark:text-stone-400">
                           {cust.email || <span className="text-stone-300 italic">No email</span>}
                         </td>
-                        <td className="py-4 px-4 text-stone-500 dark:text-stone-400 max-w-[150px] truncate">
+                        <td role="cell" data-label="Site Location" className="py-4 px-4 text-stone-500 dark:text-stone-400 wrap-anywhere">
                           {cust.address}
                         </td>
-                        <td className="py-4 px-6 text-right" onClick={(e) => e.stopPropagation()}>
+                        <td role="cell" data-label="Actions" className="py-4 px-6 text-right" onClick={(e) => e.stopPropagation()}>
                           <div className="flex justify-end gap-2">
                             <button
                               onClick={() => setActiveHistoryClient(cust)}

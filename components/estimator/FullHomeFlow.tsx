@@ -73,7 +73,7 @@ export default function FullHomeFlow({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="estimator-options">
             {[
               { id: "1bhk", title: "1 BHK", desc: "Cozy layout (3 main areas)" },
               { id: "2bhk-small", title: "2 BHK (Small)", desc: "Below 1000 sq.ft. (4 areas)" },
@@ -125,7 +125,7 @@ export default function FullHomeFlow({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
+          <div className="estimator-options">
             {/* Essentials */}
             <button
               type="button"
@@ -209,7 +209,7 @@ export default function FullHomeFlow({
             <button
               type="button"
               onClick={nextStep}
-              className="rounded-lg bg-primary hover:bg-primary-hover text-white font-bold py-2.5 px-5 shadow-md transition flex items-center gap-1 cursor-pointer font-sans text-sm"
+              className="rounded-lg bg-primary hover:bg-primary-hover text-white font-bold min-h-11 py-2.5 px-5 shadow-md transition flex items-center gap-1 cursor-pointer font-sans text-sm"
             >
               Next Step <ArrowRight className="h-4 w-4" />
             </button>
@@ -242,7 +242,7 @@ export default function FullHomeFlow({
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="estimator-options">
             {[
               { id: "living", title: "Living Home Design", desc: "TV Panel, Sofa Set, Wallpaper, Ceiling", pct: "25%" },
               { id: "master", title: "Master Bedroom", desc: "Teak Bed, Hydraulic Storage, Sliding Wardrobe", pct: "25%" },

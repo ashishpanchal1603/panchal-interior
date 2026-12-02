@@ -98,7 +98,6 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  overflow-x: hidden;
   scroll-behavior: smooth;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -182,3 +181,80 @@ input, button, select, textarea {
   }
 }
 
+@layer components {
+  .content-shell {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2rem);
+  }
+
+  .workspace-shell {
+    width: 100%;
+    max-width: 104rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .estimator-controls { container: estimator-controls / inline-size; }
+
+  .estimator-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1rem;
+  }
+
+  .estimator-kitchen-layouts { grid-template-columns: minmax(0, 1fr); }
+  @container estimator-controls (width >= 27rem) {
+    .estimator-kitchen-layouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @container estimator-controls (width >= 55rem) {
+    .estimator-kitchen-layouts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+}
+
+@layer components {
+  .responsive-table-frame {
+    container: responsive-table / inline-size;
+    min-width: 0;
+  }
+
+  .responsive-table {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media screen {
+  @container responsive-table (width < 46rem) {
+    .responsive-table, .responsive-table tbody { display: block; }
+    .responsive-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .responsive-table tr { display: grid; padding: .625rem .875rem; }
+    .responsive-table td {
+      display: grid;
+      grid-template-columns: minmax(0, 5.75rem) minmax(0, 1fr);
+      align-items: baseline;
+      gap: .5rem;
+      max-width: none;
+      padding: .375rem 0;
+      text-align: start;
+      white-space: normal;
+    }
+    .responsive-table td::before { content: attr(data-label); font-size: .75rem; font-weight: 600; }
+    .responsive-table td > * { min-width: 0; }
+  }
+}
+
+@layer components {
+  .estimate-item-workspace { container: estimate-items / inline-size; }
+  .estimate-item-table { display: none; }
+  @container estimate-items (width >= 54rem) {
+    .estimate-item-table { display: block; }
+    .estimate-item-cards { display: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body { scroll-behavior: auto; }
+  .animate-ping { animation: none; }
+}

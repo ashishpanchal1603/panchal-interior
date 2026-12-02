@@ -49,10 +49,10 @@ export default function LeadForm({
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.98 }}
-      className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch w-full"
+      className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-stretch w-full"
     >
       {/* Left Column: Cost Display Card */}
-      <div className="md:col-span-5 bg-stone-950 text-stone-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-lg border border-stone-850">
+      <div className="min-w-0 lg:col-span-5 bg-stone-950 text-stone-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-lg border border-stone-850">
         {/* Radial Background Accent */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#a17a4c_1px,transparent_1px)] [background-size:12px_12px]" />
 
@@ -113,7 +113,7 @@ export default function LeadForm({
       </div>
 
       {/* Right Column: Lead Capture Form */}
-      <div className="md:col-span-7 flex flex-col justify-center">
+      <div className="min-w-0 lg:col-span-7 flex flex-col justify-center">
         <form onSubmit={onSubmit} className="space-y-4">
           <div className="mb-2">
             <h4 className="text-xl font-bold text-stone-900">Request Detailed Quote</h4>

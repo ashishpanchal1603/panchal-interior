@@ -217,17 +217,17 @@ export default function SettingsPage() {
 
             <div className="space-y-4 text-xs select-none">
               {/* Add form */}
-              <form onSubmit={handleAddTerm} className="flex gap-3">
+              <form onSubmit={handleAddTerm} className="flex min-w-0 flex-wrap gap-2">
                 <input
                   type="text"
                   placeholder="Enter a new term clause (e.g. 50% advance to start project)..."
                   value={newTermClause}
                   onChange={(e) => setNewTermClause(e.target.value)}
-                  className="block flex-grow border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 text-xs"
+                  className="block min-w-0 flex-[1_1_13rem] border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 text-xs"
                 />
                 <button
                   type="submit"
-                  className="flex items-center gap-1 bg-primary/10 text-primary border border-primary/20 hover:bg-primary hover:text-white px-4 py-2 rounded-xl font-bold transition cursor-pointer shrink-0 select-none"
+                  className="flex min-h-10 items-center gap-1 bg-primary/10 text-primary border border-primary/20 hover:bg-primary hover:text-white px-4 py-2 rounded-xl font-bold transition cursor-pointer shrink-0 select-none"
                 >
                   <Plus className="h-4 w-4" />
                   Add Clause
@@ -241,9 +241,9 @@ export default function SettingsPage() {
                 ) : (
                   terms.map((clause, index) => (
                     <div key={index} className="flex justify-between items-start gap-4 p-3 hover:bg-stone-50/50 dark:hover:bg-stone-950/25">
-                      <div className="flex gap-2">
+                      <div className="flex min-w-0 gap-2">
                         <span className="font-bold text-stone-400 shrink-0">{index + 1}.</span>
-                        <p className="text-stone-600 dark:text-stone-300 leading-relaxed text-xs">{clause}</p>
+                        <p className="text-stone-600 dark:text-stone-300 leading-relaxed text-xs wrap-anywhere">{clause}</p>
                       </div>
                       <button
                         type="button"

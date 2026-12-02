@@ -191,7 +191,7 @@ export default function PreviewPanel({
   }
 
   return (
-    <div className="relative h-64 md:h-full min-h-[250px] bg-stone-900 overflow-hidden flex flex-col justify-end text-white">
+    <div className="relative min-h-44 xl:min-h-72 xl:h-full bg-stone-900 overflow-hidden flex flex-col justify-end text-white">
       {/* Dynamic Image Wrapper with cross-fade transition */}
       <div className="absolute inset-0 select-none pointer-events-none">
         <AnimatePresence mode="wait">
@@ -208,7 +208,7 @@ export default function PreviewPanel({
               alt={title}
               fill
               className="object-cover"
-              sizes="(max-w-768px) 100vw, 40vw"
+              sizes="(max-width: 1279px) 100vw, (max-width: 1664px) 28vw, 465px"
               priority
             />
           </motion.div>
@@ -222,8 +222,8 @@ export default function PreviewPanel({
       <div className="absolute inset-4 border border-white/10 rounded-2xl pointer-events-none" />
 
       {/* Content panel */}
-      <div className="relative z-10 p-6 md:p-8 space-y-4">
-        <div className="flex items-center gap-1.5">
+      <div className="relative z-10 p-4 sm:p-6 xl:p-7 space-y-3">
+        <div className="flex flex-wrap items-center gap-1.5">
           <span className="bg-primary/95 text-stone-950 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md flex items-center gap-1 shadow-sm">
             <Sparkles className="h-3 w-3 fill-stone-950" /> {badge}
           </span>

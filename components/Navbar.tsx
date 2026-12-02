@@ -35,7 +35,7 @@ export default function Navbar() {
       className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-100"
     >
       {/* ── Main Nav Row ── */}
-      <div className="max-w-screen-xl mx-auto px-5 lg:px-5 xl:px-8">
+      <div className="content-shell">
         <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
 
           {/* Logo */}
@@ -120,6 +120,7 @@ export default function Navbar() {
             <button
               type="button"
               aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="xl:hidden p-2 rounded-xl hover:bg-stone-100 transition text-stone-700"
             >
@@ -139,7 +140,7 @@ export default function Navbar() {
             transition={{ duration: 0.28, ease: "easeInOut" }}
             className="xl:hidden overflow-hidden border-t border-stone-100 bg-white shadow-lg"
           >
-            <div className="max-w-screen-xl mx-auto px-5 py-4 space-y-1">
+            <div className="content-shell max-h-[calc(100dvh-4rem)] space-y-1 overflow-y-auto py-4">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}

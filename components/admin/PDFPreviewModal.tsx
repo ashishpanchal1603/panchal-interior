@@ -261,7 +261,7 @@ export default function PDFPreviewModal({
       )}
 
       {/* 2. Modal Body */}
-      <div className="relative bg-stone-50 dark:bg-stone-900 w-full h-full sm:h-[92vh] sm:max-w-4xl sm:rounded-2xl shadow-2xl border-t sm:border border-stone-200/80 dark:border-stone-800/80 overflow-hidden flex flex-col z-50 print:h-auto print:w-full print:border-none print:shadow-none print:bg-white print:rounded-none print:static print:overflow-visible">
+      <div className="relative bg-stone-50 dark:bg-stone-900 w-full h-full max-h-dvh sm:h-[92dvh] sm:max-w-5xl sm:rounded-2xl shadow-2xl border-t sm:border border-stone-200/80 dark:border-stone-800/80 overflow-hidden flex flex-col z-50 print:h-auto print:w-full print:border-none print:shadow-none print:bg-white print:rounded-none print:static print:overflow-visible">
         {/* Modal Top Actions Toolbar (Hidden on print) */}
         <div className="flex flex-wrap items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-stone-200/60 dark:border-stone-800/80 gap-2 sm:gap-3 print:hidden bg-white dark:bg-stone-900">
           <div className="flex items-center gap-2">
@@ -367,12 +367,12 @@ export default function PDFPreviewModal({
         </div>
 
         {/* 3. SCROLLABLE ESTIMATE PREVIEW CONTAINER */}
-        <div className="flex-grow overflow-y-auto p-4 sm:p-10 bg-stone-100/60 dark:bg-stone-950 text-stone-900 print:overflow-visible print:p-0 print:bg-white">
+        <div className="min-h-0 flex-grow overflow-y-auto p-2 sm:p-6 bg-stone-100/60 dark:bg-stone-950 text-stone-900 print:overflow-visible print:p-0 print:bg-white">
           {/* Printable Page Structure */}
           <div
             ref={printAreaRef}
             id="estimate-proposal-card"
-            className="max-w-3xl mx-auto space-y-8 bg-white p-6 sm:p-10 rounded-2xl shadow-lg border border-stone-200/80 print:w-full print:max-w-none print:shadow-none print:border-none print:p-0"
+            className="max-w-4xl mx-auto space-y-6 bg-white p-3 sm:p-6 lg:p-8 wrap-anywhere rounded-2xl shadow-lg border border-stone-200/80 print:w-full print:max-w-none print:shadow-none print:border-none print:p-0"
           >
             {/* Header Block: Logo & Invoice details */}
             <div className="flex flex-col sm:flex-row justify-between items-start gap-6 border-b-2 border-stone-200/80 pb-6">
@@ -458,23 +458,23 @@ export default function PDFPreviewModal({
             </div>
 
             {/* Items Table details */}
-            <div className="overflow-x-auto rounded-xl border border-stone-200">
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className="bg-stone-50 text-[10px] font-extrabold uppercase tracking-wider text-stone-600 border-b border-stone-200">
-                    <th className="py-2.5 px-3">#</th>
-                    <th className="py-2.5 px-3">{t.itemName}</th>
-                    <th className="py-2.5 px-3">{t.unit}</th>
-                    <th className="py-2.5 px-3 text-right">{t.quantity}</th>
-                    <th className="py-2.5 px-3 text-right">{t.rate}</th>
-                    <th className="py-2.5 px-3 text-right">{t.amount}</th>
+            <div className="responsive-table-frame rounded-xl border border-stone-200">
+              <table role="table" className="responsive-table w-full text-left border-collapse text-xs">
+                <thead role="rowgroup">
+                  <tr role="row" className="bg-stone-50 text-[10px] font-extrabold uppercase tracking-wider text-stone-600 border-b border-stone-200">
+                    <th role="columnheader" scope="col" className="py-2.5 px-3">#</th>
+                    <th role="columnheader" scope="col" className="py-2.5 px-3">{t.itemName}</th>
+                    <th role="columnheader" scope="col" className="py-2.5 px-3">{t.unit}</th>
+                    <th role="columnheader" scope="col" className="py-2.5 px-3 text-right">{t.quantity}</th>
+                    <th role="columnheader" scope="col" className="py-2.5 px-3 text-right">{t.rate}</th>
+                    <th role="columnheader" scope="col" className="py-2.5 px-3 text-right">{t.amount}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-150">
+                <tbody role="rowgroup" className="divide-y divide-stone-150">
                   {estimate.items.map((item, index) => (
-                    <tr key={index} className="hover:bg-stone-50/30">
-                      <td className="py-3 px-3 text-stone-400">{index + 1}</td>
-                      <td className="py-3 px-3 font-semibold text-stone-900">
+                    <tr role="row" key={index} className="hover:bg-stone-50/30">
+                      <td role="cell" data-label="#" className="py-3 px-3 text-stone-400">{index + 1}</td>
+                      <td role="cell" data-label={t.itemName} className="py-3 px-3 font-semibold text-stone-900">
                         <div>{getBilingualItemName(item.itemName, lang)}</div>
                         {showDimensions &&
                           ((item.length !== undefined && item.length > 0) ||
@@ -488,16 +488,16 @@ export default function PDFPreviewModal({
                             </div>
                           )}
                       </td>
-                      <td className="py-3 px-3 text-stone-500 font-medium">
+                      <td role="cell" data-label={t.unit} className="py-3 px-3 text-stone-500 font-medium">
                         {item.unit}
                       </td>
-                      <td className="py-3 px-3 text-right font-medium">
+                      <td role="cell" data-label={t.quantity} className="py-3 px-3 text-right font-medium">
                         {item.quantity}
                       </td>
-                      <td className="py-3 px-3 text-right font-medium">
+                      <td role="cell" data-label={t.rate} className="py-3 px-3 text-right font-medium">
                         ₹{item.rate.toLocaleString()}
                       </td>
-                      <td className="py-3 px-3 text-right font-bold text-stone-900">
+                      <td role="cell" data-label={t.amount} className="py-3 px-3 text-right font-bold text-stone-900">
                         ₹{item.amount.toLocaleString()}
                       </td>
                     </tr>
@@ -523,8 +523,8 @@ export default function PDFPreviewModal({
               </div>
 
               {/* Subtotal block calculation */}
-              <div className="md:col-span-5 text-xs font-semibold text-stone-500 space-y-2 border-l border-stone-100 pl-6 md:pl-8">
-                <div className="flex justify-between">
+              <div className="md:col-span-5 text-xs font-semibold text-stone-500 space-y-2 md:border-l md:border-stone-100 md:pl-6">
+                <div className="flex flex-wrap justify-between gap-x-3">
                   <span>{t.subtotal}:</span>
                   <span className="font-bold text-stone-900">
                     ₹{estimate.subtotal.toLocaleString()}
@@ -569,7 +569,7 @@ export default function PDFPreviewModal({
 
               {/* Sign Area */}
               <div className="flex flex-col justify-end items-end h-full min-h-[100px] text-right text-[10px] text-stone-400 font-semibold pr-4">
-                <div className="border-t border-stone-300 w-44 pt-2 text-center mt-auto">
+                <div className="border-t border-stone-300 w-44 max-w-full pt-2 text-center mt-auto">
                   <p className="font-bold text-stone-800 text-xs uppercase tracking-wider">
                     {companyDetails.name}
                   </p>

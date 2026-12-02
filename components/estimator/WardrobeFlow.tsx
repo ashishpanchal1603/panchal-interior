@@ -36,7 +36,7 @@ export default function WardrobeFlow({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
+          <div className="estimator-options">
             {[
               {
                 id: "swing",
@@ -79,7 +79,7 @@ export default function WardrobeFlow({
             <button
               type="button"
               onClick={nextStep}
-              className="rounded-lg bg-primary hover:bg-primary-hover text-white font-bold py-2.5 px-5 shadow-md transition flex items-center gap-1 cursor-pointer font-sans text-sm"
+              className="rounded-lg bg-primary hover:bg-primary-hover text-white font-bold min-h-11 py-2.5 px-5 shadow-md transition flex items-center gap-1 cursor-pointer font-sans text-sm"
             >
               Next Step <ArrowRight className="h-4 w-4" />
             </button>
@@ -102,7 +102,7 @@ export default function WardrobeFlow({
             </p>
           </div>
 
-          <div className="max-w-xl mx-auto bg-stone-50/50 border border-stone-100 rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="w-full max-w-3xl bg-stone-50/50 border border-stone-100 rounded-2xl p-4 sm:p-6 space-y-6">
             {/* Width Slider */}
             <div>
               <div className="flex justify-between items-center mb-2">
@@ -181,7 +181,7 @@ export default function WardrobeFlow({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
+          <div className="estimator-options">
             {/* Laminate */}
             <button
               type="button"
@@ -256,7 +256,7 @@ export default function WardrobeFlow({
             <button
               type="button"
               onClick={nextStep}
-              className="rounded-lg bg-primary hover:bg-primary-hover text-white font-bold py-2.5 px-5 shadow-md transition flex items-center gap-1 cursor-pointer font-sans text-sm"
+              className="rounded-lg bg-primary hover:bg-primary-hover text-white font-bold min-h-11 py-2.5 px-5 shadow-md transition flex items-center gap-1 cursor-pointer font-sans text-sm"
             >
               Get Estimate <ArrowRight className="h-4 w-4" />
             </button>

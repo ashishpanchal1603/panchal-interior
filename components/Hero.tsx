@@ -10,7 +10,7 @@ import { motion } from "framer-motion";
 export default function Hero() {
 
   return (
-    <section className="relative h-[650px] w-full overflow-hidden bg-stone-900 flex items-center">
+    <section className="relative min-h-[min(40rem,90svh)] w-full overflow-hidden bg-stone-900 flex items-center">
       {/* Background Image with Dark Gradient Overlay */}
       <div className="absolute inset-0 transition-transform duration-10000 scale-105">
         <Image
@@ -26,7 +26,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-t from-stone-950/60 via-transparent to-transparent" />
 
       {/* Hero Content Container */}
-      <div className="relative z-10 max-w-7xl mx-auto px-5 w-full pt-10  pb-20">
+      <div className="relative z-10 content-shell py-14 sm:py-20">
         <div className="max-w-2xl text-left">
           {/* Label */}
           <motion.span
@@ -43,7 +43,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight"
+            className="font-cormorant text-[clamp(2rem,5vw,3.75rem)] font-black text-white leading-tight"
           >
             Custom Furniture & <br />
             <span className="text-primary">Interior Design</span> Solutions
@@ -64,10 +64,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-10 flex flex-wrap gap-4"
+            className="mt-7 flex flex-wrap gap-3 sm:mt-10 sm:gap-4"
           >
             <Link href={siteVisitHref} data-site-visit-source="hero"
-              className="group flex items-center gap-2 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold py-3.5 px-7 shadow-lg transition duration-300 cursor-pointer border-none"
+              className="group flex items-center gap-2 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold min-w-0 py-3.5 px-4 sm:px-7 shadow-lg transition duration-300 cursor-pointer border-none"
             >
               Book Your Free Site Visit
               <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -76,7 +76,7 @@ export default function Hero() {
               href={generalWhatsApp}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-2 rounded-xl border border-white/20 hover:border-white hover:bg-white/10 text-white font-bold py-3.5 px-7 transition duration-300 cursor-pointer"
+              className="group flex items-center gap-2 rounded-xl border border-white/20 hover:border-white hover:bg-white/10 text-white font-bold min-w-0 py-3.5 px-4 sm:px-7 transition duration-300 cursor-pointer"
             >
               WhatsApp Us
             </a>

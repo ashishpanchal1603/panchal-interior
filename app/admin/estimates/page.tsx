@@ -317,10 +317,10 @@ function EstimatesContent() {
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-stone-100 dark:divide-stone-850 overflow-x-auto">
+          <div className="min-w-0 divide-y divide-stone-100 dark:divide-stone-850 wrap-anywhere">
 
             {/* Desktop Table Headers */}
-            <div className="hidden md:grid grid-cols-12 gap-4 bg-stone-50/50 dark:bg-stone-950/20 px-6 py-3.5 text-left text-[10px] font-extrabold uppercase tracking-wider text-stone-500 border-b border-stone-100 dark:border-stone-850">
+            <div className="hidden xl:grid grid-cols-12 gap-4 bg-stone-50/50 dark:bg-stone-950/20 px-6 py-3.5 text-left text-[10px] font-extrabold uppercase tracking-wider text-stone-500 border-b border-stone-100 dark:border-stone-850">
               <div className="col-span-2">Est Number</div>
               <div className="col-span-3">Customer Contact Info</div>
               <div className="col-span-2">Estimate Type</div>
@@ -335,7 +335,7 @@ function EstimatesContent() {
                 {/* Desktop view row */}
                 <div
                   onClick={(e) => openPreview(e, est)}
-                  className="hidden md:grid grid-cols-12 gap-4 px-6 py-4 hover:bg-stone-50/30 dark:hover:bg-stone-950/10 transition items-center cursor-pointer"
+                  className="hidden xl:grid grid-cols-12 gap-4 px-6 py-4 hover:bg-stone-50/30 dark:hover:bg-stone-950/10 transition items-center cursor-pointer"
                 >
                   {/* Est Number */}
                   <div className="col-span-2 font-outfit font-black text-stone-900 dark:text-white text-sm">
@@ -347,7 +347,7 @@ function EstimatesContent() {
                     <span className="block font-bold text-stone-900 dark:text-stone-100 text-sm">
                       {est.customerName}
                     </span>
-                    <div className="text-[11px] text-stone-400 dark:text-stone-500 flex flex-col sm:flex-row gap-1 sm:gap-3">
+                    <div className="text-[11px] text-stone-400 dark:text-stone-500 flex flex-wrap gap-x-2 gap-y-1">
                       <span>📞 {est.customerPhone}</span>
                       <span className="flex items-center gap-1">
                         <Calendar className="h-3 w-3" />
@@ -382,7 +382,7 @@ function EstimatesContent() {
                   </div>
 
                   {/* Row actions */}
-                  <div className="col-span-2 flex justify-end gap-2.5 items-center">
+                  <div className="col-span-2 flex flex-wrap justify-end gap-1 items-center">
                     {/* Action duplicate */}
                     <button
                       onClick={(e) => handleDuplicate(e, est)}
@@ -427,7 +427,7 @@ function EstimatesContent() {
                 {/* Mobile view card */}
                 <div
                   onClick={(e) => openPreview(e, est)}
-                  className="md:hidden flex flex-col p-4 gap-3 hover:bg-stone-50/30 dark:hover:bg-stone-950/10 transition cursor-pointer border-b border-stone-100 dark:border-stone-850 last:border-0"
+                  className="xl:hidden flex flex-col p-4 gap-3 hover:bg-stone-50/30 dark:hover:bg-stone-950/10 transition cursor-pointer border-b border-stone-100 dark:border-stone-850 last:border-0"
                 >
                   <div className="flex justify-between items-center">
                     <span className="font-outfit font-black text-stone-900 dark:text-white text-base">

@@ -139,7 +139,7 @@ export default function EstimatePublicView({
 
   return (
     <div className="min-h-screen bg-stone-100 text-stone-900 font-sans antialiased py-4 sm:py-8 px-2 sm:px-6 print:bg-white print:p-0">
-      <div className="max-w-4xl mx-auto space-y-4">
+      <div className="mx-auto max-w-6xl space-y-4 wrap-anywhere">
         {/* Top Floating Action Bar (Hidden on Print) */}
         <div className="bg-white rounded-2xl p-3 sm:p-4 shadow-md border border-stone-200/80 flex flex-wrap items-center justify-between gap-3 print:hidden">
           <div className="flex items-center gap-2.5">
@@ -160,7 +160,8 @@ export default function EstimatePublicView({
             {/* Dimensions Toggle */}
             <button
               onClick={() => setShowDimensions(!showDimensions)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border ${
+              aria-label={showDimensions ? "Hide dimensions" : t.dimensions}
+              className={`flex items-center gap-1.5 min-h-10 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border ${
                 showDimensions
                   ? "bg-primary text-white border-primary shadow-sm"
                   : "bg-stone-50 border-stone-200 text-stone-700 hover:border-primary"
@@ -185,7 +186,7 @@ export default function EstimatePublicView({
             <button
               onClick={handleDownloadPDF}
               disabled={isDownloading}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow-sm disabled:opacity-70"
+              className="flex items-center gap-1.5 min-h-10 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow-sm disabled:opacity-70"
             >
               {isDownloading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0" />
@@ -198,7 +199,7 @@ export default function EstimatePublicView({
             {/* Print Button */}
             <button
               onClick={handlePrint}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-primary hover:bg-primary-hover active:scale-95 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow-sm"
+              className="flex items-center gap-1.5 min-h-10 px-3 py-1.5 bg-primary hover:bg-primary-hover active:scale-95 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow-sm"
             >
               <Printer className="h-3.5 w-3.5 shrink-0" />
               <span>{t.printPDF}</span>
@@ -210,7 +211,7 @@ export default function EstimatePublicView({
         <div
           ref={printAreaRef}
           id="estimate-proposal-card"
-          className="bg-white rounded-2xl shadow-xl border border-stone-200/80 p-6 sm:p-10 space-y-8 print:shadow-none print:border-none print:p-0 print:rounded-none"
+          className="bg-white rounded-2xl shadow-xl border border-stone-200/80 p-3 sm:p-6 lg:p-9 space-y-6 print:shadow-none print:border-none print:p-0 print:rounded-none"
         >
           {/* Header */}
           <div className="flex flex-col sm:flex-row justify-between items-start gap-6 border-b-2 border-stone-200/80 pb-6">
@@ -292,23 +293,23 @@ export default function EstimatePublicView({
           </div>
 
           {/* Items Table */}
-          <div className="overflow-x-auto rounded-xl border border-stone-200">
-            <table className="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className="bg-stone-50 text-[10px] font-extrabold uppercase tracking-wider text-stone-600 border-b border-stone-200">
-                  <th className="py-3 px-3.5">#</th>
-                  <th className="py-3 px-3.5">{t.itemName}</th>
-                  <th className="py-3 px-3.5">{t.unit}</th>
-                  <th className="py-3 px-3.5 text-right">{t.quantity}</th>
-                  <th className="py-3 px-3.5 text-right">{t.rate}</th>
-                  <th className="py-3 px-3.5 text-right">{t.amount}</th>
+          <div className="responsive-table-frame rounded-xl border border-stone-200">
+            <table role="table" className="responsive-table w-full text-left border-collapse text-xs">
+              <thead role="rowgroup">
+                <tr role="row" className="bg-stone-50 text-[10px] font-extrabold uppercase tracking-wider text-stone-600 border-b border-stone-200">
+                  <th role="columnheader" scope="col" className="py-3 px-3.5">#</th>
+                  <th role="columnheader" scope="col" className="py-3 px-3.5">{t.itemName}</th>
+                  <th role="columnheader" scope="col" className="py-3 px-3.5">{t.unit}</th>
+                  <th role="columnheader" scope="col" className="py-3 px-3.5 text-right">{t.quantity}</th>
+                  <th role="columnheader" scope="col" className="py-3 px-3.5 text-right">{t.rate}</th>
+                  <th role="columnheader" scope="col" className="py-3 px-3.5 text-right">{t.amount}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-150">
+              <tbody role="rowgroup" className="divide-y divide-stone-150">
                 {estimate.items.map((item, index) => (
-                  <tr key={index} className="hover:bg-stone-50/50">
-                    <td className="py-3 px-3.5 text-stone-400">{index + 1}</td>
-                    <td className="py-3 px-3.5 font-semibold text-stone-900">
+                  <tr role="row" key={index} className="hover:bg-stone-50/50">
+                    <td role="cell" data-label="#" className="py-3 px-3.5 text-stone-400">{index + 1}</td>
+                    <td role="cell" data-label={t.itemName} className="py-3 px-3.5 font-semibold text-stone-900">
                       <div>{getBilingualItemName(item.itemName, lang)}</div>
                       {showDimensions &&
                         ((item.length !== undefined && item.length > 0) ||
@@ -322,16 +323,16 @@ export default function EstimatePublicView({
                           </div>
                         )}
                     </td>
-                    <td className="py-3 px-3.5 text-stone-500 font-medium">
+                    <td role="cell" data-label={t.unit} className="py-3 px-3.5 text-stone-500 font-medium">
                       {item.unit}
                     </td>
-                    <td className="py-3 px-3.5 text-right font-medium">
+                    <td role="cell" data-label={t.quantity} className="py-3 px-3.5 text-right font-medium">
                       {item.quantity}
                     </td>
-                    <td className="py-3 px-3.5 text-right font-medium">
+                    <td role="cell" data-label={t.rate} className="py-3 px-3.5 text-right font-medium">
                       ₹{item.rate.toLocaleString()}
                     </td>
-                    <td className="py-3 px-3.5 text-right font-bold text-stone-900">
+                    <td role="cell" data-label={t.amount} className="py-3 px-3.5 text-right font-bold text-stone-900">
                       ₹{item.amount.toLocaleString()}
                     </td>
                   </tr>
@@ -355,8 +356,8 @@ export default function EstimatePublicView({
               )}
             </div>
 
-            <div className="md:col-span-5 text-xs font-semibold text-stone-500 space-y-2 border-l border-stone-100 pl-6 md:pl-8">
-              <div className="flex justify-between">
+            <div className="md:col-span-5 text-xs font-semibold text-stone-500 space-y-2 md:border-l md:border-stone-100 md:pl-6">
+              <div className="flex flex-wrap justify-between gap-x-3">
                 <span>{t.subtotal}:</span>
                 <span className="font-bold text-stone-900">
                   ₹{estimate.subtotal.toLocaleString()}
@@ -400,7 +401,7 @@ export default function EstimatePublicView({
               </div>
 
               <div className="flex flex-col justify-end items-end h-full min-h-[100px] text-right text-[10px] text-stone-400 font-semibold pr-4">
-                <div className="border-t border-stone-300 w-44 pt-2 text-center mt-auto">
+                <div className="border-t border-stone-300 w-44 max-w-full pt-2 text-center mt-auto">
                   <p className="font-bold text-stone-800 text-xs uppercase tracking-wider">
                     {companyDetails.name}
                   </p>
@@ -431,7 +432,7 @@ export default function EstimatePublicView({
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href={`https://wa.me/${cleanStudioPhone}?text=${encodeURIComponent(
                 `Hello Panchal Interior, I received Estimate ${estimate.estimateNumber} and would like to discuss it.`

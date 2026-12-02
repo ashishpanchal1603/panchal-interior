@@ -21,7 +21,7 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
           src={activeImg}
           alt={productName}
           fill
-          sizes="(max-w-7xl) 50vw, 100vw"
+          sizes="(max-width: 1023px) 100vw, (max-width: 1280px) 58vw, 720px"
           className="object-cover"
           priority
         />

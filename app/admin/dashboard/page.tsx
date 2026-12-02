@@ -229,35 +229,35 @@ export default function DashboardPage() {
               <span className="text-xs font-semibold">No estimates generated yet.</span>
             </div>
           ) : (
-            <div className="divide-y divide-stone-100 dark:divide-stone-850 overflow-x-auto">
-              <table className="w-full text-left min-w-[500px] text-xs">
-                <thead>
-                  <tr className="text-[10px] font-bold text-stone-400 uppercase tracking-wider">
-                    <th className="pb-2.5">Est No</th>
-                    <th className="pb-2.5">Customer</th>
-                    <th className="pb-2.5">Date</th>
-                    <th className="pb-2.5">Type</th>
-                    <th className="pb-2.5 text-right">Grand Total</th>
-                    <th className="pb-2.5 text-right">Status</th>
+            <div className="divide-y divide-stone-100 dark:divide-stone-850 responsive-table-frame">
+              <table role="table" className="responsive-table w-full text-left text-xs">
+                <thead role="rowgroup">
+                  <tr role="row" className="text-[10px] font-bold text-stone-400 uppercase tracking-wider">
+                    <th role="columnheader" scope="col" className="pb-2.5">Est No</th>
+                    <th role="columnheader" scope="col" className="pb-2.5">Customer</th>
+                    <th role="columnheader" scope="col" className="pb-2.5">Date</th>
+                    <th role="columnheader" scope="col" className="pb-2.5">Type</th>
+                    <th role="columnheader" scope="col" className="pb-2.5 text-right">Grand Total</th>
+                    <th role="columnheader" scope="col" className="pb-2.5 text-right">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-100 dark:divide-stone-850">
+                <tbody role="rowgroup" className="divide-y divide-stone-100 dark:divide-stone-850">
                   {recentEstimates.map((est) => (
-                    <tr 
+                    <tr role="row"
                       key={est.id} 
                       onClick={() => router.push(`/admin/estimates?id=${est.id}`)}
                       className="hover:bg-stone-50/50 dark:hover:bg-stone-950/20 cursor-pointer transition"
                     >
-                      <td className="py-3.5 font-bold text-stone-900 dark:text-white">
+                      <td role="cell" data-label="Est No" className="py-3.5 font-bold text-stone-900 dark:text-white">
                         {est.estimateNumber}
                       </td>
-                      <td className="py-3.5 font-semibold text-stone-700 dark:text-stone-300">
+                      <td role="cell" data-label="Customer" className="py-3.5 font-semibold text-stone-700 dark:text-stone-300">
                         {est.customerName}
                       </td>
-                      <td className="py-3.5 text-stone-500 dark:text-stone-400">
+                      <td role="cell" data-label="Date" className="py-3.5 text-stone-500 dark:text-stone-400">
                         {est.date}
                       </td>
-                      <td className="py-3.5">
+                      <td role="cell" data-label="Type" className="py-3.5">
                         <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                           est.estimateType === "material" 
                             ? "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300" 
@@ -266,10 +266,10 @@ export default function DashboardPage() {
                           {est.estimateType === "material" ? "Material" : "Labour"}
                         </span>
                       </td>
-                      <td className="py-3.5 text-right font-black text-stone-900 dark:text-white">
+                      <td role="cell" data-label="Grand Total" className="py-3.5 text-right font-black text-stone-900 dark:text-white">
                         ₹{est.grandTotal.toLocaleString("en-IN")}
                       </td>
-                      <td className="py-3.5 text-right">
+                      <td role="cell" data-label="Status" className="py-3.5 text-right">
                         <span className={`inline-block px-2.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest ${
                           est.status === "saved"
                             ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"

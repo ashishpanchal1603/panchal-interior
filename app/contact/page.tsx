@@ -123,7 +123,7 @@ export default function ContactPage() {
       </section>
 
       {/* 2. Main Contact Grid */}
-      <section className="max-w-7xl mx-auto px-5 mt-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <section className="content-shell mt-8 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
         {/* Left Column (5 Cols): Details & FAQs */}
         <div className="lg:col-span-5 space-y-10">
           {/* Contact Cards Block */}

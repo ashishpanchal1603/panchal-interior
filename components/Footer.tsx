@@ -58,7 +58,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-stone-950 text-stone-300 pt-16 pb-8 border-t-4 border-primary">
-      <div className="max-w-7xl mx-auto px-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+      <div className="content-shell grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
 
         {/* Col 1: Brand & Intro */}
         <div className="space-y-5">

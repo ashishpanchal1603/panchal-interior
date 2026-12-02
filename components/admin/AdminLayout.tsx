@@ -248,9 +248,9 @@ export default function AdminLayout({ children, isDarkMode, toggleTheme }: Admin
       <div className="flex-grow flex flex-col min-w-0">
         
         {/* Top Header */}
-        <header className="sticky top-0 z-20 h-20 bg-white/80 dark:bg-stone-900/80 backdrop-blur-md border-b border-stone-200/50 dark:border-stone-800/40 px-5 sm:px-8 flex justify-between items-center transition-colors duration-300 select-none">
+        <header className="sticky top-0 z-20 h-20 bg-white/80 dark:bg-stone-900/80 backdrop-blur-md border-b border-stone-200/50 dark:border-stone-800/40 px-4 sm:px-6 xl:px-8 flex justify-between items-center gap-3 transition-colors duration-300 select-none">
           {/* Breadcrumb / Title area */}
-          <div className="flex items-center gap-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-4">
             {/* Mobile Hamburger toggle */}
             <button
               onClick={() => setIsMobileMenuOpen(true)}
@@ -302,7 +302,7 @@ export default function AdminLayout({ children, isDarkMode, toggleTheme }: Admin
         </header>
 
         {/* Content Workspace Area */}
-        <main className="flex-grow p-5 sm:p-8 overflow-y-auto">
+        <main className="min-w-0 flex-grow p-4 sm:p-6 xl:p-8">
           {children}
         </main>
       </div>

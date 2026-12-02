@@ -80,7 +80,7 @@ export default function ConfirmModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
-        className="relative bg-white dark:bg-stone-900 w-full max-w-md rounded-2xl shadow-2xl border border-stone-200/80 dark:border-stone-800/80 overflow-hidden p-6 z-50 flex flex-col gap-4"
+        className="relative bg-white dark:bg-stone-900 w-full max-w-md rounded-2xl shadow-2xl border border-stone-200/80 dark:border-stone-800/80 max-h-[calc(100dvh-2rem)] overflow-y-auto p-4 sm:p-6 z-50 flex flex-col gap-4"
       >
         {/* Close Button */}
         <button

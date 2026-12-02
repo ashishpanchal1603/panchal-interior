@@ -134,7 +134,7 @@ export default function ProductsCatalog({ products, categories }: ProductsCatalo
                     src={product.image}
                     alt={product.name}
                     fill
-                    sizes="(max-w-7xl) 33vw, 50vw"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, (max-width: 1280px) 33vw, 400px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>

@@ -63,7 +63,7 @@ export default function ProjectsCatalog({ projects }: ProjectsCatalogProps) {
                 src={project.image}
                 alt={project.title}
                 fill
-                sizes="(max-w-7xl) 50vw, 100vw"
+                sizes="(max-width: 767px) 100vw, (max-width: 1280px) 50vw, 620px"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
 

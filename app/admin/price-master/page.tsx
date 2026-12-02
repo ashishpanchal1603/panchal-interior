@@ -209,26 +209,26 @@ export default function PriceMasterPage() {
 
       {/* Pricing Data Grid Table */}
       <div className="bg-white dark:bg-stone-900 border border-stone-150/40 dark:border-stone-850 rounded-2xl shadow-sm overflow-hidden flex flex-col justify-between">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left min-w-[700px] text-xs border-collapse">
-            <thead>
-              <tr className="bg-stone-50/50 dark:bg-stone-950/20 px-6 py-3.5 text-[10px] font-extrabold uppercase tracking-wider text-stone-500 border-b border-stone-100 dark:border-stone-850">
-                <th className="py-3.5 px-6 w-12 text-stone-400">#</th>
-                <th className="py-3.5 px-6">Item/Work Preset Description</th>
-                <th className="py-3.5 px-4 w-32">Default Unit</th>
-                <th className="py-3.5 px-4 w-48 text-right">With Material Rate (₹)</th>
-                <th className="py-3.5 px-4 w-48 text-right">Labour Work Rate (₹)</th>
-                <th className="py-3.5 px-6 w-16 text-right"></th>
+        <div className="responsive-table-frame">
+          <table role="table" className="responsive-table w-full text-left text-xs border-collapse">
+            <thead role="rowgroup">
+              <tr role="row" className="bg-stone-50/50 dark:bg-stone-950/20 px-6 py-3.5 text-[10px] font-extrabold uppercase tracking-wider text-stone-500 border-b border-stone-100 dark:border-stone-850">
+                <th role="columnheader" scope="col" className="py-3.5 px-6 w-12 text-stone-400">#</th>
+                <th role="columnheader" scope="col" className="py-3.5 px-6">Item/Work Preset Description</th>
+                <th role="columnheader" scope="col" className="py-3.5 px-4 w-32">Default Unit</th>
+                <th role="columnheader" scope="col" className="py-3.5 px-4 w-48 text-right">With Material Rate (₹)</th>
+                <th role="columnheader" scope="col" className="py-3.5 px-4 w-48 text-right">Labour Work Rate (₹)</th>
+                <th role="columnheader" scope="col" className="py-3.5 px-6 w-16 text-right"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100 dark:divide-stone-850">
+            <tbody role="rowgroup" className="divide-y divide-stone-100 dark:divide-stone-850">
               {prices.map((preset, index) => (
-                <tr key={preset.id} className="hover:bg-stone-50/20 dark:hover:bg-stone-950/5 align-middle">
+                <tr role="row" key={preset.id} className="hover:bg-stone-50/20 dark:hover:bg-stone-950/5 align-middle">
                   {/* Index */}
-                  <td className="py-3 px-6 text-stone-400 font-semibold">{index + 1}</td>
+                  <td role="cell" data-label="#" className="py-3 px-6 text-stone-400 font-semibold">{index + 1}</td>
                   
                   {/* Name field */}
-                  <td className="py-3 px-6 pr-4">
+                  <td role="cell" data-label="Item / Work" className="py-3 px-6 pr-4">
                     <input
                       type="text"
                       required
@@ -240,7 +240,7 @@ export default function PriceMasterPage() {
                   </td>
 
                   {/* Unit field */}
-                  <td className="py-3 px-4">
+                  <td role="cell" data-label="Default Unit" className="py-3 px-4">
                     <input
                       type="text"
                       required
@@ -252,7 +252,7 @@ export default function PriceMasterPage() {
                   </td>
 
                   {/* Material Rate field */}
-                  <td className="py-3 px-4">
+                  <td role="cell" data-label="Material Rate (₹)" className="py-3 px-4">
                     <input
                       type="number"
                       required
@@ -264,7 +264,7 @@ export default function PriceMasterPage() {
                   </td>
 
                   {/* Labour Rate field */}
-                  <td className="py-3 px-4">
+                  <td role="cell" data-label="Labour Rate (₹)" className="py-3 px-4">
                     <input
                       type="number"
                       required
@@ -276,7 +276,7 @@ export default function PriceMasterPage() {
                   </td>
 
                   {/* Action delete preset */}
-                  <td className="py-3 px-6 text-right">
+                  <td role="cell" data-label="Actions" className="py-3 px-6 text-right">
                     <button
                       onClick={() => handleDeleteItem(index, preset.name)}
                       className="p-2 text-stone-400 hover:text-red-500 rounded-lg hover:bg-stone-50 dark:hover:bg-stone-850 cursor-pointer transition"

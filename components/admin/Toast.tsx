@@ -40,7 +40,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       {children}
       
       {/* Toast Overlay Portal Container */}
-      <div className="fixed bottom-5 right-5 z-[9999] flex flex-col gap-3 max-w-sm w-full pointer-events-none">
+      <div className="fixed bottom-5 right-4 z-[9999] flex flex-col gap-3 w-[min(24rem,calc(100%_-_2rem))] pointer-events-none">
         <AnimatePresence>
           {toasts.map((toast) => {
             const Icon = toast.type === "success" 
@@ -73,7 +73,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               >
                 <Icon className={`h-5 w-5 shrink-0 mt-0.5 ${iconColorClass}`} />
                 <div className="flex-grow">
-                  <p className="text-sm font-semibold leading-relaxed">
+                  <p className="min-w-0 wrap-anywhere text-sm font-semibold leading-relaxed">
                     {toast.message}
                   </p>
                 </div>

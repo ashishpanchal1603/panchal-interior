@@ -326,7 +326,7 @@ export default function AdminLeadsPage() {
 
   return (
     <div className="min-h-screen bg-stone-50 py-12 px-4 sm:px-6 lg:px-8 font-sans">
-      <div className="max-w-7xl mx-auto space-y-8">
+      <div className="mx-auto max-w-[104rem] space-y-8">
         
         {/* Header Block */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-stone-200/60 pb-6">
@@ -491,10 +491,10 @@ export default function AdminLeadsPage() {
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-stone-100 overflow-x-auto">
+            <div className="min-w-0 divide-y divide-stone-100">
               
               {/* Header labels */}
-              <div className="hidden md:grid grid-cols-12 gap-4 bg-stone-50/50 px-6 py-3 text-left text-[10px] font-extrabold uppercase tracking-wider text-stone-500 border-b border-stone-100">
+              <div className="hidden xl:grid grid-cols-12 gap-4 bg-stone-50/50 px-6 py-3 text-left text-[10px] font-extrabold uppercase tracking-wider text-stone-500 border-b border-stone-100">
                 <div className="col-span-3">Customer Contact Info</div>
                 <div className="col-span-2">Inquiry Type</div>
                 <div className="col-span-3">Specifications</div>
@@ -506,11 +506,11 @@ export default function AdminLeadsPage() {
               {filteredLeads.map((lead) => (
                 <div
                   key={lead.id}
-                  className="grid grid-cols-1 md:grid-cols-12 gap-4 px-6 py-5 hover:bg-stone-50/40 transition items-center"
+                  className="grid grid-cols-1 xl:grid-cols-12 gap-4 px-4 sm:px-6 py-5 wrap-anywhere hover:bg-stone-50/40 transition items-center"
                 >
                   {/* Col 1: Customer Contact info */}
-                  <div className="col-span-1 md:col-span-3 space-y-1">
-                    <div className="flex items-center gap-2">
+                  <div className="min-w-0 col-span-1 xl:col-span-3 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="font-outfit font-bold text-stone-900 text-sm sm:text-base leading-tight">
                         {lead.leadName}
                       </span>
@@ -536,7 +536,7 @@ export default function AdminLeadsPage() {
                       {lead.leadEmail && (
                         <p className="flex items-center gap-1.5">
                           <Mail className="h-3.5 w-3.5 text-stone-400" />
-                          <a href={`mailto:${lead.leadEmail}`} className="hover:text-primary hover:underline text-[11px] truncate block max-w-[180px]">
+                          <a href={`mailto:${lead.leadEmail}`} className="hover:text-primary hover:underline text-[11px] min-w-0 wrap-anywhere block">
                             {lead.leadEmail}
                           </a>
                         </p>
@@ -549,7 +549,7 @@ export default function AdminLeadsPage() {
                   </div>
 
                   {/* Col 2: Inquiry Type Badge */}
-                  <div className="col-span-1 md:col-span-2">
+                  <div className="min-w-0 col-span-1 xl:col-span-2">
                     <span className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md border ${
                       lead.calcType === "full"
                         ? "bg-blue-50 text-blue-700 border-blue-100"
@@ -567,12 +567,12 @@ export default function AdminLeadsPage() {
                   </div>
 
                   {/* Col 3: Specifications specs */}
-                  <div className="col-span-1 md:col-span-3 bg-stone-50/50 border border-stone-100 rounded-xl p-3">
+                  <div className="min-w-0 col-span-1 xl:col-span-3 bg-stone-50/50 border border-stone-100 rounded-xl p-3">
                     {renderSpecs(lead)}
                   </div>
 
                   {/* Col 4: Messages */}
-                  <div className="col-span-1 md:col-span-2">
+                  <div className="min-w-0 col-span-1 xl:col-span-2">
                     {lead.leadMessage ? (
                       <div className="flex gap-1.5 items-start text-xs text-stone-500 leading-relaxed bg-stone-50/20 rounded p-2">
                         <MessageSquare className="h-4 w-4 text-stone-400 shrink-0 mt-0.5" />
@@ -586,7 +586,7 @@ export default function AdminLeadsPage() {
                   </div>
 
                   {/* Col 5: Actions */}
-                  <div className="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-3 items-center">
+                  <div className="min-w-0 col-span-1 xl:col-span-2 flex flex-wrap justify-start xl:justify-end gap-2 items-center">
                     <button
                       onClick={() => toggleStatus(lead.id, lead.status)}
                       className={`text-xs font-bold py-1.5 px-3 rounded-lg border transition cursor-pointer select-none ${

@@ -1,7 +1,7 @@
 "use client";
 
 import { businessWhatsApp } from "@/lib/business";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useQuoteModal } from "./QuoteModalContext";
 import { X, CheckCircle2, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -57,6 +57,7 @@ const timelineOptions = [
 export default function QuoteModal() {
   const { isOpen, closeQuoteModal, prefilledItem } = useQuoteModal();
   const { showToast } = useToast();
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -75,13 +76,20 @@ export default function QuoteModal() {
   // Sync prefilled interest when modal opens
   useEffect(() => {
     const targetInterest = interestOptions.find((option) => option.label === prefilledItem)?.value ?? prefilledItem;
-    if (interest !== targetInterest) {
+    if (isOpen) {
       const timer = setTimeout(() => {
         setInterest(targetInterest);
       }, 0);
       return () => clearTimeout(timer);
     }
-  }, [prefilledItem, isOpen, interest]);
+  }, [prefilledItem, isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.activeElement;
+    dialogRef.current?.focus();
+    return () => { if (previous instanceof HTMLElement) previous.focus(); };
+  }, [isOpen]);
 
   // Prevent scroll when modal is open
   useEffect(() => {
@@ -194,27 +202,47 @@ export default function QuoteModal() {
 
           {/* Modal Container */}
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="quote-dialog-title"
+            tabIndex={-1}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") closeQuoteModal();
+              if (event.key !== "Tab") return;
+              const controls = [...event.currentTarget.querySelectorAll<HTMLElement>("button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled)")].filter((control) => control.getClientRects().length);
+              const first = controls[0];
+              const last = controls.at(-1);
+              if (event.shiftKey && (document.activeElement === first || document.activeElement === event.currentTarget)) {
+                event.preventDefault();
+                last?.focus();
+              } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first?.focus();
+              }
+            }}
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
             transition={{ type: "spring", duration: 0.4 }}
-            className="relative w-full h-full sm:h-auto max-h-screen sm:max-h-[90vh] sm:max-w-lg sm:rounded-2xl bg-white shadow-2xl z-10 border border-stone-100 flex flex-col sm:my-0 overflow-hidden"
+            className="relative w-full min-w-0 h-full sm:h-auto max-h-dvh sm:max-h-[90dvh] sm:max-w-2xl xl:max-w-3xl sm:rounded-2xl bg-white shadow-2xl z-10 border border-stone-100 flex flex-col sm:my-0 overflow-hidden"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-stone-100 bg-stone-50 px-6 py-4 rounded-t-2xl">
-              <h3 className=" text-xl font-bold text-stone-900">
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-stone-100 bg-stone-50 px-4 py-3 sm:px-6 rounded-t-2xl">
+              <h3 id="quote-dialog-title" className="text-xl font-bold text-stone-900">
                 Request a Free Quote
               </h3>
               <button
                 onClick={closeQuoteModal}
-                className="rounded-full p-1.5 text-stone-400 hover:bg-stone-200 hover:text-stone-700 transition"
+                aria-label="Close quote request"
+                className="rounded-full p-2.5 text-stone-400 hover:bg-stone-200 hover:text-stone-700 transition"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {/* Form Content */}
-            <div className="p-6 flex-grow overflow-y-auto">
+            <div className="min-h-0 flex-grow overflow-y-auto p-4 sm:p-6">
               {success ? (
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
@@ -239,7 +267,7 @@ export default function QuoteModal() {
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">
                         Full Name *
@@ -278,7 +306,7 @@ export default function QuoteModal() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">
                         Location / Area in Ahmedabad *
@@ -306,7 +334,7 @@ export default function QuoteModal() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">
                         Requirement
@@ -348,7 +376,7 @@ export default function QuoteModal() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">
                         Budget Range

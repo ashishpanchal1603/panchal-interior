@@ -173,10 +173,10 @@ export default function InteriorEstimator() {
 
   return (
     <section id="cost-estimator" className="py-12 md:py-24 bg-white border-b border-stone-100 scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-5">
+      <div className="workspace-shell">
 
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
           <span className="text-primary font-bold text-xs uppercase tracking-widest bg-primary-light px-3 py-1 rounded-full border border-primary/20">
             Design Budget Planner
           </span>
@@ -189,11 +189,11 @@ export default function InteriorEstimator() {
         </div>
 
         {/* Wizard Card Container */}
-        <div id="estimator-wizard" className="mx-auto bg-white rounded-3xl border border-stone-100 shadow-xl overflow-hidden min-h-[520px] md:min-h-[620px] flex flex-col scroll-mt-20">
+        <div id="estimator-wizard" className="mx-auto bg-white rounded-3xl border border-stone-100 shadow-xl overflow-hidden lg:min-h-[36rem] flex flex-col scroll-mt-20">
 
           {/* Progress Bar (Visible inside active wizard flows) */}
           {calcType && !isSubmitted && (
-            <div className="bg-stone-50 border-b border-stone-100 px-8 py-4 flex flex-wrap items-center justify-between gap-4 select-none">
+            <div className="bg-stone-50 border-b border-stone-100 px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 select-none">
               <button
                 type="button"
                 onClick={prevStep}
@@ -219,7 +219,7 @@ export default function InteriorEstimator() {
                     </div>
                     {s < 4 && (
                       <div
-                        className={`w-6 sm:w-12 h-0.5 transition-colors duration-300 ${step > s ? "bg-primary/50" : "bg-stone-100"
+                        className={`w-3 sm:w-10 h-0.5 transition-colors duration-300 ${step > s ? "bg-primary/50" : "bg-stone-100"
                           }`}
                       />
                     )}
@@ -244,7 +244,7 @@ export default function InteriorEstimator() {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -15 }}
-                  className="space-y-10 p-6 sm:p-10"
+                  className="space-y-8 p-4 sm:p-8 lg:p-10"
                 >
                   <div className="text-center">
                     <h3 className="font-outfit text-2xl sm:text-3xl font-bold text-stone-900">
@@ -255,14 +255,14 @@ export default function InteriorEstimator() {
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
                     {/* Option 1: Full Home */}
                     <button
                       type="button"
                       onClick={() => { setCalcType("full"); setStep(1); }}
                       onMouseEnter={() => setHoveredItem("full")}
                       onMouseLeave={() => setHoveredItem(null)}
-                      className="group p-7 sm:p-8 text-left border border-stone-200/80 hover:border-primary rounded-2xl bg-white hover:bg-stone-50/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer min-h-[260px] sm:min-h-[280px]"
+                      className="group p-7 sm:p-8 text-left border border-stone-200/80 hover:border-primary rounded-2xl bg-white hover:bg-stone-50/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer min-h-56 gap-4 lg:min-h-64"
                     >
                       <div className="h-14 w-14 rounded-xl bg-primary-light flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition duration-300">
                         <Home className="h-7 w-7" />
@@ -286,7 +286,7 @@ export default function InteriorEstimator() {
                       onClick={() => { setCalcType("kitchen"); setStep(1); }}
                       onMouseEnter={() => setHoveredItem("kitchen")}
                       onMouseLeave={() => setHoveredItem(null)}
-                      className="group p-7 sm:p-8 text-left border border-stone-200/80 hover:border-primary rounded-2xl bg-white hover:bg-stone-50/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer min-h-[260px] sm:min-h-[280px]"
+                      className="group p-7 sm:p-8 text-left border border-stone-200/80 hover:border-primary rounded-2xl bg-white hover:bg-stone-50/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer min-h-56 gap-4 lg:min-h-64"
                     >
                       <div className="h-14 w-14 rounded-xl bg-primary-light flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition duration-300">
                         <CookingPot className="h-7 w-7" />
@@ -310,7 +310,7 @@ export default function InteriorEstimator() {
                       onClick={() => { setCalcType("wardrobe"); setStep(1); }}
                       onMouseEnter={() => setHoveredItem("wardrobe")}
                       onMouseLeave={() => setHoveredItem(null)}
-                      className="group p-7 sm:p-8 text-left border border-stone-200/80 hover:border-primary rounded-2xl bg-white hover:bg-stone-50/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer min-h-[260px] sm:min-h-[280px]"
+                      className="group p-7 sm:p-8 text-left border border-stone-200/80 hover:border-primary rounded-2xl bg-white hover:bg-stone-50/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer min-h-56 gap-4 lg:min-h-64"
                     >
                       <div className="h-14 w-14 rounded-xl bg-primary-light flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition duration-300">
                         <DoorClosed className="h-7 w-7" />
@@ -333,9 +333,9 @@ export default function InteriorEstimator() {
 
               {/* FLOW 1-3 active wizard steps (showing Split Layout with PreviewPanel) */}
               {calcType && !isSubmitted && step < 4 && (
-                <div key={`${calcType}-flow-split`} className="grid grid-cols-1 md:grid-cols-10 h-full flex-grow items-stretch">
+                <div key={`${calcType}-flow-split`} className="grid grid-cols-1 xl:grid-cols-[minmax(15rem,28%)_minmax(0,1fr)] flex-grow items-stretch">
                   {/* Left Column: Visual dynamic preview panel */}
-                  <div className="col-span-1 md:col-span-4 h-full">
+                  <div className="min-w-0">
                     <PreviewPanel
                       calcType={calcType}
                       step={step}
@@ -347,7 +347,7 @@ export default function InteriorEstimator() {
                   </div>
 
                   {/* Right Column: interactive step content */}
-                  <div className="col-span-1 md:col-span-6 p-6 sm:p-8 flex flex-col justify-center bg-white">
+                  <div className="estimator-controls min-w-0 p-4 sm:p-8 xl:p-9 flex flex-col justify-center bg-white">
                     {calcType === "full" && (
                       <FullHomeFlow
                         step={step}
@@ -381,7 +381,7 @@ export default function InteriorEstimator() {
 
               {/* STEP 4: LEAD CONTACT & DETAILED QUOTE PANEL */}
               {calcType && step === 4 && !isSubmitted && (
-                <div key="lead-form-wrapper" className="p-6 sm:p-10 flex flex-col items-center">
+                <div key="lead-form-wrapper" className="p-4 sm:p-8 lg:p-10 flex flex-col items-center">
                   <LeadForm
                     calcType={calcType}
                     fullState={fullState}
@@ -407,7 +407,7 @@ export default function InteriorEstimator() {
 
               {/* SUCCESS STATE */}
               {isSubmitted && (
-                <div key="success-state-wrapper" className="p-6 sm:p-10 flex flex-col justify-center">
+                <div key="success-state-wrapper" className="p-4 sm:p-8 lg:p-10 flex flex-col justify-center">
                   <SuccessState
                     leadName={leadName}
                     leadPhone={leadPhone}
@@ -426,12 +426,12 @@ export default function InteriorEstimator() {
 
           {/* Reset footer bar */}
           {calcType && !isSubmitted && (
-            <div className="bg-stone-50 border-t border-stone-100 px-8 py-4 flex items-center justify-between text-xs text-stone-500 font-medium select-none">
+            <div className="bg-stone-50 border-t border-stone-100 px-4 sm:px-8 py-3 flex flex-wrap gap-x-4 gap-y-1 items-center justify-between text-xs text-stone-500 font-medium select-none">
               <span>Submit your specifications for an estimate based on dimensions, materials, and the scope of work.</span>
               <button
                 type="button"
                 onClick={resetEstimator}
-                className="text-primary hover:underline font-bold bg-transparent border-0 cursor-pointer py-1.5 px-3 rounded-lg hover:bg-stone-200/40 transition"
+                className="text-primary hover:underline font-bold bg-transparent border-0 cursor-pointer min-h-10 py-1.5 px-3 rounded-lg hover:bg-stone-200/40 transition"
               >
                 Reset & Choose Layout
               </button>

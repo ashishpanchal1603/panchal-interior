@@ -142,7 +142,7 @@ export default function HomePage() {
 
       {/* 1. Services Section */}
       <section className="py-12 md:py-24 bg-stone-50">
-        <div className="max-w-7xl mx-auto px-5 text-center">
+        <div className="content-shell text-center">
           <AnimateOnScroll variant="fadeInUp">
             <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900 leading-tight">
               Our Services
@@ -209,7 +209,7 @@ export default function HomePage() {
 
       {/* 2. Popular Furniture Categories */}
       <section className="py-12 md:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-5 text-center">
+        <div className="content-shell text-center">
           <AnimateOnScroll variant="fadeInUp">
             <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900 leading-tight">
               Popular Furniture Categories
@@ -283,7 +283,7 @@ export default function HomePage() {
 
       {/* 3. Why Choose Us Section */}
       <section className="py-12 md:py-24 bg-stone-50 border-y border-stone-200/50">
-        <div className="max-w-7xl mx-auto px-5">
+        <div className="content-shell">
           <div className="text-center">
             <AnimateOnScroll variant="fadeInUp">
               <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900">
@@ -322,7 +322,7 @@ export default function HomePage() {
 
       {/* Recent Projects Section */}
       <section className="py-12 md:py-24 bg-stone-50 border-t border-stone-200/50">
-        <div className="max-w-7xl mx-auto px-5 text-center">
+        <div className="content-shell text-center">
           <AnimateOnScroll variant="fadeInUp">
             <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary-light px-3 py-1 rounded-full border border-primary/20">
               Our Portfolio
@@ -405,7 +405,7 @@ export default function HomePage() {
 
       {/* 4. Testimonials Section */}
       <section className="py-12 md:py-24 bg-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-5">
+        <div className="content-shell">
           <div className="text-center">
             <AnimateOnScroll variant="fadeInUp">
               <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900">

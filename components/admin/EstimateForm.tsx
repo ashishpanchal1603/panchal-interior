@@ -348,10 +348,10 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] xl:gap-7 items-start">
         
         {/* LEFT COLUMN: Editor workspace */}
-        <div className="lg:col-span-8 space-y-6">
+        <div className="estimate-item-workspace min-w-0 space-y-6">
           
           {/* Card 1: Customer details */}
           <div className="bg-white dark:bg-stone-900 rounded-2xl p-4 sm:p-6 border border-stone-100 dark:border-stone-800/80 shadow-sm space-y-4 sm:space-y-5">
@@ -379,7 +379,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                   <select
                     value={selectedCustomerId}
                     onChange={(e) => handleCustomerChange(e.target.value)}
-                    className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100"
+                    className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100"
                   >
                     <option value="">-- Choose registered customer profile --</option>
                     {customersList.map((c) => (
@@ -401,7 +401,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                   required
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100"
+                  className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100"
                   placeholder="e.g. Ashish Panchal"
                 />
               </div>
@@ -416,7 +416,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                   required
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
-                  className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100"
+                  className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100"
                   placeholder="10-digit number"
                 />
               </div>
@@ -430,7 +430,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                   value={siteAddress}
                   onChange={(e) => setSiteAddress(e.target.value)}
                   rows={2}
-                  className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100"
+                  className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100"
                   placeholder="Ahmedabad project installation address..."
                 />
               </div>
@@ -454,8 +454,8 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
             </div>
 
             {/* Desktop Table View (Hidden on mobile) */}
-            <div className="hidden md:block overflow-x-auto">
-              <table className="w-full text-left min-w-[700px] border-collapse text-xs">
+            <div className="estimate-item-table">
+              <table className="w-full table-fixed text-left border-collapse text-xs">
                 <thead>
                   <tr className="text-[10px] font-bold uppercase tracking-wider text-stone-400 dark:text-stone-500 border-b border-stone-100 dark:border-stone-800">
                     <th className="py-2.5 pb-3">Item Description</th>
@@ -481,7 +481,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                             value={item.itemName}
                             onChange={(e) => handleItemChange(index, "itemName", e.target.value)}
                             placeholder="Select or enter item"
-                            className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-semibold"
+                            className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-semibold"
                           />
                           <datalist id="items-autocomplete">
                             {priceCatalog.map((p) => {
@@ -500,7 +500,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                           placeholder="L"
                           value={item.length === undefined ? "" : item.length}
                           onChange={(e) => handleItemChange(index, "length", e.target.value)}
-                          className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-2 py-2 text-right bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium"
+                          className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-2 py-2 text-right bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium"
                         />
                       </td>
 
@@ -512,7 +512,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                           placeholder="W"
                           value={item.width === undefined ? "" : item.width}
                           onChange={(e) => handleItemChange(index, "width", e.target.value)}
-                          className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-2 py-2 text-right bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium"
+                          className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-2 py-2 text-right bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium"
                         />
                       </td>
 
@@ -524,7 +524,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                           placeholder="Mult"
                           value={item.multiplier === undefined ? "" : item.multiplier}
                           onChange={(e) => handleItemChange(index, "multiplier", e.target.value)}
-                          className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-2 py-2 text-right bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium"
+                          className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-2 py-2 text-right bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium"
                         />
                       </td>
 
@@ -537,7 +537,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                           onChange={(e) => handleItemChange(index, "quantity", e.target.value)}
                           placeholder="Qty"
                           readOnly={item.length !== undefined && item.width !== undefined && item.length > 0 && item.width > 0}
-                          className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 text-right bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium read-only:opacity-75"
+                          className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 text-right bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium read-only:opacity-75"
                         />
                       </td>
 
@@ -548,7 +548,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                           value={item.unit}
                           onChange={(e) => handleItemChange(index, "unit", e.target.value)}
                           placeholder="e.g. sq.ft"
-                          className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100"
+                          className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100"
                         />
                       </td>
 
@@ -558,7 +558,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                           type="number"
                           value={item.rate}
                           onChange={(e) => handleItemChange(index, "rate", e.target.value)}
-                          className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 text-right bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-semibold"
+                          className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 text-right bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-semibold"
                         />
                       </td>
 
@@ -585,7 +585,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
             </div>
 
             {/* Mobile Cards View (Shown only on mobile) */}
-            <div className="md:hidden space-y-4">
+            <div className="estimate-item-cards space-y-4">
               {items.map((item, index) => (
                 <div
                   key={index}
@@ -617,12 +617,12 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                       value={item.itemName}
                       onChange={(e) => handleItemChange(index, "itemName", e.target.value)}
                       placeholder="Select or enter item"
-                      className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 text-xs bg-white dark:bg-stone-900 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-semibold"
+                      className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 text-xs bg-white dark:bg-stone-900 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-semibold"
                     />
                   </div>
 
                   {/* L, W, Mult */}
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-2">
                     <div>
                       <label className="block text-[9px] font-bold uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-1">
                         Length
@@ -633,7 +633,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                         placeholder="L"
                         value={item.length === undefined ? "" : item.length}
                         onChange={(e) => handleItemChange(index, "length", e.target.value)}
-                        className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-2 py-2 text-xs text-right bg-white dark:bg-stone-900 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium"
+                        className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-2 py-2 text-xs text-right bg-white dark:bg-stone-900 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium"
                       />
                     </div>
                     <div>
@@ -646,7 +646,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                         placeholder="W"
                         value={item.width === undefined ? "" : item.width}
                         onChange={(e) => handleItemChange(index, "width", e.target.value)}
-                        className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-2 py-2 text-xs text-right bg-white dark:bg-stone-900 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium"
+                        className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-2 py-2 text-xs text-right bg-white dark:bg-stone-900 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium"
                       />
                     </div>
                     <div>
@@ -659,7 +659,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                         placeholder="Mult"
                         value={item.multiplier === undefined ? "" : item.multiplier}
                         onChange={(e) => handleItemChange(index, "multiplier", e.target.value)}
-                        className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-2 py-2 text-xs text-right bg-white dark:bg-stone-900 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium"
+                        className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-2 py-2 text-xs text-right bg-white dark:bg-stone-900 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium"
                       />
                     </div>
                   </div>
@@ -677,7 +677,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                         onChange={(e) => handleItemChange(index, "quantity", e.target.value)}
                         placeholder="Qty"
                         readOnly={item.length !== undefined && item.width !== undefined && item.length > 0 && item.width > 0}
-                        className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 text-xs text-right bg-white dark:bg-stone-900 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium read-only:opacity-75"
+                        className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 text-xs text-right bg-white dark:bg-stone-900 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium read-only:opacity-75"
                       />
                     </div>
                     <div>
@@ -689,7 +689,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                         value={item.unit}
                         onChange={(e) => handleItemChange(index, "unit", e.target.value)}
                         placeholder="e.g. sq.ft"
-                        className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 text-xs bg-white dark:bg-stone-900 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium"
+                        className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 text-xs bg-white dark:bg-stone-900 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-medium"
                       />
                     </div>
                   </div>
@@ -704,7 +704,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                         type="number"
                         value={item.rate}
                         onChange={(e) => handleItemChange(index, "rate", e.target.value)}
-                        className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 text-xs text-right bg-white dark:bg-stone-900 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-semibold"
+                        className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-2 text-xs text-right bg-white dark:bg-stone-900 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-semibold"
                       />
                     </div>
                     <div className="flex flex-col justify-end text-right">
@@ -737,7 +737,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   rows={2}
-                  className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100"
+                  className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2.5 text-sm bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100"
                   placeholder="Add details regarding materials, warranty limits, or custom designs..."
                 />
               </div>
@@ -761,7 +761,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
         </div>
 
         {/* RIGHT COLUMN: Summary and Save Controls */}
-        <div className="lg:col-span-4 space-y-6">
+        <div className="min-w-0 space-y-6">
           
           {/* Card 1: Summary calculation details */}
           <div className="bg-white dark:bg-stone-900 rounded-2xl p-4 sm:p-6 border border-stone-100 dark:border-stone-800/80 shadow-md space-y-4 sm:space-y-5">
@@ -842,7 +842,7 @@ export default function EstimateForm({ initialData }: EstimateFormProps) {
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="block w-full border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2 bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-semibold"
+                  className="block w-full min-w-0 border border-stone-200 dark:border-stone-800 rounded-xl px-4 py-2 bg-stone-50/50 dark:bg-stone-950 focus:outline-none focus:border-primary text-stone-800 dark:text-stone-100 font-semibold"
                 />
               </div>
 
