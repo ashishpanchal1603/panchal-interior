@@ -35,25 +35,6 @@ export default function Navbar() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-100"
     >
-      {/* ── Top Info Bar (md+) ── */}
-      <div className="hidden md:block bg-stone-900 text-stone-300 text-[11px]">
-        <div className="max-w-screen-xl mx-auto px-5 lg:px-8 py-2 flex items-center justify-between gap-4 flex-wrap">
-          <p className="whitespace-nowrap">
-            📍 Factory Address: Near Gota Bridge, Ahmedabad, Gujarat
-          </p>
-          <div className="flex items-center gap-3 shrink-0">
-            <span className="whitespace-nowrap">Mon – Sat: 9:00 AM – 8:00 PM</span>
-            <span className="text-stone-600">|</span>
-            <a
-              href="mailto:info@panchalinterior.com"
-              className="hover:text-white transition whitespace-nowrap"
-            >
-              info@panchalinterior.com
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* ── Main Nav Row ── */}
       <div className="max-w-screen-xl mx-auto px-5 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-4">
