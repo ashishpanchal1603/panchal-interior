@@ -1,0 +1,19 @@
+# Lead generation audit
+Public CTA placements include hero, header, service/project pages, local pages, footer and mobile bar. Shared lib/business.ts generates encoded wa.me text and tel links. Current active shared recipient is +91 99251 11438. Tracked occurrences found in lib/business.ts, active estimator example placeholder in components/estimator/LeadForm.tsx:154, older-number placeholder in app/admin/customers/page.tsx:506, and value occurrences in data/customers.json, data/estimates.json and data/settings.json. Record contents are omitted. Older cached contact used +91 96649 56491. Both candidate roles need owner confirmation.
+
+| Flow | Input and destination |
+|---|---|
+| Site visit | /contact#contact-form, ContactForm mounts SiteVisitForm. Requires name, mobile, locality, furniture requirement and preferred date, optional budget/time/notes. lib/siteVisit.ts normalizes mobile and India date, formats encoded text. Opens WhatsApp; customer manually sends. |
+| Quote modal | QuoteModalContext and action buttons collect name, phone, locality and optional project details including property, scope, email, budget, timeline and notes. QuoteModal encodes populated values, then uses delayed window.open. No backend delivery. Customer manually sends. |
+| General enquiry | ContactForm posts name/phone and optional fields to /api/inquire, reads server success. Server attempts local JSON, optional SMTP and Telegram. |
+| Estimator | InteriorEstimator posts lead and full home/kitchen/wardrobe details to same API, then shows estimate on success. Preserve calculators. |
+| Links | tel invokes handset dialing UI; WhatsApp links open chat. No connection or message delivery confirmed. No public attachment upload identified. Budget selections are optional and no budget-based rejection was found. |
+
+| ID | Severity/category | Actual, expected and impact | Correction/dependencies | Status |
+|---|---|---|---|---|
+| LEAD-01 | P0 delivery | /api/inquire, app/api/inquire/route.ts:48 onward and lib/admin.ts:80–108. Write/notification failures are caught and success is still returned; Vercel writes use temporary storage. Contact and estimator can acknowledge a lost lead. | Confirm durable write or verified delivery before receipt UI. Owner destination and persistence, Phase 6. | Confirmed through source inspection |
+| LEAD-02 | P1 WhatsApp | SiteVisitForm.tsx:52–54 and QuoteModal.tsx:172–186. Events/UI precede confirmed message transmission; quote opens after a timer, risking popup blocking. Quote text refers to unconfirmed panchalinterior.com. | Immediate user-initiated handoff, actionable fallback and explicit manual Send instruction. Confirm recipient/domain. Phase 6. | Confirmed through source inspection; browser behavior unverified |
+| LEAD-03 | P2 enquiry qualification | SiteVisitForm and lib/siteVisit.ts. Fields foreground furniture, current budget labels are inconsistent across forms, and date is required. | Capture name, phone, locality and project scope; offer property/segment, short description, optional budget with “Not sure / Need consultation”, timing and contact preferences. Optional file upload requires approved storage. Phase 6, owner terms and destination. | Confirmed through source inspection |
+| LEAD-04 | P1 analytics | components/GoogleAnalytics.tsx, lib/gtag.ts, SiteVisitForm.tsx:52–75. Site visit click, start, request submit, WhatsApp and phone events exist. Quote submit event is also pre-delivery. Outbound measurement configuration is unknown. | Reuse events, distinguish handoff from delivered enquiry, deduplicate clicks and ensure outbound measurement cannot send prefilled customer data in link URLs. GA access, Phase 6–7. | Confirmed through source inspection; production reporting unverified |
+
+No test lead, call or WhatsApp message was sent.
