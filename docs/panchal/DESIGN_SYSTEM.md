@@ -1,0 +1,4 @@
+# Design system
+Approved direction Warm Architectural Premium. Proposed composition: typography leads, warm solid surfaces, one action hierarchy and material detail as accent. [Colour tokens](COLOR_TOKENS.md), [type](TYPOGRAPHY_SYSTEM.md), [grid](LAYOUT_SPACING_SYSTEM.md), [component inventory](COMPONENT_INVENTORY.md) and [responsive matrix](RESPONSIVE_DESIGN_SPECIFICATION.md) are normative planning references. [Component specimen](design/components.html) illustrates states and script samples with local fonts.
+
+A section uses a bounded text measure and deliberate media crop. Keep clickable element anatomy predictable across services, cases and conversion surfaces. Buttons use action verbs and same text order across locale; controls and quotes use legible labels and stable sizes. System dark mode is not proposed; dark sections retain an independent tested pairing. Public style changes must stay out of staff UI unless explicitly approved.
