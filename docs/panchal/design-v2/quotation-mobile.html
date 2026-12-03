@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quotation workspace · Panchal Interior</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer>
+</script>
+</head>
+<body>
+<div class="mobile-mode">
+<div class="prototype">
+<div class="workspace">
+<a href="index.html">← Design comparison</a>
+<span>Quotation workspace · Phase 3.1</span>
+</div>
+</div>
+<header class="site-header">
+<div class="workspace header-grid">
+<a class="wordmark" href="index.html">Panchal Interior<small>Design Review</small>
+</a>
+<nav class="nav" aria-label="Tool previews">
+<a href="estimator.html">Estimator</a>
+<a href="quotation.html">Quotation</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="workspace hero-head flow">
+<p class="kicker">Mobile composition</p>
+<h1 class="title">Project quotation</h1>
+<p class="subtle copy">A wider workspace for project details, line items and the quotation summary.</p>
+<a href="quotation.html">Open desktop workspace ↗</a>
+</div>
+<div class="workspace tool-grid quotebox" id="quotation">
+<div class="flow">
+<section class="panel ">
+<h2>Project details</h2>
+<div class="fields">
+<label>Project reference<input value="Sample residence" maxlength="60">
+</label>
+<label>Project type<select>
+<option>Residential interiors</option>
+<option>Commercial interiors</option>
+<option>Renovation</option>
+</select>
+</label>
+</div>
+</section>
+<section class="panel">
+<div class="panel-head">
+<h2>Line items</h2>
+<button class="button outline" type="button" id="quote-add">+ Add line</button>
+</div>
+<p class="subtle" style="margin:.65rem 0 1.1rem">Edit the sample lines to review the workspace. Amounts are fictitious.</p>
+<table class="table" aria-label="Sample quotation lines">
+<thead>
+<tr>
+<th scope="col">Description</th>
+<th scope="col">Qty</th>
+<th scope="col">Unit</th>
+<th scope="col">Rate</th>
+<th scope="col">Amount</th>
+<th scope="col">
+<span aria-hidden="true">×</span>
+<span class="sr-only">Remove</span>
+</th>
+</tr>
+</thead>
+<tbody id="quote-rows">
+<tr>
+<td class="field item-name">
+<label>Item</label>
+<input aria-label="Item name" value="Custom cabinetry" maxlength="60">
+</td>
+<td class="field">
+<label>Qty</label>
+<input aria-label="Quantity" type="number" value="18" min="0" max="99999">
+</td>
+<td class="field">
+<label>Unit</label>
+<select aria-label="Unit">
+<option selected>sq ft</option>
+<option>item</option>
+<option>lot</option>
+</select>
+</td>
+<td class="field">
+<label>Rate</label>
+<input aria-label="Sample rate" type="number" value="1200" min="0" max="9999999">
+</td>
+<td>
+<span class="label">Total</span>
+<br>
+<output>—</output>
+</td>
+<td>
+<button type="button" class="icon" data-remove-line aria-label="Remove line">×</button>
+</td>
+</tr>
+<tr>
+<td class="field item-name">
+<label>Item</label>
+<input aria-label="Item name" value="Painting & finishing" maxlength="60">
+</td>
+<td class="field">
+<label>Qty</label>
+<input aria-label="Quantity" type="number" value="1" min="0" max="99999">
+</td>
+<td class="field">
+<label>Unit</label>
+<select aria-label="Unit">
+<option>sq ft</option>
+<option>item</option>
+<option selected>lot</option>
+</select>
+</td>
+<td class="field">
+<label>Rate</label>
+<input aria-label="Sample rate" type="number" value="8500" min="0" max="9999999">
+</td>
+<td>
+<span class="label">Total</span>
+<br>
+<output>—</output>
+</td>
+<td>
+<button type="button" class="icon" data-remove-line aria-label="Remove line">×</button>
+</td>
+</tr>
+</tbody>
+</table>
+<template id="quote-row-template">
+<tr>
+<td class="field item-name">
+<label>Item</label>
+<input aria-label="Item name" value="" maxlength="60">
+</td>
+<td class="field">
+<label>Qty</label>
+<input aria-label="Quantity" type="number" value="1" min="0" max="99999">
+</td>
+<td class="field">
+<label>Unit</label>
+<select aria-label="Unit">
+<option>sq ft</option>
+<option selected>item</option>
+<option>lot</option>
+</select>
+</td>
+<td class="field">
+<label>Rate</label>
+<input aria-label="Sample rate" type="number" value="0" min="0" max="9999999">
+</td>
+<td>
+<span class="label">Total</span>
+<br>
+<output>—</output>
+</td>
+<td>
+<button type="button" class="icon" data-remove-line aria-label="Remove line">×</button>
+</td>
+</tr>
+</template>
+<div class="field" style="margin-top:1.25rem">
+<label for="quote-notes">Scope notes</label>
+<textarea id="quote-notes" rows="3" maxlength="240">Sample notes about the agreed scope and exclusions.</textarea>
+</div>
+</section>
+</div>
+<aside class="flow">
+<section class="panel ">
+<h2>Quotation summary</h2>
+<p class="subtle" style="margin-top:.65rem">Illustrative amounts for design review.</p>
+<dl class="summary-list">
+<div>
+<dt>Subtotal</dt>
+<dd>
+<span id="quote-subtotal">—</span>
+</dd>
+</div>
+<div>
+<dt>Discount</dt>
+<dd>
+<span id="quote-discount-value">—</span>
+</dd>
+</div>
+</dl>
+<div class="field" style="margin:.7rem 0">
+<label for="quote-discount">Sample discount (%)</label>
+<input id="quote-discount" type="number" min="0" max="100" value="0">
+</div>
+<div class="line">
+<p class="kicker" style="padding-top:.8rem">Illustrative total</p>
+<p id="quote-total" class="labelled-total" role="status">—</p>
+</div>
+<div class="row" style="margin-top:.9rem">
+<button class="button " type="button" data-open="quote-preview">Preview sample PDF ↗</button>
+</div>
+</section>
+</aside>
+</div>
+<dialog id="quote-preview" aria-labelledby="quote-preview-title">
+<div class="dialog-head">
+<div>
+<p class="overline subtle">Quoting workspace</p>
+<h2 class="project-title" id="quote-preview-title">Sample document preview</h2>
+</div>
+<button class="icon" type="button" data-close aria-label="Close document preview">×</button>
+</div>
+<p class="subtle">This interaction shows the review step only. The production PDF and pricing remain unchanged.</p>
+<div class="flow" id="quote-preview-lines">
+</div>
+<p class="labelled-total" id="quote-preview-total">
+</p>
+</dialog>
+</main>
+</div>
+</body>
+</html>
