@@ -73,7 +73,7 @@ const inputPlaceholder = {
   gu: "મટિરિયલ, ખર્ચ, વોરંટી વિશે પૂછો...",
 };
 
-export default function AIChatbot({ inline = false }: { inline?: boolean }) {
+export default function AIChatbot() {
   const { openQuoteModal } = useQuoteModal();
   const [isOpen, setIsOpen] = useState(false);
   const [lang, setLang] = useState<LangType>("en");
@@ -98,14 +98,13 @@ export default function AIChatbot({ inline = false }: { inline?: boolean }) {
 
   // Show tooltip after 6 seconds
   useEffect(() => {
-    if (inline) return;
     const timer = setTimeout(() => {
       if (!isOpen && messages.length === 1) {
         setShowTooltip(true);
       }
     }, 6000);
     return () => clearTimeout(timer);
-  }, [inline, isOpen, messages.length]);
+  }, [isOpen, messages.length]);
 
   const handleLanguageChange = (newLang: LangType) => {
     setLang(newLang);
@@ -280,7 +279,7 @@ export default function AIChatbot({ inline = false }: { inline?: boolean }) {
   };
 
   return (
-    <div className={inline ? "mt-3 font-sans" : "fixed bottom-24 right-4 md:bottom-6 md:right-6 z-50 font-sans flex flex-col items-end chatbot-container"}>
+    <div className="fixed bottom-24 right-4 md:bottom-6 md:right-6 z-50 font-sans flex flex-col items-end chatbot-container">
       {/* 1. Chat Tooltip Prompt */}
       <AnimatePresence>
         {showTooltip && !isOpen && (
@@ -325,7 +324,7 @@ export default function AIChatbot({ inline = false }: { inline?: boolean }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ type: "spring", duration: 0.4 }}
-            className={`w-[calc(100vw-32px)] min-[480px]:w-[340px] sm:w-[390px] h-[calc(100vh-230px)] min-h-[240px] max-h-[520px] sm:h-[520px] rounded-2xl bg-white/95 border border-stone-200 shadow-2xl flex flex-col overflow-hidden mb-4 backdrop-blur-md chatbot-panel ${inline ? "fixed right-4 bottom-0 z-50 text-stone-900" : ""}`}
+            className="w-[calc(100vw-32px)] min-[480px]:w-[340px] sm:w-[390px] h-[calc(100vh-230px)] min-h-[240px] max-h-[520px] sm:h-[520px] rounded-2xl bg-white/95 border border-stone-200 shadow-2xl flex flex-col overflow-hidden mb-4 backdrop-blur-md chatbot-panel"
           >
             {/* Header */}
             <div className="bg-stone-950 text-white p-4 flex items-center justify-between border-b border-stone-850 shrink-0">
@@ -466,11 +465,8 @@ export default function AIChatbot({ inline = false }: { inline?: boolean }) {
         )}
       </AnimatePresence>
 
-      {inline ? (
-        <button type="button" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)} className="min-h-11 cursor-pointer text-sm underline underline-offset-4">
-          {isOpen ? "Close chat" : "Chat in English or Gujarati"}
-        </button>
-      ) : <motion.button
+      {/* 3. Floating Action Bubble (FAB) */}
+      <motion.button
         type="button"
         onClick={() => {
           setIsOpen(!isOpen);
@@ -514,7 +510,7 @@ export default function AIChatbot({ inline = false }: { inline?: boolean }) {
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.button>}
+      </motion.button>
     </div>
   );
 }

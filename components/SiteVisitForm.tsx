@@ -7,10 +7,7 @@ import { furnitureRequirements, indiaDate, indianMobile, siteVisitWhatsApp, visi
 
 const fieldClass = "block w-full min-w-0 rounded-lg border border-stone-200 bg-white px-3 py-2.5 text-base text-stone-800 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm";
 
-const projectRequirements = ["Residential turnkey interiors", "Commercial and office interiors", "Complete home renovation", ...furnitureRequirements];
-
-export default function SiteVisitForm({ projectEnquiry = false }: { projectEnquiry?: boolean }) {
-  const requirements = projectEnquiry ? projectRequirements : furnitureRequirements;
+export default function SiteVisitForm() {
   const [today, setToday] = useState("");
   const [opened, setOpened] = useState(false);
   const started = useRef(false);
@@ -35,7 +32,7 @@ export default function SiteVisitForm({ projectEnquiry = false }: { projectEnqui
       ["fullName", value("fullName") ? "" : "Enter your full name."],
       ["mobile", mobile ? "" : "Enter a valid 10-digit Indian mobile number."],
       ["area", value("area") ? "" : "Enter your area or locality."],
-      ["requirement", requirements.includes(value("requirement")) ? "" : "Choose a requirement."],
+      ["requirement", furnitureRequirements.includes(value("requirement")) ? "" : "Choose a furniture requirement."],
       ["visitDate", value("visitDate") >= indiaDate() ? "" : "Choose today or a future date."],
     ];
     for (const [name, error] of errors) {
@@ -51,7 +48,7 @@ export default function SiteVisitForm({ projectEnquiry = false }: { projectEnqui
       name: value("fullName"), mobile: "+91 " + mobile, area: value("area"),
       requirement: value("requirement"), date: value("visitDate"), time: value("time"),
       budget: value("budget"), notes: value("notes"),
-    }, projectEnquiry);
+    });
     trackConversion({ eventName: "site_visit_request_submit", buttonSource: "site_visit_form" });
     trackConversion({ eventName: "whatsapp_click", buttonSource: "site_visit_form" });
     window.open(url, "_blank", "noopener,noreferrer");
@@ -60,9 +57,9 @@ export default function SiteVisitForm({ projectEnquiry = false }: { projectEnqui
 
   return (
     <>
-      {projectEnquiry ? <h3>Request a site visit</h3> : <h2 className="font-outfit text-xl font-bold text-stone-900 sm:text-2xl">Book Your Free Site Visit</h2>}
+      <h2 className="font-outfit text-xl font-bold text-stone-900 sm:text-2xl">Book Your Free Site Visit</h2>
       <p className="mt-2 text-sm text-stone-600" id="visit-availability">
-        {projectEnquiry ? "Choose a preferred date. The team will contact you to confirm availability." : "Your preferred visit date and time are subject to availability. Our team will contact you to confirm your free site visit."}
+        Your preferred visit date and time are subject to availability. Our team will contact you to confirm your free site visit.
       </p>
       <form
         aria-describedby="visit-availability visit-privacy"
@@ -92,10 +89,10 @@ export default function SiteVisitForm({ projectEnquiry = false }: { projectEnqui
             <input name="area" required maxLength={80} placeholder="e.g. Nikol" className={fieldClass} />
           </label>
           <label className="min-w-0 space-y-1 text-sm font-semibold text-stone-700">
-            <span>{projectEnquiry ? "Project requirement" : "Furniture Requirement"} *</span>
+            <span>Furniture Requirement *</span>
             <select name="requirement" required defaultValue="" className={fieldClass}>
               <option value="" disabled>Choose a requirement</option>
-              {requirements.map((item) => <option key={item}>{item}</option>)}
+              {furnitureRequirements.map((item) => <option key={item}>{item}</option>)}
             </select>
           </label>
           <label className="min-w-0 space-y-1 text-sm font-semibold text-stone-700">

@@ -1,7 +1,5 @@
 "use client";
 
-import { HomeFooter } from "./HomeChrome";
-
 import { businessBase, businessCoverage, siteVisitHref, generalWhatsApp, businessTel, businessPhoneLabel } from "@/lib/business";
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -11,6 +9,9 @@ import { FaFacebookF, FaInstagram, FaYoutube, FaWhatsapp } from "react-icons/fa"
 
 export default function Footer() {
   const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
   const [currentYear, setCurrentYear] = useState<number>(2026);
   const router = useRouter();
 
@@ -36,9 +37,6 @@ export default function Footer() {
     setLastClickTime(now);
   };
 
-
-  if (pathname?.startsWith("/admin")) return null;
-  if (pathname === "/") return <HomeFooter year={currentYear} onCopyrightClick={handleCopyrightClick} />;
 
   const servicesLinks = [
     { label: "Custom Furniture", href: "/services/custom-furniture" },
