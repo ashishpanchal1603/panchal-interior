@@ -15,10 +15,10 @@ export default function ClientLayoutElements() {
   }
   return (
     <>
-      <FloatingButtons />
-      <MobileBottomNav />
+      {pathname !== "/" && <FloatingButtons />}
+      {pathname !== "/" && <MobileBottomNav />}
       <QuoteModal />
-      <AIChatbot />
+      {pathname !== "/" && <AIChatbot />}
     </>
   );
 }

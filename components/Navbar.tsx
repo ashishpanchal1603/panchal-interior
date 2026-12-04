@@ -1,5 +1,7 @@
 "use client";
 
+import { HomeHeader } from "./HomeChrome";
+
 import { siteVisitHref, businessTel, businessPhoneLabel } from "@/lib/business";
 import { useState } from "react";
 import Link from "next/link";
@@ -11,6 +13,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   if (pathname?.startsWith("/admin")) return null;
+  if (pathname === "/") return <HomeHeader />;
 
   const navLinks = [
     { label: "Home", href: "/" },

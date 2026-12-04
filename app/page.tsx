@@ -1,41 +1,10 @@
-import { siteVisitHref, generalWhatsApp, businessTel } from "@/lib/business";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Hero from "@/components/Hero";
-import {
-  servicesData,
-  categoriesData,
-  advantagesData,
-  testimonialsData,
-  projectsData,
-} from "@/data/interiorData";
-import {
-  Sofa,
-  CookingPot,
-  Palette,
-  Zap,
-  Paintbrush,
-  Armchair,
-  BadgePercent,
-  Gem,
-  Sliders,
-  Users,
-  CalendarCheck,
-  Headphones,
-  ArrowRight,
-  Star,
-  Quote,
-} from "lucide-react";
-import BookConsultationButton from "@/components/BookConsultationButton";
-import AnimateOnScroll from "@/components/AnimateOnScroll";
 import EstimatorWrapper from "@/components/EstimatorWrapper";
-import TrustBadges from "@/components/TrustBadges";
-import HowWeWork from "@/components/HowWeWork";
-import FaqAccordion from "@/components/FaqAccordion";
-import LeadMagnet from "@/components/LeadMagnet";
-import InstagramGrowth from "@/components/InstagramGrowth";
-import GoogleBusinessProfile from "@/components/GoogleBusinessProfile";
-import type { Metadata } from "next";
+import SiteVisitForm from "@/components/SiteVisitForm";
+import { businessTel, businessPhoneLabel, generalWhatsApp, siteVisitHref } from "@/lib/business";
+import styles from "./home.module.css";
 
 export const metadata: Metadata = {
   title: "On-site Carpenter & Customized Furniture in Ahmedabad",
@@ -45,74 +14,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
 };
-
-const homeFaqs = [
-  {
-    question: "What furniture and interior services do you offer?",
-    answer: "We provide on-site carpentry and customized furniture, including modular kitchens, wardrobes, TV units, bedroom furniture, and pooja mandirs, plus complete home interiors."
-  },
-  {
-    question: "Which areas do you serve?",
-    answer: "We are based in Gota, Ahmedabad, Gujarat and serve Ahmedabad, Gandhinagar, and surrounding areas at customers’ properties."
-  },
-  {
-    question: "What happens during a site visit?",
-    answer: "During your free site visit we take measurements at your property and discuss layouts, materials, and the scope of work before preparing a quotation."
-  },
-  {
-    question: "What materials do you use for modular kitchens and furniture?",
-    answer: "For kitchens and damp areas, we strictly use Boil Water Proof (BWP) Marine Grade Plywood and Hettich or Hafele soft-close hardware. For custom furniture, we use premium quality solid teak wood, commercial BWR plywood, and scratch-resistant German acrylic or PU finish sheets."
-  },
-  {
-    question: "Do you offer a warranty on your carpentry and interior work?",
-    answer: "Yes, we stand behind our workmanship with a 5-year warranty against wood termite/borer infestations and manufacturing defects on all custom furniture and wardrobes."
-  }
-];
-
-export default function HomePage() {
-  // Helper to map icon names to Lucide icons for services
-  const getServiceIcon = (iconName: string) => {
-    const iconClass = "h-8 w-8 text-primary group-hover:text-white transition duration-300";
-    switch (iconName) {
-      case "Sofa":
-        return <Sofa className={iconClass} />;
-      case "Armchair":
-        return <Armchair className={iconClass} />;
-      case "CookingPot":
-        return <CookingPot className={iconClass} />;
-      case "Palette":
-        return <Palette className={iconClass} />;
-      case "Zap":
-        return <Zap className={iconClass} />;
-      case "Paintbrush":
-        return <Paintbrush className={iconClass} />;
-      default:
-        return <Sofa className={iconClass} />;
-    }
-  };
-
-  // Helper to map icon names for advantages
-  const getAdvantageIcon = (iconName: string) => {
-    const iconClass = "h-7 w-7 text-primary shrink-0";
-    switch (iconName) {
-      case "BadgePercent":
-        return <BadgePercent className={iconClass} />;
-      case "Gem":
-        return <Gem className={iconClass} />;
-      case "Sliders":
-        return <Sliders className={iconClass} />;
-      case "Users":
-        return <Users className={iconClass} />;
-      case "CalendarCheck":
-        return <CalendarCheck className={iconClass} />;
-      case "Headphones":
-        return <Headphones className={iconClass} />;
-      default:
-        return <Gem className={iconClass} />;
-    }
-  };
-
-  const websiteSchema = {
+const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Panchal Interior & Furniture Solutions",
@@ -127,371 +29,171 @@ export default function HomePage() {
     }
   };
 
+const solutions = [
+  { title: "Residential turnkey interiors", copy: "Plan your flat or villa around the way you live, with room layouts, storage, finishes and installation coordinated together.", href: "/home-interior-ahmedabad", image: "home-studio-inspiration.jpg", alt: "Open kitchen and dining room with timber cabinetry and a stone island", link: "Explore home interiors" },
+  { title: "Commercial and office interiors", copy: "Shape a workplace around how your team uses it, from reception and workstations to meeting spaces, lighting and finishes.", href: "/services/interior-design", image: "home-office-inspiration.jpg", alt: "Office interior with timber finishes and glazed partitions", link: "Explore interior services" },
+  { title: "Complete home renovation", copy: "Update an existing home by planning what to retain, what to replace and how the work will be carried out on site.", href: "/contact", link: "Discuss your renovation" },
+];
+
+const services = [
+  ["Modular kitchen", "Layouts, cabinetry and storage tailored to your cooking routine.", "/services/modular-kitchen"],
+  ["Wardrobe and bedroom", "Built-in wardrobes and bedroom furniture planned around your space.", "/wardrobe-design-ahmedabad"],
+  ["Living room and TV units", "Media walls, storage and carpentry that fit the rest of the room.", "/tv-unit-design-ahmedabad"],
+  ["Custom furniture", "Furniture and site carpentry made to the dimensions you need.", "/services/custom-furniture"],
+  ["Sofa and furnishing", "Seating and upholstery chosen for your layout and daily use.", "/services/sofa-manufacturing"],
+  ["Interior execution services", "Coordinate specialists for carpentry, electrical work, painting and finishes.", "/services"],
+];
+
+const process = [
+  ["Consultation", "Tell us about your property, priorities and what you want to achieve."],
+  ["Site visit", "Walk through the space together and discuss measurements and site conditions."],
+  ["Planning and design discussion", "Review your drawings or discuss where you need design assistance."],
+  ["Material selection and quotation", "Choose materials and review one consolidated quotation for the agreed scope."],
+  ["Execution and coordination", "We coordinate procurement and specialists and supervise the agreed work on site."],
+  ["Quality review and handover", "Review the completed scope together and discuss any outstanding items."],
+];
+
+const faqs = [
+  ["Can I bring my own drawings?", "Yes. Share your drawings and we can discuss execution against them. If you are still planning, ask what design assistance is available for your scope."],
+  ["Do you work with different budgets?", "Yes. We can discuss priorities, materials and scope for different budgets. A budget is optional when you first enquire."],
+  ["Can I ask about a kitchen or wardrobe on its own?", "Yes. We handle complete interiors and selected work such as modular kitchens, wardrobes and custom furniture."],
+  ["How do I arrange a site visit?", "Share your locality and a short description of the work. The team can discuss availability and the next steps with you."],
+];
+
+export default function HomePage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c"),
-        }}
-      />
+    <div className={styles.home}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c") }} />
 
-      <Hero />
+      <section className={styles.hero} aria-labelledby="home-title">
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}>Ahmedabad &amp; Gandhinagar</p>
+          <h1 id="home-title">Complete Turnkey Interior <span>Design &amp; Execution</span></h1>
+          <p className={styles.heroIntro}>From the first site visit to handover, one team coordinates your home, office or renovation.</p>
+          <div className={styles.actions}>
+            <Link className={styles.button} href={siteVisitHref} data-site-visit-source="hero">Book a Site Visit</Link>
+            <Link className={styles.outline} href="/projects">Explore Our Projects</Link>
+          </div>
+          <a className={styles.textLink} href={generalWhatsApp} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        </div>
+        <figure className={styles.heroImage}>
+          <Image src="/images/home-residence-inspiration.jpg" alt="Warm living room with timber wall panelling and soft neutral seating" fill sizes="(max-width: 767px) 100vw, (max-width: 1760px) 54vw, 940px" preload />
+          <figcaption>AI-generated interior inspiration</figcaption>
+        </figure>
+      </section>
 
-      <TrustBadges />
+      <div className={styles.trust}>
+        <ul className={styles.shell}>
+          <li><strong>25+ years</strong><span>Hands-on industry experience</span></li>
+          <li><strong>One point of contact</strong><span>From planning to handover</span></li>
+          <li><strong>One quotation</strong><span>For the agreed scope</span></li>
+          <li><strong>Local execution</strong><span>Ahmedabad and Gandhinagar</span></li>
+        </ul>
+      </div>
 
-      {/* 1. Services Section */}
-      <section className="py-12 md:py-24 bg-stone-50">
-        <div className="content-shell text-center">
-          <AnimateOnScroll variant="fadeInUp">
-            <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900 leading-tight">
-              Our Services
-            </h2>
-            <p className="text-stone-500 text-sm sm:text-base mt-3 max-w-xl mx-auto">
-              Complete home interior and furniture solutions under one roof
-            </p>
-          </AnimateOnScroll>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16 text-left">
-            {servicesData.map((service, idx) => (
-              <AnimateOnScroll
-                key={service.slug}
-                variant="fadeInUp"
-                delay={idx * 0.05}
-                className="group relative bg-white border border-stone-100 rounded-2xl p-8 shadow-sm hover:shadow-xl hover:border-primary-cream/50 transition duration-300"
-              >
-                {/* Icon Circle */}
-                <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-primary-light text-primary group-hover:bg-primary transition duration-300">
-                  {getServiceIcon(service.icon)}
-                </div>
-
-                <h3 className="font-outfit font-semibold text-base md:text-lg leading-normal tracking-normal text-stone-900 mt-6">
-                  {service.name}
-                </h3>
-
-                <p className="font-outfit text-sm md:text-base leading-relaxed text-stone-600 mt-3">
-                  {service.description}
-                </p>
-
-                <div className="mt-8 flex justify-between items-center">
-                  <Link
-                    href={`/services/${service.slug}`}
-                    aria-label={`View details of ${service.name} service`}
-                    className="font-outfit font-medium text-sm md:text-base text-stone-950 group-hover:text-primary transition flex items-center gap-1"
-                  >
-                    View Details
-                    <ArrowRight className="h-4 w-4 transform group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                  <BookConsultationButton
-                    label="Request a Consultation"
-                    className="font-outfit font-medium text-xs text-primary hover:underline cursor-pointer bg-transparent border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    productOrServiceName={service.name}
-                  />
-                </div>
-              </AnimateOnScroll>
+      <section className={styles.section} aria-labelledby="solutions-title">
+        <div className={styles.shell}>
+          <div className={styles.sectionHead}>
+            <div><p className={styles.eyebrow}>What we do</p><h2 id="solutions-title">Complete interior solutions</h2></div>
+            <p>We plan, procure and execute the agreed work for homes and businesses, with a single team coordinating the site.</p>
+          </div>
+          <div className={styles.solutions}>
+            {solutions.map(({ title, copy, href, image, alt, link }) => (
+              <article key={title}>
+                {image && <figure className={styles.solutionImage}>
+                  <Image src={"/images/" + image} alt={alt ?? ""} fill sizes="(max-width: 767px) 94vw, (max-width: 1480px) 53vw, 760px" />
+                  <figcaption>AI-generated interior inspiration</figcaption>
+                </figure>}
+                <h3>{title}</h3>
+                <p>{copy}</p>
+                <Link className={styles.textLink} href={href}>{link}</Link>
+              </article>
             ))}
           </div>
-
-          <AnimateOnScroll variant="simpleFade" className="mt-12 text-center">
-            <Link
-              href="/services"
-              aria-label="View all professional interior design and furniture services"
-              className="font-outfit font-medium text-sm md:text-base inline-flex items-center gap-2 rounded-lg border border-primary text-primary hover:bg-primary hover:text-white py-3 px-6 transition cursor-pointer"
-            >
-              View All Services
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </AnimateOnScroll>
         </div>
       </section>
 
-      <LeadMagnet />
-
-      {/* 2. Popular Furniture Categories */}
-      <section className="py-12 md:py-24 bg-white">
-        <div className="content-shell text-center">
-          <AnimateOnScroll variant="fadeInUp">
-            <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900 leading-tight">
-              Popular Furniture Categories
-            </h2>
-            <p className="text-stone-500 text-sm sm:text-base mt-3 max-w-xl mx-auto">
-              Explore our wide range of premium furniture, custom crafted for you
-            </p>
-          </AnimateOnScroll>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
-            {categoriesData.map((cat, idx) => (
-              <AnimateOnScroll
-                key={cat.id}
-                variant="scaleIn"
-                delay={idx * 0.05}
-                className="group relative h-80 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300"
-              >
-                {/* Category Image */}
-                <Image
-                  src={cat.image}
-                  alt={cat.name}
-                  fill
-                  sizes="(max-w-7xl) 33vw, 50vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-
-                {/* Dark Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent transition-opacity duration-300" />
-
-                {/* Text content on card */}
-                <div className="absolute bottom-0 left-0 w-full p-6 text-left">
-                  <h3 className="font-outfit font-semibold text-base md:text-lg leading-normal tracking-normal text-white">
-                    {cat.name}
-                  </h3>
-                  <p className="font-outfit text-sm leading-relaxed text-stone-300 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    {cat.description}
-                  </p>
-
-                  <div className="mt-4 flex items-center justify-between">
-                    <Link
-                      href={`/products?category=${cat.id}`}
-                      aria-label={`Explore our collection of custom ${cat.name}`}
-                      className="font-outfit font-medium text-xs text-primary bg-primary-light/10 border border-primary/20 hover:bg-primary hover:text-white px-4 py-1.5 rounded-lg backdrop-blur-sm transition duration-300"
-                    >
-                      Explore Collection
-                    </Link>
-                  </div>
-                </div>
-              </AnimateOnScroll>
-            ))}
+      <section className={styles.sand} aria-labelledby="services-title">
+        <div className={`${styles.shell} ${styles.section} ${styles.split}`}>
+          <div>
+            <h2 id="services-title">Room by room</h2>
+            <p>Choose a specific service or include it in a complete interior scope.</p>
+            <Link className={styles.textLink} href="/services">View all services</Link>
           </div>
-
-          <AnimateOnScroll variant="simpleFade" className="mt-12 text-center">
-            <Link
-              href="/products"
-              aria-label="Explore all custom furniture catalog products"
-              className="font-outfit font-medium text-sm md:text-base inline-flex items-center gap-2 rounded-lg border border-primary text-primary hover:bg-primary hover:text-white py-3 px-6 transition cursor-pointer"
-            >
-              Explore All Products
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </AnimateOnScroll>
+          <ul className={styles.serviceList}>
+            {services.map(([title, copy, href]) => (
+              <li key={title}><h3><Link href={href}>{title}</Link></h3><p>{copy}</p></li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* How We Work Process Timeline Section */}
-      <HowWeWork />
+      <section className={`${styles.section} ${styles.shell} ${styles.sectionHead} ${styles.portfolio}`} aria-labelledby="work-title">
+        <div><p className={styles.eyebrow}>Portfolio</p><h2 id="work-title">Explore our projects</h2></div>
+        <div><p>Browse the project catalogue, or ask us for examples relevant to the work you’re planning.</p><Link className={styles.outline} href="/projects">Browse project catalogue</Link></div>
+      </section>
 
-      {/* 2.5 Cost Estimator Section */}
+      <section className={styles.dark} aria-labelledby="process-title">
+        <div className={`${styles.shell} ${styles.section} ${styles.split}`}>
+          <div>
+            <p className={styles.eyebrow}>How we work</p>
+            <h2 id="process-title">One point of contact.<br />One complete interior solution.</h2>
+            <p>We coordinate materials, specialists and site work under one agreed scope, so you have one team to speak to throughout the project.</p>
+          </div>
+          <ol className={styles.process}>
+            {process.map(([title, copy]) => <li key={title}><div><h3>{title}</h3><p>{copy}</p></div></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.shell} ${styles.story}`} aria-labelledby="story-title">
+        <div className={styles.storyYear}><strong>2000</strong><span>The start of our founder’s career</span></div>
+        <div>
+          <p className={styles.eyebrow}>The founder’s story</p>
+          <h2 id="story-title">25+ years of hands-on industry experience</h2>
+          <p>Our founder began his professional journey in 2000 as a carpenter’s helper. Working on site taught him how materials, trades and installation come together. That practical experience informs how Panchal Interior plans and executes projects today.</p>
+          <Link className={styles.textLink} href="/about">About Panchal Interior</Link>
+        </div>
+      </section>
+
+      <div className={styles.sand}>
+        <div className={`${styles.section} ${styles.shell} ${styles.split}`}>
+          <section>
+            <h2>Bring your plans</h2>
+            <p>Already working with a designer? Bring your drawings and discuss execution with us. If you’re still deciding on layouts and finishes, we can discuss what design assistance fits your project.</p>
+            <Link className={styles.textLink} href="#cost-estimator">Explore the cost estimator</Link>
+          </section>
+          <section>
+            <h2>Where we work</h2>
+            <p>We serve homes and businesses across Ahmedabad and Gandhinagar.</p>
+            <div className={styles.actions}>
+              <Link className={styles.textLink} href="/interior-designer-ahmedabad">Ahmedabad interiors</Link>
+              <Link className={styles.textLink} href="/contact">Enquire about Gandhinagar</Link>
+            </div>
+          </section>
+        </div>
+      </div>
+
       <EstimatorWrapper />
 
-      {/* 3. Why Choose Us Section */}
-      <section className="py-12 md:py-24 bg-stone-50 border-y border-stone-200/50">
-        <div className="content-shell">
-          <div className="text-center">
-            <AnimateOnScroll variant="fadeInUp">
-              <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900">
-                Why Choose Us
-              </h2>
-              <p className="text-stone-500 text-sm mt-3 max-w-xl mx-auto">
-                Our commitment to materials, design, and transparent quotations makes us your perfect home solutions partner.
-              </p>
-            </AnimateOnScroll>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
-            {advantagesData.map((adv, idx) => (
-              <AnimateOnScroll
-                key={idx}
-                variant="fadeInUp"
-                delay={idx * 0.05}
-                className="flex gap-4 bg-white border border-stone-100 rounded-xl p-6 shadow-sm hover:shadow-md transition"
-              >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-light">
-                  {getAdvantageIcon(adv.icon)}
-                </div>
-                <div>
-                  <h3 className="font-bold text-stone-900 text-lg">
-                    {adv.title}
-                  </h3>
-                  <p className="text-stone-500 text-sm mt-2 leading-relaxed">
-                    {adv.description}
-                  </p>
-                </div>
-              </AnimateOnScroll>
-            ))}
-          </div>
+      <section className={`${styles.section} ${styles.shell} ${styles.split}`} aria-labelledby="faq-title">
+        <h2 id="faq-title">Common questions</h2>
+        <div className={styles.faqs}>
+          {faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
         </div>
       </section>
 
-      {/* Recent Projects Section */}
-      <section className="py-12 md:py-24 bg-stone-50 border-t border-stone-200/50">
-        <div className="content-shell text-center">
-          <AnimateOnScroll variant="fadeInUp">
-            <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary-light px-3 py-1 rounded-full border border-primary/20">
-              Our Portfolio
-            </span>
-            <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900 mt-3 leading-tight">
-              Recent Projects
-            </h2>
-            <p className="text-stone-500 text-sm sm:text-base mt-3 max-w-xl mx-auto">
-              Explore our custom furniture and carpentry designs executed across Ahmedabad.
-            </p>
-          </AnimateOnScroll>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 text-left">
-            {projectsData.slice(0, 3).map((project, idx) => (
-              <AnimateOnScroll
-                key={project.id}
-                variant="fadeInUp"
-                delay={idx * 0.05}
-                className="group bg-white border border-stone-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition duration-300"
-              >
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="block relative h-56 w-full overflow-hidden bg-stone-100 cursor-pointer"
-                >
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(max-w-7xl) 33vw, 50vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute top-4 left-4 text-[10px] font-bold text-stone-900 bg-white/95 px-2.5 py-1 rounded shadow-sm z-10">
-                    {project.category}
-                  </span>
-                </Link>
-                <div className="p-6">
-                  <span className="text-[10px] font-bold text-primary uppercase tracking-wider">
-                    📍 {project.location}
-                  </span>
-                  <h3 className="font-outfit font-semibold text-base md:text-lg leading-normal tracking-normal text-stone-900 mt-2 group-hover:text-primary transition">
-                    <Link href={`/projects/${project.slug}`}>
-                      {project.title}
-                    </Link>
-                  </h3>
-                  <p className="font-outfit text-sm md:text-base leading-relaxed text-stone-600 mt-2 line-clamp-2">
-                    {project.description}
-                  </p>
-                  <div className="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="font-outfit font-medium text-sm md:text-base text-stone-900 hover:text-primary transition flex items-center gap-1"
-                    >
-                      View Details
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                    <BookConsultationButton
-                      label="Get Free Estimate"
-                      productOrServiceName={project.title}
-                      className="font-outfit font-medium text-xs text-primary hover:underline cursor-pointer bg-transparent border-none"
-                    />
-                  </div>
-                </div>
-              </AnimateOnScroll>
-            ))}
+      <section id="enquiry" className={styles.enquiry} aria-labelledby="enquiry-title">
+        <div className={`${styles.section} ${styles.shell} ${styles.split}`}>
+          <div>
+            <p className={styles.eyebrow}>Project enquiry</p>
+            <h2 id="enquiry-title">Tell us what you’re planning.</h2>
+            <p>Share your locality and what you’d like done. If you have drawings or a budget in mind, you can share them when we speak.</p>
+            <a className={styles.textLink} href={businessTel}>{businessPhoneLabel}</a>
           </div>
-
-          <AnimateOnScroll variant="simpleFade" className="mt-12 text-center">
-            <Link
-              href="/projects"
-              className="font-outfit font-medium text-sm md:text-base inline-flex items-center gap-2 rounded-lg border border-primary text-primary hover:bg-primary hover:text-white py-3 px-6 transition cursor-pointer"
-            >
-              Explore All Projects
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </AnimateOnScroll>
+          <div className={styles.enquiryForm}><SiteVisitForm projectEnquiry /></div>
         </div>
       </section>
-
-      <InstagramGrowth />
-
-      {/* 4. Testimonials Section */}
-      <section className="py-12 md:py-24 bg-white overflow-hidden">
-        <div className="content-shell">
-          <div className="text-center">
-            <AnimateOnScroll variant="fadeInUp">
-              <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900">
-                Customer Reviews
-              </h2>
-              <p className="text-stone-500 text-sm mt-3 max-w-xl mx-auto">
-                Read stories of client satisfaction across Ahmedabad
-              </p>
-            </AnimateOnScroll>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16">
-            {testimonialsData.map((test, idx) => (
-              <AnimateOnScroll
-                key={test.id}
-                variant={idx % 2 === 0 ? "slideLeft" : "slideRight"}
-                className="relative bg-stone-50 rounded-2xl p-8 border border-stone-100/60 shadow-sm"
-              >
-                <Quote className="absolute top-6 right-6 h-8 w-8 text-primary/10" />
-                <div className="flex gap-1">
-                  {Array.from({ length: test.rating }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-primary text-primary" />
-                  ))}
-                </div>
-                <p className="text-stone-600 text-sm italic mt-5 leading-relaxed font-medium">
-                  &ldquo;{test.text}&rdquo;
-                </p>
-                <div className="mt-6 border-t border-stone-200/60 pt-4 flex justify-between items-center">
-                  <div>
-                    <span className="block font-bold text-stone-900 text-sm">{test.name}</span>
-                    <span className="block text-stone-400 text-xs mt-0.5">{test.role}</span>
-                  </div>
-                  <span className="text-xs font-semibold text-primary bg-primary-light px-2.5 py-1 rounded-md">
-                    📍 {test.location}
-                  </span>
-                </div>
-              </AnimateOnScroll>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <GoogleBusinessProfile />
-
-      {/* FAQs Section */}
-      <section className="py-12 md:py-24 bg-stone-50 border-t border-stone-200/50 text-left">
-        <div className="max-w-4xl mx-auto px-5">
-          <div className="text-center mb-12">
-            <AnimateOnScroll variant="fadeInUp">
-              <span className="text-xs font-bold text-primary uppercase tracking-widest font-mono">Questions & Answers</span>
-              <h2 className="font-cormorant text-3xl font-extrabold text-stone-900 mt-2">Frequently Asked Questions</h2>
-            </AnimateOnScroll>
-          </div>
-          <FaqAccordion faqs={homeFaqs} />
-        </div>
-      </section>
-
-      {/* 5. Bottom Call to Action Section */}
-      <section className="bg-stone-950 py-12 md:py-20 border-t border-stone-900 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#a17a4c_1px,transparent_1px)] [background-size:16px_16px]" />
-        <div className="max-w-4xl mx-auto px-5 text-center relative z-10">
-          <h2 className="font-cormorant text-3xl sm:text-4xl font-extrabold text-white">
-            Ready to Transform Your Living Space?
-          </h2>
-          <p className="text-stone-400 text-sm sm:text-base mt-4 max-w-xl mx-auto leading-relaxed">
-            Get in touch with our design experts today. Book a site visit to discuss measurements, materials, and layout options.
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href={siteVisitHref} data-site-visit-source="home_bottom" className="font-outfit font-medium text-sm md:text-base rounded-lg bg-primary hover:bg-primary-hover text-white py-3 px-8 shadow-lg transition duration-300 cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Book Your Free Site Visit</Link>
-            <a
-              href={businessTel}
-              className="font-outfit font-medium text-sm md:text-base rounded-lg border border-stone-800 text-stone-300 hover:bg-stone-900 hover:text-white py-3 px-8 transition flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
-            >
-              Call Now
-            </a>
-            <a
-              href={generalWhatsApp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-outfit font-medium text-sm md:text-base rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white py-3 px-8 shadow-lg transition flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
-            >
-              WhatsApp Us
-            </a>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }

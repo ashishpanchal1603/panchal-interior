@@ -26,15 +26,15 @@ export function indianMobile(value: string) {
 export function siteVisitWhatsApp(details: {
   name: string; mobile: string; area: string; requirement: string;
   budget: string; date: string; time: string; notes: string;
-}) {
+}, projectEnquiry = false) {
   const [year, month, day] = details.date.split("-");
   return businessWhatsApp([
     "Hello Panchal Interior,", "",
-    "I would like to request a free site visit for furniture work.", "",
+    projectEnquiry ? "I would like to request a site visit for my interior project." : "I would like to request a free site visit for furniture work.", "",
     "Name: " + details.name,
     "Mobile Number: " + details.mobile,
     "Area: " + details.area,
-    "Furniture Requirement: " + details.requirement,
+    (projectEnquiry ? "Project Requirement: " : "Furniture Requirement: ") + details.requirement,
     "Estimated Budget: " + (details.budget || "Not provided"),
     "Preferred Visit Date: " + [day, month, year].join("/"),
     "Preferred Time: " + (details.time || "No preference"),
